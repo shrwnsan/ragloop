@@ -1,0 +1,42 @@
+[project]
+name = "ragloop"
+version = "0.1.0"
+description = "Autonomous RAG retrieval tuning with isolation-verified improvements"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+keywords = ["rag", "retrieval", "search", "evaluation", "qdrant"]
+dependencies = [
+    "numpy>=1.26",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+    "qdrant-client>=1.9",
+    "rich>=13.7",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+ragloop = "ragloop.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ragloop"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

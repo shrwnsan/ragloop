@@ -1,0 +1,17 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: forbidden-terms
+        name: forbidden-terms
+        entry: bash scripts/checks.sh
+        language: system
+        pass_filenames: false
+      - id: style-tells
+        name: style-tells
+        entry: bash scripts/style_tells.sh
+        language: system
+        pass_filenames: false
