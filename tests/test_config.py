@@ -12,6 +12,7 @@ from ragloop.config import (
     config_template,
     load_config,
 )
+from ragloop.scoring import ScoringWeights
 
 
 def _base_config(**overrides):
@@ -140,3 +141,43 @@ def test_isolation_validation_rejects_bad_margin_and_splits():
 def test_missing_config_file_rejected(tmp_path):
     with pytest.raises(ConfigError, match="not found"):
         load_config(tmp_path / "absent.yaml")
+
+
+def test_scoring_section_parses_with_defaults_for_omitted_weights():
+    config = config_from_dict(
+        _base_config(
+            scoring={
+                "weights": {"top1": 0.4, "recall_at_k": 0.3, "ndcg_at_k": 0.3},
+            }
+        )
+    )
+    assert config.scoring.top1 == 0.4
+    assert config.scoring.recall_at_k == 0.3
+    assert config.scoring.ndcg_at_k == 0.3
+    # Omitted keys keep the reference defaults.
+    assert config.scoring.weighted_relevance == 0.3
+    assert config.scoring.keyword_coverage == 0.2
+
+
+def test_scoring_defaults_when_the_section_is_absent():
+    config = config_from_dict(_base_config())
+    assert config.scoring == ScoringWeights()
+
+
+def test_scoring_section_must_be_a_mapping():
+    with pytest.raises(ConfigError, match="'scoring' must be a mapping"):
+        config_from_dict(_base_config(scoring=["nope"]))
+
+
+def test_scoring_rejects_invalid_weights():
+    with pytest.raises(ConfigError, match="invalid 'scoring.weights'"):
+        config_from_dict(_base_config(scoring={"weights": {"top1": -1}}))
+    with pytest.raises(ConfigError, match="unknown scoring weight keys"):
+        config_from_dict(_base_config(scoring={"weights": {"relevance": 0.5}}))
+
+
+def test_template_carries_the_reference_scoring_weights(tmp_path):
+    path = tmp_path / "ragloop.yaml"
+    path.write_text(config_template(), encoding="utf-8")
+    config = load_config(path)
+    assert config.scoring == ScoringWeights()

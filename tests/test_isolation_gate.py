@@ -257,3 +257,113 @@ def test_iter_proposals_skips_active_values():
     )
     proposals = list(iter_proposals(config, {"top_k": 5}))
     assert [(p.parameter, p.value) for p in proposals] == [("top_k", 10)]
+
+
+def test_seeded_split_agrees_with_alternating_orders_on_a_stable_eval():
+    """Acceptance criterion: both modes reproduce the same verdict on a stable eval."""
+    questions = _questions(6)
+
+    def stable_eval(config, qs):
+        return 0.66 if config["variant"] == "candidate" else 0.60
+
+    alternating = run_isolation_gate(
+        {"variant": "baseline"},
+        {"variant": "candidate"},
+        IsolationConfig(mode="alternating_orders"),
+        stable_eval,
+        questions,
+    )
+    split = run_isolation_gate(
+        {"variant": "baseline"},
+        {"variant": "candidate"},
+        IsolationConfig(mode="seeded_split", seed=7, splits=2),
+        stable_eval,
+        questions,
+    )
+    assert alternating.kept
+    assert split.kept
+    assert alternating.kept == split.kept
+
+
+class NoisyEval:
+    """The candidate only scores well right after a baseline call (warm cache)."""
+
+    def __init__(self):
+        self.previous = None
+
+    def __call__(self, config, questions):
+        if config["variant"] == "baseline":
+            self.previous = "baseline"
+            return 0.60
+        warmed = self.previous == "baseline"
+        self.previous = "candidate"
+        return 0.65 if warmed else 0.58
+
+
+def test_seeded_split_disagrees_with_alternating_orders_on_a_noisy_eval():
+    """Acceptance criterion: the disagreement case is why both modes exist.
+
+    The candidate is an order artifact: it only scores well when it runs right
+    after a baseline call (a warm-cache style effect). Alternating orders
+    strips the artifact in pass 2 and rejects the change; seeded splits happen
+    to warm the candidate on every split and keep it.
+    """
+    questions = _questions(6)
+
+    alternating = run_isolation_gate(
+        {"variant": "baseline"},
+        {"variant": "candidate"},
+        IsolationConfig(mode="alternating_orders"),
+        NoisyEval(),
+        questions,
+    )
+    split = run_isolation_gate(
+        {"variant": "baseline"},
+        {"variant": "candidate"},
+        IsolationConfig(mode="seeded_split", seed=7, splits=2),
+        NoisyEval(),
+        questions,
+    )
+    assert not alternating.kept
+    assert split.kept
+    assert alternating.kept != split.kept
+
+
+def test_full_loop_ledger_records_show_both_passes_and_the_losing_pass(tmp_path):
+    """Acceptance criterion: kept records carry two passes; rejected records show
+    which pass they lost."""
+    config = RagloopConfig(
+        collection="c",
+        golden_set="golden_set.yaml",
+        parameters=(
+            ParameterSpec(name="top_k", values=(5, 10)),
+            ParameterSpec(name="rerank", values=(True, False)),
+        ),
+    )
+    first_pass_only = iter([0.70, 0.55])
+
+    def eval_config(cfg, questions):
+        if cfg.get("rerank") is False:
+            # Order artifact: strong on the first pass, reversed on the second.
+            return next(first_pass_only)
+        return 0.66 if cfg["top_k"] == 10 else 0.60
+
+    runner = Runner(config, eval_config, _questions(2), Ledger(tmp_path / "ledger.jsonl"))
+    summary = runner.run()
+    assert summary["experiments"] == 2
+    records = Ledger(tmp_path / "ledger.jsonl").read_all()
+    kept = [r for r in records if r["verdict"] == "kept"]
+    rejected = [r for r in records if r["verdict"] == "rejected"]
+    assert len(kept) == 1
+    assert len(rejected) == 1
+    # Every kept record contains two passes.
+    assert len(kept[0]["isolation"]["passes"]) == 2
+    assert kept[0]["isolation"]["kept"] is True
+    # Every rejected record shows which pass it lost.
+    losing = [
+        p
+        for p in rejected[0]["isolation"]["passes"]
+        if p["candidate"] - p["baseline"] < config.isolation.margin
+    ]
+    assert losing, "the rejected record must expose at least one losing pass"
+    assert rejected[0]["reason"] == "lost_at_least_one_isolation_pass"

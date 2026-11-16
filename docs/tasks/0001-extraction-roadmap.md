@@ -1,6 +1,8 @@
 # Task 0001: Port the eval loop and isolation gate from the reference implementation
 
-Status: planned
+Status: implemented (2026-11-17). Live-Qdrant integration pass and the judge
+benchmark on a public golden set remain owner follow-ups; see the notes at
+the end.
 
 ## Context
 
@@ -28,3 +30,34 @@ The reference stays private. Nothing is copied verbatim, and no corpus paths or 
 ## Non-goals
 
 No generation-quality scoring (answer faithfulness) in this task; the ledger schema can carry it later without breaking changes. No multi-collection search in this task.
+
+## Implementation notes
+
+- Item 1 + 3: `src/ragloop/eval.py` holds the golden-set evaluator (the
+  runner-facing eval callable), per-query metrics, latency mean/median/p95,
+  and per-category/per-difficulty breakdowns. Ledger records carry the
+  candidate report under `eval_summary` via the runner's `eval_summary_fn`
+  hook. `ragloop run --dry-run` executes the full gate loop on canned results
+  (`CannedSearchAdapter`, derived deterministically from the golden set,
+  truncated by `top_k`); a live run still needs a reachable Qdrant.
+- Item 2 + 6: `src/ragloop/scoring.py` holds the composite scorer
+  (configurable weights, reference defaults 0.5/0.3/0.2), plus recall@k and
+  nDCG@k from optional qrels. Composite weights are normalized by their sum;
+  questions without qrels contribute 0 under the qrels weights.
+- Item 4: `src/ragloop/qdrant_adapter.py` maps a config mapping (top_k,
+  rerank, rerank_candidates, dense_weight/sparse_weight, reranker_model) to a
+  Qdrant query with RRF fusion prefetch. It is the only module importing
+  qdrant-client. qdrant-client 1.20 has no server-side rerank query model,
+  so rerank is a client-side second stage: the adapter fetches a
+  `rerank_candidates` pool and applies a reranker registered by model name.
+- Item 5: baseline snapshots and compare mode live in `ragloop.ledger`
+  (`snapshot_from_records`, `compare_records`) and the `ragloop report` flags
+  `--snapshot`, `--compare`, `--regression-threshold` (default 0.02).
+- Item 7: `DecisionModelJudge` (engines d1 and jev) and `LLMFallbackJudge`
+  speak documented HTTP contracts and return calibrated confidence (server
+  value clamped, boundary-distance fallback). Unit tests use fake httpx
+  transports; the live benchmark on a public golden set is deferred to the
+  owner and no backend is a default.
+- Deferred to the owner: the live Qdrant integration pass (acceptance
+  criterion 1 on a real collection) and the judge benchmark (acceptance
+  criterion 3).

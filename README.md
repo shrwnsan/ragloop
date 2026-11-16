@@ -16,17 +16,24 @@ A concrete failure this catches: the candidate scores 0.65 against a 0.60 baseli
 
 ## Status
 
-Version 0.1 is a public skeleton. It ships the structure and the decision logic. Retrieval execution comes next.
+Version 0.1 ships the structure, the decision logic, and the evaluation loop
+ported from the reference implementation (docs/tasks/0001-extraction-roadmap.md).
 
 Working today:
 
 - YAML config with a validated search space (discrete values, numeric ranges, fixed parameters)
-- golden set loading and validation, with an optional qrels field reserved for recall@k and nDCG@k scoring
-- a judge interface with a working keyword judge; decision-model and LLM backends are stubs
+- golden set loading and validation, with qrels-based recall@k and nDCG@k scoring
+- composite scoring with configurable weights (default 0.5 top-1, 0.3 weighted relevance, 0.2 keyword coverage)
 - the isolation gate in two modes (alternating evaluation orders, seeded splits)
-- an append-only JSONL results ledger
+- a judge interface with a working keyword judge plus HTTP decision-model and LLM-fallback backends
+- a search adapter that maps a config mapping to a Qdrant query plus optional client-side rerank
+- the full tuning loop, exercisable end to end with `ragloop run --dry-run` (canned results, no Qdrant)
+- an append-only JSONL results ledger with baseline snapshots and compare mode in `ragloop report`
 
-Not wired up yet: the eval and search calls that connect a Qdrant collection to the loop. docs/tasks/0001-extraction-roadmap.md is the port plan. docs/adr/0001-apache-2-license.md records why this repo is Apache-2.0.
+Still open: a live run against a reachable Qdrant (the adapter is done, but the
+integration pass on a real collection is not), and the judge benchmark on a
+public golden set that gates any non-keyword backend from becoming the
+default. docs/adr/0001-apache-2-license.md records why this repo is Apache-2.0.
 
 ## Quickstart
 
@@ -46,7 +53,22 @@ uv run ragloop run --config ragloop.yaml
 uv run ragloop report --ledger ledger.jsonl
 ```
 
-`run` validates the config and the question set today; it exits before executing searches until the eval port lands.
+`run` validates the config today; a live run needs a reachable Qdrant. To
+exercise the whole loop right now, use canned results (no Qdrant, deterministic,
+responds to `top_k`):
+
+```bash
+uv run ragloop run --config ragloop.yaml --dry-run
+```
+
+Save a baseline snapshot after a good run and compare later ledgers against it;
+`compare` fails when relevance regresses by more than the threshold (default
+2 percent):
+
+```bash
+uv run ragloop report --ledger ledger.jsonl --snapshot baseline.json
+uv run ragloop report --ledger ledger.jsonl --compare baseline.json
+```
 
 ## Configuration
 
@@ -76,6 +98,17 @@ isolation:
   margin: 0.0
   seed: 7
 
+# Composite score weights. Defaults match the reference: 0.5 top-1,
+# 0.3 weighted relevance, 0.2 keyword coverage. recall_at_k and ndcg_at_k
+# need a qrels mapping on every golden question; they stay at 0.0 here.
+scoring:
+  weights:
+    top1: 0.5
+    weighted_relevance: 0.3
+    keyword_coverage: 0.2
+    recall_at_k: 0.0
+    ndcg_at_k: 0.0
+
 max_experiments: 20
 ```
 
@@ -92,18 +125,27 @@ YAML or JSON, one entry per question:
     keywords: ["retention", "cohort"]
     category: metrics
     difficulty: medium
-  qrels: {"doc-42": 2}   # optional, reserved for recall@k and nDCG@k
+  qrels: {"doc-42": 2}   # optional, graded relevance for recall@k and nDCG@k
 ```
 
-Only `id`, `query`, and `expected.keywords` are required. Keyword scoring works today; qrels scoring is on the roadmap.
+Only `id`, `query`, and `expected.keywords` are required. Keyword scoring
+works today; questions with `qrels` also get recall@k and nDCG@k, and both
+enter the composite under their configured weights (see `scoring.weights`).
 
 ## Judges
 
 A judge scores one retrieved result set against one golden question and returns a value with a confidence. Backends are swappable, and they are benchmarked like any other parameter: swap one, re-run, and let the isolation gate decide whether the swap helps.
 
 - `keyword` (working): the fraction of expected keywords present in the retrieved text. Deterministic and free, no service needed.
-- `decision_model` (stub): scores with a small decision model. Liquid d1 and TypeSafe Jev are planned.
-- `llm_fallback` (stub): asks a general-purpose LLM to grade relevance when no cheaper judge fits the corpus.
+- `decision_model` (HTTP): scores with a small decision model. Engines: `d1` (Liquid d1) and `jev` (TypeSafe Jev); both speak the same JSON contract (`POST endpoint` with the query and documents, response `{"value": 0.0-1.0, "confidence": 0.0-1.0}`). Set `judge.options.engine` and `judge.options.endpoint`.
+- `llm_fallback` (HTTP): asks a general-purpose LLM to grade relevance when no cheaper judge fits the corpus. Speaks an OpenAI-style chat completions contract; set `judge.options.model` and `judge.options.endpoint`.
+
+Each backend returns a confidence with its score. A backend-reported
+confidence is clamped to [0, 1]; when a backend does not report one, the
+distance to the 0.5 decision boundary (`max(value, 1 - value)`) calibrates
+it, with the raw response kept in the score details. No model-backed judge
+is a default: benchmark each against the keyword judge on a public golden
+set before adopting it.
 
 ## The isolation gate
 
@@ -124,6 +166,12 @@ One JSON object per experiment, appended to a JSONL file:
 ```
 
 Rejected records are first-class. The history shows what the gate caught, not only what it approved.
+
+When the eval runs through the golden-set evaluator (dry-run mode, or a live
+adapter), each record also carries an `eval_summary` with the candidate
+evaluation's per-question metrics, retrieval latency (mean, median, p95), and
+per-category and per-difficulty breakdowns, so records stay diagnostic
+without re-running the eval.
 
 ## Development
 

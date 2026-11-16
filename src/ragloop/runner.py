@@ -14,10 +14,12 @@ Isolation modes:
 - ``seeded_split``: the question set is partitioned into ``splits`` seeded
   parts; the candidate must win on every part.
 
-TODO(port): search and eval execution are not wired yet. The runner consumes
-an ``EvalFn`` (a config mapping plus questions, returning a score) injected
-by the caller. The port that builds a real EvalFn from a Qdrant collection
-and a judge is tracked in docs/tasks/0001-extraction-roadmap.md.
+The eval callable is injected by the caller: build one from a search adapter
+and a judge with :func:`ragloop.eval.build_eval_fn` (live Qdrant adapter or
+canned dry-run adapter). Pass ``eval_summary_fn``
+(see :func:`ragloop.eval.eval_summary_fn`) to carry per-query metrics,
+latency percentiles, and breakdowns into the ledger record's
+``eval_summary`` field.
 """
 
 from __future__ import annotations
@@ -33,6 +35,7 @@ from ragloop.golden_set import GoldenQuestion
 from ragloop.ledger import LEDGER_SCHEMA_VERSION, Ledger
 
 EvalFn = Callable[[Mapping[str, Any], Sequence[GoldenQuestion]], float]
+EvalSummaryFn = Callable[[Mapping[str, Any], Mapping[str, Any]], Mapping[str, Any] | None]
 
 
 class RunnerError(RuntimeError):
@@ -162,11 +165,17 @@ def build_record(
     baseline_config: Mapping[str, Any],
     evidence: IsolationEvidence,
     notes: str = "",
+    eval_summary: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Build one ledger record for a completed experiment."""
+    """Build one ledger record for a completed experiment.
+
+    ``eval_summary``, when given, carries the candidate evaluation's
+    per-query metrics, latency percentiles, and breakdowns so the record is
+    diagnostic without re-running the eval.
+    """
     kept = evidence.kept
     first_pass = evidence.passes[0] if evidence.passes else {}
-    return {
+    record: dict[str, Any] = {
         "schema_version": LEDGER_SCHEMA_VERSION,
         "experiment_id": experiment_id,
         "timestamp": datetime.now(UTC).isoformat(),
@@ -180,6 +189,9 @@ def build_record(
         "isolation": evidence.to_dict(),
         "notes": notes,
     }
+    if eval_summary is not None:
+        record["eval_summary"] = dict(eval_summary)
+    return record
 
 
 class Runner:
@@ -191,11 +203,13 @@ class Runner:
         eval_config: EvalFn,
         questions: Sequence[GoldenQuestion],
         ledger: Ledger,
+        eval_summary_fn: EvalSummaryFn | None = None,
     ) -> None:
         self.config = config
         self.eval_config = eval_config
         self.questions = questions
         self.ledger = ledger
+        self.eval_summary_fn = eval_summary_fn
 
     def run_experiment(
         self, experiment_id: int, proposal: Proposal, baseline_config: Mapping[str, Any]
@@ -209,7 +223,14 @@ class Runner:
             self.eval_config,
             self.questions,
         )
-        record = build_record(experiment_id, proposal, baseline_config, evidence)
+        eval_summary = (
+            self.eval_summary_fn(baseline_config, candidate_config)
+            if self.eval_summary_fn is not None
+            else None
+        )
+        record = build_record(
+            experiment_id, proposal, baseline_config, evidence, eval_summary=eval_summary
+        )
         self.ledger.append(record)
         return record
 

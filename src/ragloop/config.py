@@ -18,6 +18,8 @@ from typing import Any
 
 import yaml
 
+from ragloop.scoring import ScoringWeights, ScoringWeightsError
+
 JUDGE_BACKENDS = ("keyword", "decision_model", "llm_fallback")
 ISOLATION_MODES = ("alternating_orders", "seeded_split")
 
@@ -104,6 +106,7 @@ class RagloopConfig:
     qdrant_url: str = "http://localhost:6333"
     judge: JudgeConfig = field(default_factory=JudgeConfig)
     isolation: IsolationConfig = field(default_factory=IsolationConfig)
+    scoring: ScoringWeights = field(default_factory=ScoringWeights)
     max_experiments: int = 10
 
     def baseline_config(self) -> dict[str, Any]:
@@ -181,6 +184,14 @@ def config_from_dict(data: dict[str, Any]) -> RagloopConfig:
     if isolation.splits < 2:
         raise ConfigError(f"isolation splits must be at least 2, got {isolation.splits}")
 
+    scoring_raw = data.get("scoring") or {}
+    if not isinstance(scoring_raw, dict):
+        raise ConfigError("'scoring' must be a mapping")
+    try:
+        scoring = ScoringWeights.from_config(scoring_raw.get("weights"))
+    except ScoringWeightsError as exc:
+        raise ConfigError(f"invalid 'scoring.weights': {exc}") from exc
+
     max_experiments = int(data.get("max_experiments", 10))
     if max_experiments < 1:
         raise ConfigError(f"max_experiments must be >= 1, got {max_experiments}")
@@ -193,6 +204,7 @@ def config_from_dict(data: dict[str, Any]) -> RagloopConfig:
         qdrant_url=str(data.get("qdrant_url", "http://localhost:6333")),
         judge=judge,
         isolation=isolation,
+        scoring=scoring,
         max_experiments=max_experiments,
     )
 
@@ -248,6 +260,17 @@ isolation:
   mode: alternating_orders
   margin: 0.0
   seed: 7
+
+# Composite score weights. Defaults match the reference: 0.5 top-1,
+# 0.3 weighted relevance, 0.2 keyword coverage. recall_at_k and ndcg_at_k
+# need a qrels mapping on every golden question; they stay at 0.0 here.
+scoring:
+  weights:
+    top1: 0.5
+    weighted_relevance: 0.3
+    keyword_coverage: 0.2
+    recall_at_k: 0.0
+    ndcg_at_k: 0.0
 
 max_experiments: 20
 """
