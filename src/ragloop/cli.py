@@ -313,7 +313,7 @@ def cmd_index(args: argparse.Namespace) -> int:
         return 1
     from qdrant_client import QdrantClient
 
-    client = QdrantClient(url=args.qdrant_url, timeout=120.0)
+    client = QdrantClient(url=args.qdrant_url, timeout=300.0)
 
     console.print(
         f"Indexing {len(docs)} passages into '{args.collection}' at {args.qdrant_url} "

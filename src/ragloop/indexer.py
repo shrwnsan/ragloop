@@ -20,6 +20,7 @@ docs keep their BEIR ids and match qrels directly.
 
 from __future__ import annotations
 
+import time
 import uuid
 from collections.abc import Callable, Iterable, Sequence
 
@@ -108,12 +109,24 @@ def index_corpus(
             build_point(dataset, doc, dense, sparse)
             for doc, (dense, sparse) in zip(current, embeddings, strict=True)
         ]
-        try:
-            client.upsert(collection_name=collection, points=points, wait=True)
-        except Exception as exc:
-            raise IndexerError(
-                f"Qdrant upsert failed for collection {collection!r}: {exc}"
-            ) from exc
+        # Upserts are idempotent (content-derived point IDs, wait=True), so a
+        # timed-out batch is safe to retry. Long embedding pauses between
+        # batches can stall the host-to-VM network path to a containerized
+        # Qdrant or expire a keep-alive connection; the request then never
+        # reaches the server and the client times out. Backoff gives the path
+        # time to recover; the retry lands on a fresh connection.
+        attempts = 4
+        for attempt in range(attempts):
+            try:
+                client.upsert(collection_name=collection, points=points, wait=True)
+                break
+            except Exception as exc:
+                if attempt == attempts - 1:
+                    raise IndexerError(
+                        f"Qdrant upsert failed for collection {collection!r} "
+                        f"after {attempts} attempts: {exc}"
+                    ) from exc
+                time.sleep((5, 15, 30)[attempt])
 
     for doc in docs:
         batch.append(doc)

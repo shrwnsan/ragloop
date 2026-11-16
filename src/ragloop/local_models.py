@@ -20,6 +20,7 @@ per process instead of once per pass.
 from __future__ import annotations
 
 import math
+import os
 from collections.abc import Sequence
 
 from ragloop.judges import RetrievedDoc
@@ -113,6 +114,13 @@ class M3Embedder:
         self.batch_size = batch_size
         self.max_length = max_length
         self._model = None
+        # Cap torch's thread pool so sustained corpus embedding leaves CPU
+        # headroom for everything sharing the host with this process (a
+        # containerized Qdrant's network path included). Override with
+        # RAGLOOP_TORCH_THREADS; 0 keeps torch's default.
+        threads = int(os.environ.get("RAGLOOP_TORCH_THREADS", "4"))
+        if threads:
+            _torch().set_num_threads(threads)
         self.device: str | None = None
         self._cache: dict[str, tuple[list[float], list[tuple[int, float]]]] = {}
 
