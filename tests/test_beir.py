@@ -16,7 +16,9 @@ import pytest
 from ragloop.beir import (
     BeirDownloader,
     BeirError,
+    BeirFiles,
     golden_entries,
+    load_beir_files,
     load_corpus,
     load_qrels,
     load_queries,
@@ -235,14 +237,37 @@ def test_resolve_repo_files_finds_all_corpus_shards():
     assert len(resolved.corpus) == 2
 
 
-def test_resolve_repo_files_fails_loudly_without_qrels():
+def test_resolve_repo_files_tolerates_missing_qrels():
+    """Repos with no qrels at all, or gated siblings, still resolve for indexing."""
+
+    def list_files(repo):
+        if repo.endswith("-qrels"):
+            raise BeirError("listing dataset repo failed: HTTP 401")
+        return ["corpus/train-00000-of-00001.parquet", "queries/train-00000-of-00001.parquet"]
+
+    resolved = resolve_repo_files("acme/ds", split="test", list_files=list_files)
+    assert resolved.qrels is None
+    assert resolved.corpus
+
+
+def test_resolve_repo_files_sibling_split_miss_resolves_without_qrels():
     def list_files(repo):
         if repo.endswith("-qrels"):
             return ["train.tsv"]
         return ["corpus.jsonl", "queries.jsonl"]
 
-    with pytest.raises(BeirError, match="qrels"):
-        resolve_repo_files("acme/ds", split="test", list_files=list_files)
+    resolved = resolve_repo_files("acme/ds", split="test", list_files=list_files)
+    assert resolved.qrels is None
+
+
+def test_load_beir_files_fails_loudly_without_qrels():
+    files = BeirFiles(
+        corpus=(("acme/ds", "corpus.jsonl"),),
+        queries=(("acme/ds", "queries.jsonl"),),
+        qrels=None,
+    )
+    with pytest.raises(BeirError, match="--split train"):
+        load_beir_files(BeirDownloader(cache_dir=Path("/tmp/ragloop-beir-test-cache")), files)
 
 
 def test_resolve_repo_files_fails_without_a_corpus():

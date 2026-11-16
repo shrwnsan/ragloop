@@ -75,7 +75,7 @@ class BeirFiles:
 
     corpus: tuple[tuple[str, str], ...]  # (repo, path)
     queries: tuple[tuple[str, str], ...]
-    qrels: tuple[str, str]  # (repo, path)
+    qrels: tuple[str, str] | None  # (repo, path); None when the repo ships none
 
 
 # ---------------------------------------------------------------------------
@@ -314,12 +314,17 @@ def resolve_repo_files(repo: str, split: str = "test", list_files=None) -> BeirF
     qrels = _qrels_path(files, split)
     qrels_repo = repo
     if qrels is None:
-        # Sibling qrels repo (the split BeIR/<name>-qrels layout).
+        # Sibling qrels repo (the split BeIR/<name>-qrels layout). Its absence
+        # is not fatal: HF answers 401 for nonexistent repos, and repos that
+        # ship no qrels (or only under another split) resolve with qrels=None.
         qrels_repo = f"{repo.rsplit('/', 1)[0]}/{repo.rsplit('/', 1)[1]}-qrels"
-        qrels_repo_files = sorted(list_files(qrels_repo))
-        qrels = _qrels_path(qrels_repo_files, split)
+        try:
+            qrels_repo_files = sorted(list_files(qrels_repo))
+        except BeirError:
+            qrels_repo_files = []
+        qrels = _qrels_path(qrels_repo_files, split) if qrels_repo_files else None
         if qrels is None:
-            raise BeirError(f"no qrels for split {split!r} in {repo} or {qrels_repo}")
+            return BeirFiles(corpus=corpus, queries=queries, qrels=None)
     return BeirFiles(corpus=corpus, queries=queries, qrels=(qrels_repo, qrels))
 
 
@@ -407,6 +412,12 @@ def load_beir_files(
     downloader: BeirDownloader, files: BeirFiles
 ) -> tuple[list[BeirDoc], list[BeirQuery], dict[str, dict[str, int]]]:
     """Download every file of a resolved dataset and parse it."""
+    if files.qrels is None:
+        raise BeirError(
+            "no qrels resolved for this repo (tried in-repo and the sibling "
+            "<name>-qrels repo); NanoBEIR repos ship qrels under the 'train' "
+            "split, so pass --split train"
+        )
     corpus: list[BeirDoc] = []
     for repo, path_in_repo in files.corpus:
         corpus.extend(load_corpus(downloader.fetch(repo, path_in_repo)))

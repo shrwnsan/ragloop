@@ -18,7 +18,7 @@ story() {
   {
     echo "=== [$name] start $(date '+%Y-%m-%d %H:%M:%S')"
     echo "=== [$name] indexing $repo into collection '$collection'"
-    $RAGLOOP index --repo "$repo" --collection "$collection" \
+    $RAGLOOP index --repo "$repo" --collection "$collection" --device cpu \
       --batch-size 32 --cache-dir "$CACHE" \
       || { echo "=== [$name] INDEX FAILED"; return 1; }
     echo "=== [$name] writing golden set"
