@@ -12,20 +12,50 @@ from. Parameters listed under ``fixed`` are pinned for the whole run.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
 import yaml
 
-from ragloop.scoring import ScoringWeights, ScoringWeightsError
+from ragloop.scoring import SCORING_MODES, ScoringWeights, ScoringWeightsError
 
 JUDGE_BACKENDS = ("keyword", "decision_model", "llm_fallback")
 ISOLATION_MODES = ("alternating_orders", "seeded_split")
+DEVICES = ("auto", "cpu", "mps", "cuda")
 
 
 class ConfigError(ValueError):
     """Raised when a config file is missing required keys or holds bad values."""
+
+
+@dataclass(frozen=True)
+class EmbedConfig:
+    """Local query embedding for live runs.
+
+    ``model`` must be a BGE-M3 checkpoint (the dense + sparse one-pass
+    embedder); ``device`` is ``auto``, ``cpu``, ``mps``, or ``cuda``. When
+    this section is present, a live run embeds queries client-side with
+    :class:`ragloop.local_models.M3Embedder`.
+    """
+
+    model: str = "BAAI/bge-m3"
+    device: str = "auto"
+
+
+@dataclass(frozen=True)
+class RerankerConfig:
+    """Local cross-encoder rerankers registered for live runs.
+
+    ``models`` lists reranker checkpoints; each is registered under its
+    model name so a config whose ``reranker_model`` matches uses it.
+    Rerankers default to CPU: sustained cross-encoder inference on MPS
+    wedges the process.
+    """
+
+    models: tuple[str, ...]
+    device: str = "cpu"
+    batch_size: int = 8
 
 
 @dataclass(frozen=True)
@@ -108,6 +138,8 @@ class RagloopConfig:
     isolation: IsolationConfig = field(default_factory=IsolationConfig)
     scoring: ScoringWeights = field(default_factory=ScoringWeights)
     max_experiments: int = 10
+    embed: EmbedConfig | None = None
+    reranker: RerankerConfig | None = None
 
     def baseline_config(self) -> dict[str, Any]:
         """Baseline retrieval config: fixed values plus each parameter's first candidate."""
@@ -191,10 +223,19 @@ def config_from_dict(data: dict[str, Any]) -> RagloopConfig:
         scoring = ScoringWeights.from_config(scoring_raw.get("weights"))
     except ScoringWeightsError as exc:
         raise ConfigError(f"invalid 'scoring.weights': {exc}") from exc
+    mode = scoring_raw.get("mode", "auto")
+    if mode not in SCORING_MODES:
+        raise ConfigError(f"'scoring.mode' must be one of {SCORING_MODES}, got {mode!r}")
+    scoring = replace(scoring, mode=mode)
 
     max_experiments = int(data.get("max_experiments", 10))
     if max_experiments < 1:
         raise ConfigError(f"max_experiments must be >= 1, got {max_experiments}")
+
+    embed_raw = data.get("embed")
+    embed = _parse_embed(embed_raw)
+    reranker_raw = data.get("reranker")
+    reranker = _parse_reranker(reranker_raw)
 
     return RagloopConfig(
         collection=collection,
@@ -206,7 +247,46 @@ def config_from_dict(data: dict[str, Any]) -> RagloopConfig:
         isolation=isolation,
         scoring=scoring,
         max_experiments=max_experiments,
+        embed=embed,
+        reranker=reranker,
     )
+
+
+def _parse_embed(raw: Any) -> EmbedConfig | None:
+    if raw is None:
+        return None
+    if not isinstance(raw, dict):
+        raise ConfigError("'embed' must be a mapping")
+    model = str(raw.get("model", "BAAI/bge-m3"))
+    device = str(raw.get("device", "auto"))
+    if device not in DEVICES:
+        raise ConfigError(f"'embed.device' must be one of {DEVICES}, got {device!r}")
+    if "bge-m3" not in model.lower():
+        raise ConfigError(
+            f"'embed.model' must be a BGE-M3 checkpoint (dense + sparse in one pass), got {model!r}"
+        )
+    return EmbedConfig(model=model, device=device)
+
+
+def _parse_reranker(raw: Any) -> RerankerConfig | None:
+    if raw is None:
+        return None
+    if not isinstance(raw, dict):
+        raise ConfigError("'reranker' must be a mapping")
+    models = raw.get("models")
+    if (
+        not isinstance(models, list)
+        or not models
+        or not all(isinstance(m, str) and m for m in models)
+    ):
+        raise ConfigError("'reranker.models' needs a non-empty list of model names")
+    device = str(raw.get("device", "cpu"))
+    if device not in DEVICES:
+        raise ConfigError(f"'reranker.device' must be one of {DEVICES}, got {device!r}")
+    batch_size = int(raw.get("batch_size", 8))
+    if batch_size < 1:
+        raise ConfigError(f"'reranker.batch_size' must be >= 1, got {batch_size}")
+    return RerankerConfig(models=tuple(models), device=device, batch_size=batch_size)
 
 
 def _parse_parameter(name: str, body: Any) -> ParameterSpec:
@@ -264,7 +344,11 @@ isolation:
 # Composite score weights. Defaults match the reference: 0.5 top-1,
 # 0.3 weighted relevance, 0.2 keyword coverage. recall_at_k and ndcg_at_k
 # need a qrels mapping on every golden question; they stay at 0.0 here.
+# mode: auto scores qrels-carrying questions from their judgments (the judge
+# is bypassed) and everything else keyword-based; 'keywords' and 'qrels'
+# force one behavior for every question.
 scoring:
+  mode: auto
   weights:
     top1: 0.5
     weighted_relevance: 0.3
@@ -273,6 +357,20 @@ scoring:
     ndcg_at_k: 0.0
 
 max_experiments: 20
+
+# A live run embeds queries client-side when this section is present
+# (requires the embed extra: uv sync --extra embed). BGE-M3 yields the
+# dense and sparse query vectors in one pass.
+# embed:
+#   model: BAAI/bge-m3
+#   device: auto
+
+# Register cross-encoder rerankers for live runs (rerankers run on CPU:
+# sustained MPS rerank wedges the process).
+# reranker:
+#   models: [BAAI/bge-reranker-v2-m3]
+#   device: cpu
+#   batch_size: 8
 """
 
 

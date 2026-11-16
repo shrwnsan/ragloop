@@ -94,3 +94,21 @@ def test_malformed_yaml_rejected(tmp_path):
 def test_entry_not_a_mapping_rejected():
     with pytest.raises(GoldenSetError, match="question #0"):
         golden_set_from_data(["just a string"])
+
+
+def test_keywords_optional_when_qrels_present():
+    entry = {
+        "id": "q-100",
+        "query": "judged query",
+        "expected": {"category": "beir", "difficulty": "medium"},
+        "qrels": {"doc-1": 2, "doc-2": 0},
+    }
+    question = golden_set_from_data([entry]).questions[0]
+    assert question.keywords == ()
+    assert question.qrels == {"doc-1": 2, "doc-2": 0}
+
+
+def test_keywords_still_required_without_qrels():
+    entry = {"id": "q-101", "query": "keyword query", "expected": {}}
+    with pytest.raises(GoldenSetError, match="keywords are optional only when"):
+        golden_set_from_data([entry])

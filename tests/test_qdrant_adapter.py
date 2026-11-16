@@ -235,3 +235,37 @@ def test_client_errors_surface_as_qdrant_search_errors():
     adapter = QdrantSearchAdapter("demo-docs", client=BrokenClient(), embed=_embed)
     with pytest.raises(QdrantSearchError, match="Qdrant query failed"):
         adapter.search({"top_k": 3, "dense_weight": 1.0}, "q")
+
+
+def test_sparse_embed_callable_takes_precedence_over_the_sparse_model():
+    sparse_vectors = []
+
+    def sparse_embed(query):
+        sparse_vectors.append(query)
+        return models.SparseVector(indices=[3], values=[1.5])
+
+    adapter = QdrantSearchAdapter(
+        "demo-docs",
+        client=FakeClient([]),
+        embed=_embed,
+        sparse_embed=sparse_embed,
+        sparse_model="unused-server-model",
+    )
+    plan = adapter.build_query(search_params_from_config({"top_k": 4}), "q")
+    dense, sparse = plan.prefetch
+    assert sparse.query == models.SparseVector(indices=[3], values=[1.5])
+    assert sparse_vectors == ["q"]
+
+
+def test_payload_id_overrides_the_point_id():
+    point = _point("uuid-1", 0.9, {"id": "corpus-doc-7", "title": "T", "content": "C"})
+    adapter = QdrantSearchAdapter("demo-docs", client=FakeClient([point]), embed=_embed)
+    docs = adapter.search({"top_k": 3, "dense_weight": 1.0}, "q")
+    assert docs[0].id == "corpus-doc-7"
+
+
+def test_missing_payload_id_falls_back_to_the_point_id():
+    point = _point("uuid-1", 0.9, {"title": "T"})
+    adapter = QdrantSearchAdapter("demo-docs", client=FakeClient([point]), embed=_embed)
+    docs = adapter.search({"top_k": 3, "dense_weight": 1.0}, "q")
+    assert docs[0].id == "uuid-1"

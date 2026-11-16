@@ -13,10 +13,12 @@ Each entry in the set looks like this::
         "qrels": {"doc-42": 2}
     }
 
-Only ``id``, ``query``, and ``expected.keywords`` are required. ``category``
-and ``difficulty`` default to ``general`` and ``medium``. ``qrels`` maps
-document ids to relevance grades and is optional; scoring from qrels
-(recall@k, nDCG@k) is planned alongside the existing keyword scoring.
+Only ``id`` and ``query`` are required. ``expected.keywords`` is required as
+well, unless the entry carries ``qrels``: qrels-scored entries (recall@k,
+nDCG@k from document-id judgments) bypass the keyword judge, so keywords are
+meaningless there and may be omitted. ``category`` and ``difficulty`` default
+to ``general`` and ``medium``. ``qrels`` maps document ids to relevance
+grades and is optional.
 
 Files can be YAML or JSON. :func:`load_golden_set` validates every entry and
 raises :class:`GoldenSetError` naming the offending question on the first
@@ -39,11 +41,16 @@ class GoldenSetError(ValueError):
 
 @dataclass(frozen=True)
 class GoldenQuestion:
-    """One benchmark question with its expected-answer hints."""
+    """One benchmark question with its expected-answer hints.
+
+    ``keywords`` is empty exactly when the question carries ``qrels`` and
+    was written without keywords: qrels-scored questions bypass the keyword
+    judge, so nothing is lost by omitting them.
+    """
 
     id: str
     query: str
-    keywords: tuple[str, ...]
+    keywords: tuple[str, ...] = ()
     category: str = "general"
     difficulty: str = "medium"
     qrels: dict[str, int] | None = None
@@ -111,13 +118,23 @@ def _parse_question(index: int, entry: Any) -> GoldenQuestion:
     if not isinstance(expected, dict):
         raise GoldenSetError(f"{where} needs an 'expected' mapping")
 
-    keywords = expected.get("keywords")
-    if (
-        not isinstance(keywords, list)
-        or not keywords
-        or not all(isinstance(kw, str) and kw.strip() for kw in keywords)
-    ):
-        raise GoldenSetError(f"{where} needs a non-empty 'expected.keywords' list of strings")
+    qrels = _parse_qrels(where, entry.get("qrels"))
+
+    keywords_raw = expected.get("keywords")
+    if keywords_raw is None and qrels is not None:
+        # qrels-scored entries bypass the keyword judge, so keywords are optional.
+        keywords = ()
+    else:
+        if (
+            not isinstance(keywords_raw, list)
+            or not keywords_raw
+            or not all(isinstance(kw, str) and kw.strip() for kw in keywords_raw)
+        ):
+            raise GoldenSetError(
+                f"{where} needs a non-empty 'expected.keywords' list of strings "
+                "(keywords are optional only when the question carries 'qrels')"
+            )
+        keywords = tuple(keywords_raw)
 
     category = expected.get("category", "general")
     difficulty = expected.get("difficulty", "medium")
@@ -125,8 +142,6 @@ def _parse_question(index: int, entry: Any) -> GoldenQuestion:
         raise GoldenSetError(f"{where} needs a non-empty string 'expected.category'")
     if not isinstance(difficulty, str) or not difficulty.strip():
         raise GoldenSetError(f"{where} needs a non-empty string 'expected.difficulty'")
-
-    qrels = _parse_qrels(where, entry.get("qrels"))
 
     return GoldenQuestion(
         id=qid,

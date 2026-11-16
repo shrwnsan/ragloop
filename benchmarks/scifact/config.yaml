@@ -1,0 +1,25 @@
+collection: scifact
+golden_set: golden.yaml
+qdrant_url: http://localhost:6333
+embed:
+  model: BAAI/bge-m3
+  device: auto
+search_space:
+  parameters:
+    top_k:
+      values: [5, 3, 10]
+    dense_weight:
+      values: [1.0, 0.7, 0.5]
+judge:
+  backend: keyword
+isolation:
+  mode: alternating_orders
+scoring:
+  mode: qrels
+  weights:
+    top1: 0.0
+    weighted_relevance: 0.0
+    keyword_coverage: 0.0
+    recall_at_k: 0.5
+    ndcg_at_k: 0.5
+max_experiments: 6

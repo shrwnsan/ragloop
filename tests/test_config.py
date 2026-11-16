@@ -6,8 +6,10 @@ import pytest
 
 from ragloop.config import (
     ConfigError,
+    EmbedConfig,
     ParameterSpec,
     RangeSpec,
+    RerankerConfig,
     config_from_dict,
     config_template,
     load_config,
@@ -181,3 +183,57 @@ def test_template_carries_the_reference_scoring_weights(tmp_path):
     path.write_text(config_template(), encoding="utf-8")
     config = load_config(path)
     assert config.scoring == ScoringWeights()
+
+
+# --- scoring mode --------------------------------------------------------------
+
+
+def test_scoring_mode_defaults_to_auto_and_parses():
+    config = config_from_dict(_base_config())
+    assert config.scoring.mode == "auto"
+    config = config_from_dict(_base_config(scoring={"mode": "qrels"}))
+    assert config.scoring.mode == "qrels"
+    config = config_from_dict(_base_config(scoring={"mode": "keywords"}))
+    assert config.scoring.mode == "keywords"
+
+
+def test_scoring_mode_rejects_unknown_values():
+    with pytest.raises(ConfigError, match="'scoring.mode'"):
+        config_from_dict(_base_config(scoring={"mode": "fuzzy"}))
+
+
+# --- embed and reranker sections ------------------------------------------------
+
+
+def test_embed_section_parses():
+    config = config_from_dict(_base_config(embed={"model": "BAAI/bge-m3", "device": "mps"}))
+    assert config.embed == EmbedConfig(model="BAAI/bge-m3", device="mps")
+    assert config_from_dict(_base_config()).embed is None
+
+
+def test_embed_section_requires_a_bge_m3_model_and_known_device():
+    with pytest.raises(ConfigError, match="BGE-M3"):
+        config_from_dict(_base_config(embed={"model": "some-other/model"}))
+    with pytest.raises(ConfigError, match="'embed.device'"):
+        config_from_dict(_base_config(embed={"device": "tpu"}))
+    with pytest.raises(ConfigError, match="'embed' must be a mapping"):
+        config_from_dict(_base_config(embed="BAAI/bge-m3"))
+
+
+def test_reranker_section_parses():
+    config = config_from_dict(
+        _base_config(reranker={"models": ["BAAI/bge-reranker-v2-m3"], "device": "cpu"})
+    )
+    assert config.reranker == RerankerConfig(
+        models=("BAAI/bge-reranker-v2-m3",), device="cpu", batch_size=8
+    )
+    assert config_from_dict(_base_config()).reranker is None
+
+
+def test_reranker_section_validates_models_and_batch_size():
+    with pytest.raises(ConfigError, match="'reranker.models'"):
+        config_from_dict(_base_config(reranker={"models": []}))
+    with pytest.raises(ConfigError, match="'reranker.device'"):
+        config_from_dict(_base_config(reranker={"models": ["m"], "device": "xpu"}))
+    with pytest.raises(ConfigError, match="batch_size"):
+        config_from_dict(_base_config(reranker={"models": ["m"], "batch_size": 0}))

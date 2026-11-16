@@ -1,23 +1,25 @@
-# Python
+
 __pycache__/
-*.py[cod]
-*.egg-info/
-dist/
-build/
-
-# Virtual environments
-.venv/
-
-# Tooling caches
-.pytest_cache/
-.ruff_cache/
+!benchmarks/**
+.cache/
 .coverage
 .coverage.*
-htmlcov/
-
-# uv (uv.lock is committed)
-
-# Local run artifacts
-ledger.jsonl
-*.ledger.jsonl
 .DS_Store
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.egg-info/
+*.ledger.jsonl
+*.py[cod]
+# Benchmark run logs stay out of git; the ledgers and snapshots under
+# benchmarks/ are the committable receipts (see benchmarks/README.md).
+# Local run artifacts
+# Python
+# Tooling caches
+# uv (uv.lock is committed)
+# Virtual environments
+build/
+dist/
+htmlcov/
+ledger.jsonl
+logs/

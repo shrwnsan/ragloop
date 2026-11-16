@@ -24,8 +24,14 @@ The mapping (all keys optional except where noted):
 
 Dense query vectors come from an injected ``embed`` callable or from
 server-side inference via ``dense_model`` (a :class:`qdrant_client.models.Document`).
-Sparse query vectors come from ``sparse_model`` (for example a bm25-style
-model id).
+Sparse query vectors come from an injected ``sparse_embed`` callable (a
+client-side sparse encoder such as BGE-M3 lexical weights), or from
+``sparse_model`` (for example a bm25-style model id), checked in that order.
+
+Point payloads may carry their own ``id``; when present it overrides the
+point id in the returned :class:`RetrievedDoc`. Indexers use this to hand
+back stable external document ids (BEIR corpus ids, say) so downstream
+scoring can match them against qrels without a lookup table.
 
 Server-side reranking is not part of qdrant-client 1.20's query models, so
 rerank is a client-side second stage: the adapter looks up
@@ -155,6 +161,7 @@ class QdrantSearchAdapter:
         dense_model: str = "",
         sparse_model: str = "",
         embed: Callable[[str], list[float]] | None = None,
+        sparse_embed: Callable[[str], models.SparseVector] | None = None,
         rerankers: Mapping[str, RerankerFn] | None = None,
         timeout_s: float = 30.0,
     ) -> None:
@@ -164,6 +171,7 @@ class QdrantSearchAdapter:
         self.dense_model = dense_model
         self.sparse_model = sparse_model
         self.embed = embed
+        self.sparse_embed = sparse_embed
         self.rerankers = dict(rerankers or {})
         self._client = (
             client if client is not None else QdrantClient(url=qdrant_url, timeout=int(timeout_s))
@@ -240,12 +248,13 @@ class QdrantSearchAdapter:
         )
 
     def _sparse_query(self, query: str) -> Any:
-        if not self.sparse_model:
-            raise SearchConfigError(
-                "cannot build a sparse query: configure sparse_model "
-                "(for example a bm25-style model id)"
-            )
-        return models.Document(text=query, model=self.sparse_model)
+        if self.sparse_embed is not None:
+            return self.sparse_embed(query)
+        if self.sparse_model:
+            return models.Document(text=query, model=self.sparse_model)
+        raise SearchConfigError(
+            "cannot build a sparse query: configure a sparse_embed callable or sparse_model"
+        )
 
     def _apply_reranker(
         self, model: str, query: str, docs: Sequence[RetrievedDoc]
@@ -262,8 +271,11 @@ class QdrantSearchAdapter:
         payload = point.payload if isinstance(point.payload, dict) else {}
         title = payload.get("title", "")
         content = payload.get("content", "")
+        # A payload id (stable external document id) wins over the point id so
+        # scoring can match retrieved docs against qrels without a lookup.
+        doc_id = payload.get("id") or str(point.id)
         return RetrievedDoc(
-            id=str(point.id),
+            id=doc_id if isinstance(doc_id, str) else str(doc_id),
             title=title if isinstance(title, str) else "",
             content=content if isinstance(content, str) else "",
             score=float(point.score),

@@ -9,7 +9,7 @@ import yaml
 
 from ragloop.cli import main
 from ragloop.config import config_template
-from ragloop.golden_set import GoldenQuestion
+from ragloop.golden_set import GoldenQuestion, load_golden_set
 from ragloop.ledger import Ledger
 from ragloop.runner import IsolationEvidence, Proposal, build_record
 
@@ -48,13 +48,15 @@ def test_init_force_overwrites(tmp_path):
     assert config_path.read_text(encoding="utf-8") == config_template()
 
 
-def test_run_validates_config_and_reports_pending_port(tmp_path, capsys):
+def test_run_without_embed_section_reports_how_to_go_live(tmp_path, capsys):
+    """A live run needs client-side embedding; without the embed section, say so."""
     config_path = _write_valid_setup(tmp_path)
     exit_code = main(["run", "--config", str(config_path)])
-    assert exit_code == 2
+    assert exit_code == 1
     output = capsys.readouterr().out
     assert "2 golden questions" in output
-    assert "not wired yet" in output
+    assert "'embed' section" in output
+    assert "--dry-run" in output
 
 
 def test_run_rejects_missing_config(tmp_path, capsys):
@@ -173,15 +175,6 @@ def test_run_dry_run_keeps_a_verified_top_k_improvement(tmp_path):
     assert record["new_value"] == 3
 
 
-def test_run_without_dry_run_still_reports_pending_live_execution(tmp_path, capsys):
-    config_path = _write_valid_setup(tmp_path)
-    exit_code = main(["run", "--config", str(config_path)])
-    assert exit_code == 2
-    output = capsys.readouterr().out
-    assert "not wired yet" in output
-    assert "--dry-run" in output
-
-
 # --- report: baseline snapshots and compare mode ------------------------------
 
 
@@ -277,3 +270,190 @@ def _append_kept_records(path, candidate: float) -> None:
     )
     ledger = Ledger(path)
     ledger.append(build_record(1, Proposal(parameter="top_k", value=10), {"top_k": 5}, evidence))
+
+
+# --- run live: wiring guards ---------------------------------------------------
+
+
+class _FakeCollectionsClient:
+    """Claims the template collection exists so run_live proceeds."""
+
+    def __init__(self, *args, **kwargs):
+        pass
+
+    def get_collections(self):
+        collection = type("C", (), {"name": "my-docs"})
+        return type("R", (), {"collections": [collection]})
+
+
+def test_live_run_with_embed_section_builds_a_loop(monkeypatch, tmp_path, capsys):
+    config_path = _write_valid_setup(tmp_path)
+    config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    config["embed"] = {"model": "BAAI/bge-m3", "device": "cpu"}
+    config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
+
+    searched = []
+
+    class LiveFakeAdapter:
+        def search(self, retrieval_config, query):
+            searched.append(query)
+            return []
+
+    def fake_build_live_adapter(config):
+        return LiveFakeAdapter()
+
+    monkeypatch.setattr("ragloop.cli.build_live_adapter", fake_build_live_adapter)
+    monkeypatch.setattr("qdrant_client.QdrantClient", _FakeCollectionsClient)
+    ledger = tmp_path / "ledger.jsonl"
+    exit_code = main(["run", "--config", str(config_path), "--ledger", str(ledger)])
+    output = capsys.readouterr().out
+    assert exit_code == 0
+    assert "Live run" in output
+    assert Ledger(ledger).read_all()
+
+
+def test_live_run_reports_an_unreachable_qdrant(tmp_path, capsys):
+    class DeadClient:
+        def __init__(self, *args, **kwargs):
+            raise ConnectionError("refused")
+
+    config_path = _write_valid_setup(tmp_path)
+    config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    config["embed"] = {"model": "BAAI/bge-m3"}
+    config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
+    import qdrant_client
+
+    monkeypatch_unreachable(qdrant_client, DeadClient)
+    exit_code = main(["run", "--config", str(config_path)])
+    output = capsys.readouterr().out
+    assert exit_code == 1
+    assert "cannot reach Qdrant" in output
+
+
+def monkeypatch_unreachable(qdrant_client, dead_client):
+    # run_live imports QdrantClient inside the function, so patch the module attr.
+    qdrant_client.QdrantClient = dead_client
+
+
+# --- ragloop index ---------------------------------------------------------------
+
+
+class _FakeIndexClient:
+    def __init__(self, *args, **kwargs):
+        self.points = 0
+
+    def get_collections(self):
+        return type("R", (), {"collections": []})
+
+    def create_collection(self, collection_name, **kwargs):
+        pass
+
+    def upsert(self, collection_name, points, wait=False):
+        self.points += len(points)
+
+    def count(self, collection_name, exact=False):
+        return type("N", (), {"count": self.points})
+
+
+def test_index_command_seeds_a_collection_from_a_local_corpus(monkeypatch, tmp_path, capsys):
+
+    corpus = tmp_path / "corpus.jsonl"
+    corpus.write_text('{"_id": "d1", "title": "T", "text": "body"}\n', encoding="utf-8")
+    monkeypatch.setattr("ragloop.cli.make_embedder", lambda *a, **k: object())
+    monkeypatch.setattr("ragloop.cli.index_corpus", _spy_index_corpus)
+    monkeypatch.setattr("qdrant_client.QdrantClient", _FakeIndexClient)
+    exit_code = main(
+        [
+            "index",
+            "--corpus",
+            str(corpus),
+            "--collection",
+            "demo",
+            "--qdrant-url",
+            "http://localhost:6333",
+        ]
+    )
+    output = capsys.readouterr().out
+    assert exit_code == 0
+    assert "collection holds" in output
+
+
+def _spy_index_corpus(docs, embedder, client, collection, dataset, batch_size=16, on_batch=None):
+    assert len(docs) == 1
+    assert collection == "demo"
+    return len(docs)
+
+
+def test_index_requires_repo_or_corpus(monkeypatch, tmp_path, capsys):
+    monkeypatch.setattr("ragloop.cli.make_embedder", lambda *a, **k: object())
+    monkeypatch.setattr("qdrant_client.QdrantClient", _FakeIndexClient)
+    exit_code = main(["index", "--collection", "demo"])
+    output = capsys.readouterr().out
+    assert exit_code == 1
+    assert "--repo or --corpus" in output
+
+
+# --- ragloop beir-golden -----------------------------------------------------------
+
+
+def test_beir_golden_writes_a_loadable_golden_set(monkeypatch, tmp_path, capsys):
+    from ragloop.beir import BeirFiles
+
+    monkeypatch.setattr(
+        "ragloop.cli.resolve_repo_files",
+        lambda repo, split="test": BeirFiles(
+            corpus=((repo, "corpus.jsonl"),),
+            queries=((repo, "queries.jsonl"),),
+            qrels=(repo, "qrels/test.tsv"),
+        ),
+    )
+    monkeypatch.setattr(
+        "ragloop.cli.load_beir_files",
+        lambda downloader, files: (
+            [],
+            [type("Q", (), {"id": "q1", "text": "judged query"})()],
+            {"q1": {"d1": 2}},
+        ),
+    )
+    output_path = tmp_path / "golden_set.yaml"
+    exit_code = main(
+        [
+            "beir-golden",
+            "--repo",
+            "acme/ds",
+            "--split",
+            "test",
+            "--output",
+            str(output_path),
+        ]
+    )
+    assert exit_code == 0
+    golden = load_golden_set(output_path)
+    assert len(golden) == 1
+    assert golden.questions[0].qrels == {"d1": 2}
+    assert "beir-golden --repo acme/ds --split test" in output_path.read_text(encoding="utf-8")
+
+
+def test_beir_golden_reports_datasets_with_no_judged_queries(monkeypatch, tmp_path, capsys):
+    from ragloop.beir import BeirFiles
+
+    monkeypatch.setattr(
+        "ragloop.cli.resolve_repo_files",
+        lambda repo, split="test": BeirFiles(
+            corpus=((repo, "corpus.jsonl"),),
+            queries=((repo, "queries.jsonl"),),
+            qrels=(repo, "qrels/test.tsv"),
+        ),
+    )
+    monkeypatch.setattr("ragloop.cli.load_beir_files", lambda downloader, files: ([], [], {}))
+    exit_code = main(
+        [
+            "beir-golden",
+            "--repo",
+            "acme/ds",
+            "--output",
+            str(tmp_path / "golden_set.yaml"),
+        ]
+    )
+    assert exit_code == 1
+    assert "no judged queries" in capsys.readouterr().out
