@@ -1,0 +1,11 @@
+{
+  "config": {
+    "top_k": 10
+  },
+  "experiments": 4,
+  "kept": 1,
+  "kind": "ragloop_baseline_snapshot",
+  "schema_version": 1,
+  "score": 0.6016603955274852,
+  "source": "benchmarks/nanobeir-nanofiqa2018/ledger.jsonl"
+}

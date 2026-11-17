@@ -1,0 +1,12 @@
+{
+  "config": {
+    "dense_weight": 0.5,
+    "top_k": 10
+  },
+  "experiments": 4,
+  "kept": 3,
+  "kind": "ragloop_baseline_snapshot",
+  "schema_version": 1,
+  "score": 0.7824230890155512,
+  "source": "benchmarks/nanobeir-nanoscifact/ledger.jsonl"
+}

@@ -41,8 +41,8 @@ story() {
     $RAGLOOP run --config "$PWD/$d/config.yaml" \
       --ledger "$PWD/$d/ledger.jsonl" \
       || { echo "=== [$name] RUN FAILED"; return 1; }
-    $RAGLOOP report --ledger "$PWD/$d/ledger.jsonl" \
-      --snapshot "$PWD/$d/snapshot.json" \
+    $RAGLOOP report --ledger "$d/ledger.jsonl" \
+      --snapshot "$d/snapshot.json" \
       || { echo "=== [$name] SNAPSHOT FAILED"; return 1; }
     echo "=== [$name] complete $(date '+%Y-%m-%d %H:%M:%S')"
   } >> "$log" 2>&1
