@@ -114,13 +114,7 @@ class M3Embedder:
         self.batch_size = batch_size
         self.max_length = max_length
         self._model = None
-        # Cap torch's thread pool so sustained corpus embedding leaves CPU
-        # headroom for everything sharing the host with this process (a
-        # containerized Qdrant's network path included). Override with
-        # RAGLOOP_TORCH_THREADS; 0 keeps torch's default.
-        threads = int(os.environ.get("RAGLOOP_TORCH_THREADS", "4"))
-        if threads:
-            _torch().set_num_threads(threads)
+        self._threads = int(os.environ.get("RAGLOOP_TORCH_THREADS", "4"))
         self.device: str | None = None
         self._cache: dict[str, tuple[list[float], list[tuple[int, float]]]] = {}
 
@@ -135,6 +129,13 @@ class M3Embedder:
                 "(`uv sync --extra embed`) to embed locally"
             ) from exc
         self.device = resolve_device(self.device_request)
+        # Cap torch's thread pool so sustained corpus embedding leaves CPU
+        # headroom for everything sharing the host with this process (a
+        # containerized Qdrant's network path included). Lazy: torch is only
+        # imported after the embed extra is confirmed present. 0 keeps
+        # torch's default; RAGLOOP_TORCH_THREADS overrides.
+        if self._threads:
+            _torch().set_num_threads(self._threads)
         # fp16 is proven on CUDA only; MPS fp16 was not validated for this model.
         use_fp16 = self.device == "cuda"
         self._model = BGEM3FlagModel(
