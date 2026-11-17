@@ -324,6 +324,11 @@ def cmd_index(args: argparse.Namespace) -> int:
         console.print(f"  {indexed}/{len(docs)} embedded+upserted (last batch {batch})")
 
     try:
+
+        def fresh_upsert_client():
+            """Fresh connection per upsert attempt (see index_corpus docstring)."""
+            return QdrantClient(url=args.qdrant_url, timeout=300.0)
+
         count = index_corpus(
             docs,
             embedder,
@@ -332,6 +337,7 @@ def cmd_index(args: argparse.Namespace) -> int:
             dataset=args.repo or args.collection,
             batch_size=args.batch_size,
             on_batch=on_batch,
+            upsert_client_factory=fresh_upsert_client,
         )
         final = count_points(client, args.collection)
     except (IndexerError, ModelBackendError) as exc:

@@ -8,6 +8,7 @@ set -u
 cd "$(dirname "$0")/.."
 RAGLOOP=.venv/bin/ragloop
 CACHE=.cache/hf
+export RAGLOOP_TORCH_THREADS="${RAGLOOP_TORCH_THREADS:-6}"
 mkdir -p logs "$CACHE"
 
 story() {

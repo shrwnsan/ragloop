@@ -95,8 +95,17 @@ def index_corpus(
     dataset: str,
     batch_size: int = 16,
     on_batch: Callable[[int, int], None] | None = None,
+    upsert_client_factory: Callable[[], object] | None = None,
 ) -> int:
-    """Embed and upsert a corpus in batches; returns the number of points."""
+    """Embed and upsert a corpus in batches; returns the number of points.
+
+    ``upsert_client_factory`` optionally supplies a fresh QdrantClient per
+    upsert attempt. Batch embedding leaves each connection idle for minutes,
+    and a forwarded container network path can silently drop such idle
+    connections: the pooled socket then times out on every reuse while the
+    server never sees the request. A fresh connection per attempt sidesteps
+    the stale-socket class entirely; upserts stay idempotent either way.
+    """
     ensure_collection(client, collection, embedder.DENSE_DIM)
     indexed = 0
     batch: list[BeirDoc] = []
@@ -117,10 +126,18 @@ def index_corpus(
         # time to recover; the retry lands on a fresh connection.
         attempts = 4
         for attempt in range(attempts):
+            upsert_client = upsert_client_factory() if upsert_client_factory else client
             try:
-                client.upsert(collection_name=collection, points=points, wait=True)
+                upsert_client.upsert(collection_name=collection, points=points, wait=True)
+                if upsert_client is not client:
+                    upsert_client.close()
                 break
             except Exception as exc:
+                if upsert_client is not client:
+                    try:
+                        upsert_client.close()
+                    except Exception:
+                        pass
                 if attempt == attempts - 1:
                     raise IndexerError(
                         f"Qdrant upsert failed for collection {collection!r} "

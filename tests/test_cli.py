@@ -378,7 +378,7 @@ def test_index_command_seeds_a_collection_from_a_local_corpus(monkeypatch, tmp_p
     assert "collection holds" in output
 
 
-def _spy_index_corpus(docs, embedder, client, collection, dataset, batch_size=16, on_batch=None):
+def _spy_index_corpus(docs, embedder, client, collection, dataset, batch_size=16, on_batch=None, **kwargs):
     assert len(docs) == 1
     assert collection == "demo"
     return len(docs)
