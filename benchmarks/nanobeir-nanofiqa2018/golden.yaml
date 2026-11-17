@@ -1,0 +1,436 @@
+# Golden set generated from BEIR qrels. Every entry scores from its 'qrels'
+# (recall@k / nDCG@k document judgments); the keyword judge is bypassed, so
+# entries carry no keywords. Generate with:
+#   ragloop beir-golden --repo zeta-alpha-ai/NanoFiQA2018 --split train
+- id: '3357'
+  query: Why big clients want the contractor to be incorporated before giving them
+    work
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '209974': 1
+- id: '4785'
+  query: What is the difference between a structured collar and a normal collar in
+    finance?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '37517': 1
+- id: '106'
+  query: What approaches are there for pricing a small business?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '76695': 1
+- id: '5083'
+  query: Co-signer deceased
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '305509': 1
+    '138845': 1
+- id: '3033'
+  query: Tax consequences of changing state residency?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '571430': 1
+    '265866': 1
+- id: '3189'
+  query: Diversify my retirement investments with a Roth IRA
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '225395': 1
+    '272840': 1
+- id: '6199'
+  query: How can all these countries owe so much money?  Why & where did they borrow
+    it from?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '414693': 1
+    '584273': 1
+    '239214': 1
+    '169921': 1
+- id: '9548'
+  query: How do I research, analyze, and choose the right mutual fund for a roth ira?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '297290': 1
+- id: '3453'
+  query: How does spot-futures arbitrage work in the gold market?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '418626': 1
+    '233635': 1
+- id: '1736'
+  query: How can people have such high credit card debts?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '399406': 1
+    '396933': 1
+    '25543': 1
+    '562896': 1
+    '443419': 1
+- id: '2724'
+  query: How do you determine the dividend payout date for Mutual Funds?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '491472': 1
+    '32172': 1
+- id: '1783'
+  query: Freelancing Tax implication
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '332314': 1
+- id: '6787'
+  query: Would it make sense to sell a stock, then repurchase it for tax purposes?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '587120': 1
+- id: '4286'
+  query: Given advice “buy term insurance and invest the rest”, how should one “invest
+    the rest”?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '70460': 1
+    '566069': 1
+- id: '7071'
+  query: ESPP strategy - Sell right away or hold?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '124230': 1
+    '238629': 1
+- id: '6410'
+  query: Will an ETF immediately reflect a reconstitution of underlying index
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '471723': 1
+- id: '2296'
+  query: How does a bank make money on an interest free secured loan?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '396853': 1
+    '106424': 1
+    '400009': 1
+    '119298': 1
+    '83330': 1
+    '366594': 1
+    '279897': 1
+    '253563': 1
+    '130850': 1
+- id: '8034'
+  query: What is the average cost of a portfolio on a trading site?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '597351': 1
+- id: '26'
+  query: Applying for and receiving business credit
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '285255': 1
+    '350819': 1
+- id: '10414'
+  query: What is considered high or low when talking about volume?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '79807': 1
+    '303325': 1
+- id: '94'
+  query: Using credit card points to pay for tax deductible business expenses
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '245447': 1
+- id: '5981'
+  query: Is it a good investment for a foreigner to purchase a flat/apartment in China?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '564554': 1
+    '245532': 1
+    '171483': 1
+    '286182': 1
+    '210439': 1
+- id: '604'
+  query: Is there a dollar amount that, when adding Massachusetts Sales Tax, precisely
+    equals $200?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '451443': 1
+    '231947': 1
+    '261622': 1
+- id: '2385'
+  query: As director, can I invoice my self-owned company?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '407654': 1
+    '373059': 1
+- id: '10447'
+  query: Is there an advantage to a traditional but non-deductable IRA over a taxable
+    account? [duplicate]
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '382236': 1
+    '152096': 1
+    '300721': 1
+- id: '11039'
+  query: Pay off credit card debt or earn employer 401(k) match?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '53544': 1
+    '202768': 1
+    '353625': 1
+    '293531': 1
+    '249063': 1
+    '79363': 1
+    '330058': 1
+    '91183': 1
+- id: '2587'
+  query: Typically how many digits are in a cheque number?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '89326': 1
+- id: '4312'
+  query: Is it true that 90% of investors lose their money?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '116647': 1
+    '222639': 1
+    '135845': 1
+    '167950': 1
+    '282435': 1
+    '399149': 1
+    '507284': 1
+- id: '1920'
+  query: Clarification on student expenses - To file the tax for the next year
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '269943': 1
+- id: '4600'
+  query: Why government bonds fluctuate so much, even though interest rates don't
+    change that often?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '482415': 1
+- id: '988'
+  query: Where should I invest my savings?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '226053': 1
+    '107688': 1
+- id: '9385'
+  query: Meaning of reinvestment
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '403755': 1
+- id: '10246'
+  query: Understanding the T + 3 settlement days rule
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '512984': 1
+    '77573': 1
+- id: '2348'
+  query: Why can't you just have someone invest for you and split the profits (and
+    losses) with him?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '211867': 1
+    '247486': 1
+    '381757': 1
+    '447619': 1
+    '566573': 1
+    '410166': 1
+    '211622': 1
+    '474234': 1
+    '306430': 1
+    '268261': 1
+    '352271': 1
+    '543714': 1
+    '146441': 1
+    '265874': 1
+    '134864': 1
+- id: '8351'
+  query: What happens when a calendar spread is assigned in a non-margin account?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '273142': 1
+    '472516': 1
+- id: '5402'
+  query: Is it impossible to get a home loan with a poor credit history after a divorce?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '491350': 1
+    '227485': 1
+- id: '1948'
+  query: Which colors can one use to fill out a check in the US?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '467509': 1
+- id: '3682'
+  query: Short selling - lender's motivation
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '356161': 1
+    '329662': 1
+- id: '2676'
+  query: Tax question about selling a car
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '55666': 1
+- id: '7431'
+  query: Pay off mortgage or invest in high value saving account
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '372921': 1
+- id: '8779'
+  query: How does a defined contribution plan work
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '180571': 1
+    '209730': 1
+- id: '6896'
+  query: Selling high, pay capital gains, re-purchase later
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '251704': 1
+- id: '3039'
+  query: Can increasing my tax withholding from my full-time job cover FICA taxes
+    for my freelance work?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '136804': 1
+- id: '5064'
+  query: How much should a graduate student attempt to save?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '2003': 1
+    '192811': 1
+- id: '5331'
+  query: Exercises of employee share options
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '200784': 1
+- id: '7377'
+  query: What type of returns Vanguard is quoting?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '579557': 1
+- id: '2903'
+  query: How should I file my taxes as a contractor?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '527776': 1
+- id: '4233'
+  query: Are personal finance / money management classes taught in high school, anywhere?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '16270': 1
+    '590836': 1
+    '154886': 1
+    '31377': 1
+    '187129': 1
+- id: '1310'
+  query: Is is possible to take a mortgage using Bitcoin as collateral?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '535651': 1
+- id: '8378'
+  query: Should I wait a few days to sell ESPP Stock?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '178684': 1
+    '102237': 1
+    '125298': 1

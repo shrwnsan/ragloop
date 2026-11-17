@@ -11,6 +11,12 @@ CACHE=.cache/hf
 export RAGLOOP_TORCH_THREADS="${RAGLOOP_TORCH_THREADS:-6}"
 mkdir -p logs "$CACHE"
 
+RUN_ONLY=0
+if [ "${1:-}" = "--run-only" ]; then
+  RUN_ONLY=1
+  shift
+fi
+
 story() {
   name=$1 repo=$2 collection=$3 golden_args=$4
   d="benchmarks/$name"
@@ -18,15 +24,19 @@ story() {
   log="logs/$name.log"
   {
     echo "=== [$name] start $(date '+%Y-%m-%d %H:%M:%S')"
-    echo "=== [$name] indexing $repo into collection '$collection'"
-    $RAGLOOP index --repo "$repo" --collection "$collection" --device cpu \
-      --batch-size 32 --cache-dir "$CACHE" \
-      || { echo "=== [$name] INDEX FAILED"; return 1; }
-    echo "=== [$name] writing golden set"
-    # shellcheck disable=SC2086
-    $RAGLOOP beir-golden --repo "$repo" --output "$d/golden.yaml" \
-      --cache-dir "$CACHE" $golden_args \
-      || { echo "=== [$name] GOLDEN FAILED"; return 1; }
+    if [ "$RUN_ONLY" = "1" ]; then
+      echo "=== [$name] run-only: reusing the existing seed and golden set"
+    else
+      echo "=== [$name] indexing $repo into collection '$collection'"
+      $RAGLOOP index --repo "$repo" --collection "$collection" --device cpu \
+        --batch-size 32 --cache-dir "$CACHE" \
+        || { echo "=== [$name] INDEX FAILED"; return 1; }
+      echo "=== [$name] writing golden set"
+      # shellcheck disable=SC2086
+      $RAGLOOP beir-golden --repo "$repo" --output "$d/golden.yaml" \
+        --cache-dir "$CACHE" $golden_args \
+        || { echo "=== [$name] GOLDEN FAILED"; return 1; }
+    fi
     echo "=== [$name] running the loop"
     $RAGLOOP run --config "$PWD/$d/config.yaml" \
       --ledger "$PWD/$d/ledger.jsonl" \

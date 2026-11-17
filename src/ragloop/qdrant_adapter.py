@@ -201,7 +201,12 @@ class QdrantSearchAdapter:
         return docs[: params.top_k]
 
     def build_query(self, params: SearchParams, query: str) -> QueryPlan:
-        """Map search parameters to a Qdrant query plan (testable seam)."""
+        """Map search parameters to a Qdrant query plan (testable seam).
+
+        Every path goes through prefetch legs plus an RRF fusion: named-vector
+        collections require an explicit ``using`` on each leg, and a fusion
+        over a single leg is valid Qdrant (it returns that leg's ranking).
+        """
         limit = params.rerank_candidates if params.rerank else params.top_k
         use_dense = params.dense_weight > 0
         use_sparse = params.sparse_weight > 0
@@ -210,25 +215,33 @@ class QdrantSearchAdapter:
             raise SearchConfigError("dense_weight and sparse_weight cannot both be zero")
 
         if use_dense and not use_sparse:
-            return QueryPlan(query=self._dense_query(query), prefetch=None, limit=limit)
-        if use_sparse and not use_dense:
-            return QueryPlan(query=self._sparse_query(query), prefetch=None, limit=limit)
+            dense_limit, sparse_limit = limit, 0
+        elif use_sparse and not use_dense:
+            dense_limit, sparse_limit = 0, limit
+        else:
+            dense_limit, sparse_limit = self._split_budget(limit, params)
 
-        dense_limit, sparse_limit = self._split_budget(limit, params)
-        prefetch = (
-            models.Prefetch(
-                query=self._dense_query(query),
-                using=self.dense_vector_name,
-                limit=dense_limit,
-            ),
-            models.Prefetch(
-                query=self._sparse_query(query),
-                using=self.sparse_vector_name,
-                limit=sparse_limit,
-            ),
-        )
+        prefetch = []
+        if dense_limit:
+            prefetch.append(
+                models.Prefetch(
+                    query=self._dense_query(query),
+                    using=self.dense_vector_name,
+                    limit=dense_limit,
+                )
+            )
+        if sparse_limit:
+            prefetch.append(
+                models.Prefetch(
+                    query=self._sparse_query(query),
+                    using=self.sparse_vector_name,
+                    limit=sparse_limit,
+                )
+            )
         return QueryPlan(
-            query=models.FusionQuery(fusion=models.Fusion.RRF), prefetch=prefetch, limit=limit
+            query=models.FusionQuery(fusion=models.Fusion.RRF),
+            prefetch=prefetch,
+            limit=limit,
         )
 
     def _split_budget(self, limit: int, params: SearchParams) -> tuple[int, int]:

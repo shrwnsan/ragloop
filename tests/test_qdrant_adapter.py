@@ -100,8 +100,11 @@ def test_dense_only_query_uses_the_embedded_vector():
     adapter = QdrantSearchAdapter("demo-docs", client=FakeClient([]), embed=_embed)
     plan = adapter.build_query(search_params_from_config({"top_k": 3, "dense_weight": 1.0}), "q")
     assert isinstance(plan, QueryPlan)
-    assert plan.query == [0.1, 0.2]
-    assert plan.prefetch is None
+    assert plan.query == models.FusionQuery(fusion=models.Fusion.RRF)
+    (leg,) = plan.prefetch
+    assert leg.using == "dense"
+    assert leg.query == [0.1, 0.2]
+    assert leg.limit == 3
     assert plan.limit == 3
 
 
@@ -156,7 +159,9 @@ def test_search_executes_the_plan_and_maps_points_to_docs():
     assert call["collection_name"] == "demo-docs"
     assert call["limit"] == 3
     assert call["with_payload"] is True
-    assert call["prefetch"] is None
+    (leg,) = call["prefetch"]
+    assert leg.using == "dense"
+    assert leg.limit == 3
     assert docs == [
         RetrievedDoc(id="d1", title="T", content="C", score=0.9),
         RetrievedDoc(id="d2", title="", content="", score=0.8),
@@ -219,7 +224,10 @@ def test_dense_model_falls_back_to_server_side_inference():
         "demo-docs", client=FakeClient([]), dense_model="test-dense-model"
     )
     plan = adapter.build_query(search_params_from_config({"dense_weight": 1.0}), "q")
-    assert plan.query == models.Document(text="q", model="test-dense-model")
+    assert plan.query == models.FusionQuery(fusion=models.Fusion.RRF)
+    (leg,) = plan.prefetch
+    assert leg.using == "dense"
+    assert leg.query == models.Document(text="q", model="test-dense-model")
 
 
 def test_adapter_builds_a_real_client_by_default():

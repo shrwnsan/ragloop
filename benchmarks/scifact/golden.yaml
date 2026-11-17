@@ -1,0 +1,2308 @@
+# Golden set generated from BEIR qrels. Every entry scores from its 'qrels'
+# (recall@k / nDCG@k document judgments); the keyword judge is bypassed, so
+# entries carry no keywords. Generate with:
+#   ragloop beir-golden --repo BeIR/scifact --split test
+- id: '1'
+  query: 0-dimensional biomaterials show inductive properties.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '31715818': 1
+- id: '3'
+  query: 1,000 genomes project enables mapping of genetic sequence variation consisting
+    of rare variants with larger penetrance effects than common variants.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '14717500': 1
+- id: '5'
+  query: 1/2000 in UK have abnormal PrP positivity.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13734012': 1
+- id: '13'
+  query: 5% of perinatal mortality is due to low birth weight.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '1606628': 1
+- id: '36'
+  query: A deficiency of vitamin B12 increases blood levels of homocysteine.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '5152028': 1
+    '11705328': 1
+- id: '42'
+  query: A high microerythrocyte count raises vulnerability to severe anemia in homozygous
+    alpha (+)- thalassemia trait subjects.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '18174210': 1
+- id: '48'
+  query: A total of 1,000 people in the UK are asymptomatic carriers of vCJD infection.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13734012': 1
+- id: '49'
+  query: ADAR1 binds to Dicer to cleave pre-miRNA.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '5953485': 1
+- id: '50'
+  query: AIRE is expressed in some skin tumors.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '12580014': 1
+- id: '51'
+  query: ALDH1 expression is associated with better breast cancer outcomes.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '45638119': 1
+- id: '53'
+  query: ALDH1 expression is associated with poorer prognosis in breast cancer.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '45638119': 1
+- id: '54'
+  query: AMP-activated protein kinase (AMPK) activation increases inflammation-related
+    fibrosis in the lungs.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '49556906': 1
+- id: '56'
+  query: APOE4 expression in iPSC-derived neurons increases AlphaBeta production and
+    tau phosphorylation causing GABA neuron degeneration.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4709641': 1
+- id: '57'
+  query: APOE4 expression in iPSC-derived neurons increases AlphaBeta production and
+    tau phosphorylation, delaying GABA neuron degeneration.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4709641': 1
+- id: '70'
+  query: Activation of PPM1D suppresses p53 function.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '5956380': 1
+    '4414547': 1
+- id: '72'
+  query: Activator-inhibitor pairs are provided dorsally by Admpchordin.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '6076903': 1
+- id: '75'
+  query: Active H. pylori urease has a polymeric structure that compromises two subunits,
+    UreA and UreB.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4387784': 1
+- id: '94'
+  query: Albendazole is used to treat lymphatic filariasis.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '1215116': 1
+- id: '99'
+  query: Alizarin forms hydrogen bonds with residues involved in PGAM1 substrate binding.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '18810195': 1
+- id: '100'
+  query: All hematopoietic stem cells segregate their chromosomes randomly.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4381486': 1
+- id: '113'
+  query: Angiotensin converting enzyme inhibitors are associated with increased risk
+    for functional renal insufficiency.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '6157837': 1
+- id: '115'
+  query: Anthrax spores can be disposed of easily after they are dispersed.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '33872649': 1
+- id: '118'
+  query: Antibiotic induced alterations in the gut microbiome reduce resistance against
+    Clostridium difficile
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '6372244': 1
+- id: '124'
+  query: Antiretroviral therapy reduces rates of tuberculosis across a broad range
+    of CD4 strata.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4883040': 1
+- id: '127'
+  query: Arginine 90 in p150n is important for interaction with EB1.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '21598000': 1
+- id: '128'
+  query: Arterioles have a larger lumen diameter than venules.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '8290953': 1
+- id: '129'
+  query: Articles published in open access format are less likely to be cited than
+    traditional journals.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '27768226': 1
+- id: '130'
+  query: Articles published in open access format are more likely to be cited than
+    traditional journals.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '27768226': 1
+- id: '132'
+  query: Aspirin inhibits the production of PGE2.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '7975937': 1
+- id: '133'
+  query: Assembly of invadopodia is triggered by focal generation of phosphatidylinositol-3,4-biphosphate
+    and the activation of the nonreceptor tyrosine kinase Src.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '38485364': 1
+    '6969753': 1
+    '17934082': 1
+    '16280642': 1
+    '12640810': 1
+- id: '137'
+  query: Asymptomatic visual impairment screening in elderly populations does not
+    lead to improved vision.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '26016929': 1
+- id: '141'
+  query: Auditory entrainment is strengthened when people see congruent visual and
+    auditory information.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '6955746': 1
+    '14437255': 1
+- id: '142'
+  query: Autologous transplantation of mesenchymal stem cells causes a higher rate
+    of opportunistic infections than induction therapy with anti-interleukin-2 receptor
+    antibodies.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '10582939': 1
+- id: '143'
+  query: Autologous transplantation of mesenchymal stem cells causes fewer opportunistic
+    infections than induction therapy with anti-interleukin-2 receptor antibodies.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '10582939': 1
+- id: '146'
+  query: Autologous transplantation of mesenchymal stem cells has lower rates of rejection
+    than induction therapy with anti-interleukin-2 receptor antibodies.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '10582939': 1
+- id: '148'
+  query: Autophagy declines in aged organisms.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '1084345': 1
+- id: '163'
+  query: Bariatric surgery has a positive impact on mental health.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '18872233': 1
+- id: '171'
+  query: Basophils counteract disease development in patients with systemic lupus
+    erythematosus (SLE).
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '12670680': 1
+- id: '179'
+  query: Birth-weight is positively associated with breast cancer.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '16322674': 1
+    '27123743': 1
+    '23557241': 1
+    '17450673': 1
+- id: '180'
+  query: Blocking the interaction between TDP-43 and respiratory complex I proteins
+    ND3 and ND6 leads to increased TDP-43-induced neuronal loss.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '16966326': 1
+- id: '183'
+  query: Bone marrow cells contribute to adult macrophage compartments.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '12827098': 1
+- id: '185'
+  query: Breast cancer development is determined exclusively by genetic factors.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '18340282': 1
+- id: '198'
+  query: CCL19 is absent within dLNs.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '2177022': 1
+- id: '208'
+  query: CHEK2 is not associated with breast cancer.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13519661': 1
+- id: '212'
+  query: CR is associated with higher methylation age.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '22038539': 1
+- id: '213'
+  query: CRP is not predictive of postoperative mortality following Coronary Artery
+    Bypass Graft (CABG) surgery.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13625993': 1
+- id: '216'
+  query: CX3CR1 on the Th2 cells impairs T cell survival
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '21366394': 1
+- id: '217'
+  query: CX3CR1 on the Th2 cells promotes T cell survival
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '21366394': 1
+- id: '218'
+  query: CX3CR1 on the Th2 cells promotes airway inflammation.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '21366394': 1
+- id: '219'
+  query: CX3CR1 on the Th2 cells suppresses airway inflammation.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '21366394': 1
+- id: '230'
+  query: Carriers of the alcohol aldehyde dehydrogenase deficiency mutation drink
+    less that non-carries.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '3067015': 1
+- id: '232'
+  query: Cataract and trachoma are the primary cause of blindness in Southern Sudan.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '10536636': 1
+- id: '233'
+  query: Cell autonomous sex determination in somatic cells does not occur in Galliformes.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4388470': 1
+- id: '236'
+  query: Cell autonomous sex determination in somatic cells occurs in Passeriformes.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4388470': 1
+- id: '237'
+  query: Cells lacking clpC have a defect in sporulation efficiency in Bacillus subtilis.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4942718': 1
+- id: '238'
+  query: Cells undergoing methionine restriction may activate miRNAs.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '2251426': 1
+- id: '239'
+  query: Cellular aging closely links to an older appearance.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '14079881': 1
+- id: '248'
+  query: Chenodeosycholic acid treatment increases whole-body energy expenditure.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '1568684': 1
+- id: '249'
+  query: Chenodeosycholic acid treatment reduces whole-body energy expenditure.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '1568684': 1
+- id: '261'
+  query: Chronic aerobic exercise alters endothelial function, improving vasodilating
+    mechanisms mediated by NO.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '1122279': 1
+    '10697096': 1
+- id: '268'
+  query: Cold exposure increases BAT recruitment.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '970012': 1
+- id: '269'
+  query: Cold exposure reduces BAT recruitment.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '970012': 1
+- id: '274'
+  query: Combination nicotine replacement therapies with varenicline or bupropion
+    lead to significantly higher long-term abstinence rates at 52 weeks than varenicline
+    monotherapy.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '11614737': 1
+- id: '275'
+  query: Combining phosphatidylinositide 3-kinase and MEK 1/2 inhibitors is effective
+    at treating KRAS mutant tumors.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4961038': 1
+    '14241418': 1
+    '14819804': 1
+- id: '279'
+  query: Commelina yellow mottle virus' (ComYMV) genome consists of 7489 baise pairs.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '14376683': 1
+- id: '294'
+  query: Crossover hot spots are not found within gene promoters in Saccharomyces
+    cerevisiae.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '10874408': 1
+- id: '295'
+  query: Crosstalk between dendritic cells (DCs) and innate lymphoid cells (ILCs)
+    is important in the regulation of intestinal homeostasis.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '20310709': 1
+- id: '298'
+  query: Cytochrome c is released from the mitochondrial intermembrane space to cytosol
+    during apoptosis.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '39381118': 1
+- id: '300'
+  query: Cytosolic proteins bind to iron-responsive elements on mRNAs coding for DMT1.
+    Cytosolic proteins bind to iron-responsive elements on mRNAs coding for proteins
+    involved in iron uptake.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '3553087': 1
+- id: '303'
+  query: DMRT1 is a sex-determining gene that is epigenetically regulated by the MHM
+    region.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4388470': 1
+- id: '312'
+  query: De novo assembly of sequence data has more specific contigs than unassembled
+    sequence data.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '6173523': 1
+- id: '314'
+  query: Deamination of cytidine to uridine on the minus strand of viral DNA results
+    in catastrophic G-to-A mutations in the viral genome.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4347374': 1
+- id: '324'
+  query: Deleting Raptor reduces G-CSF levels.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '2014909': 1
+- id: '327'
+  query: Deletion of αvβ8 does not result in a spontaneous inflammatory phenotype.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '17997584': 1
+- id: '338'
+  query: Dexamethasone decreases risk of postoperative bleeding.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '23349986': 1
+- id: '343'
+  query: Diabetic patients with acute coronary syndrome experience increased short-term
+    and long-term risk for bleeding events.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '7873737': 1
+    '5884524': 1
+- id: '350'
+  query: Discrimination between the initiator and elongation tRNAs depends on the
+    translation initiation factor IF3.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '16927286': 1
+- id: '354'
+  query: Downregulation and mislocalization of Scribble prevents cell transformation
+    and mammary tumorigenesis.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '8774475': 1
+- id: '362'
+  query: During the primary early antibody response activated B cells migrate toward
+    the inner-and outer paracortical areas where oxysterol accumulation is generated
+    by stromal cells.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '38587347': 1
+- id: '380'
+  query: Enhanced early production of inflammatory chemokines improves viral control
+    in the lung.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '19005293': 1
+- id: '384'
+  query: Epidemiological disease burden from noncommunicable diseases is more prevalent
+    in low economic settings.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13770184': 1
+- id: '385'
+  query: Epigenetic modulating agents (EMAs) modulate antitumor immune response in
+    a cancer model system.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '9955779': 1
+    '9767444': 1
+- id: '386'
+  query: Errors in peripheral IV drug administration are most common during bolus
+    administration and multiple-step medicine preparations.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '16495649': 1
+- id: '388'
+  query: Ethanol stress decreases the expression of IBP in bacteria.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '1148122': 1
+- id: '399'
+  query: Exposure to fine particulate air pollution is relate to anxiety prevalence.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '791050': 1
+- id: '410'
+  query: Febrile seizures increase the threshold for development of epilepsy.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '14924526': 1
+- id: '411'
+  query: Febrile seizures reduce the threshold for development of epilepsy.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '14924526': 1
+- id: '415'
+  query: Female carriers of the Apolipoprotein E4 (APOE4) allele have increased risk
+    for dementia.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '6309659': 1
+- id: '421'
+  query: Flexible molecules experience greater steric hindrance in the tumor microenviroment
+    than rigid molecules.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '11172205': 1
+- id: '431'
+  query: FoxO3a activation in neuronal death is mediated by reactive oxygen species
+    (ROS).
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '28937856': 1
+- id: '436'
+  query: Free histones are degraded by a Rad53-dependent mechanism once DNA has been
+    replicated.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '14637235': 1
+- id: '437'
+  query: Functional consequences of genomic alterations due to Myelodysplastic syndrome
+    (MDS) are poorly understood due to the lack of an animal model.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '18399038': 1
+- id: '439'
+  query: Fz/PCP-dependent Pk localizes to the anterior membrane of neuroectoderm cells
+    during zebrafish neuralation
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4423559': 1
+- id: '440'
+  query: Fz/PCP-dependent Pk localizes to the anterior membrane of notochord cells
+    during zebrafish neuralation.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4423559': 1
+- id: '443'
+  query: GATA-3 is important for hematopoietic stem cell (HSC) function.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '10165258': 1
+- id: '452'
+  query: Gene expression does not vary appreciably across genetically identical cells.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '12804937': 1
+    '464511': 1
+- id: '475'
+  query: Glycolysis is one of the primary glycometabolic pathways in cells.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '18678095': 1
+- id: '478'
+  query: Golli-deficient T-cells prefer to differentiate into an anergic phenotype
+    in the adaptive immune response when there are increased levels of Ca2+ in the
+    cytosol.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '14767844': 1
+- id: '491'
+  query: HNF4A mutations can cause diabetes in mutant carriers by the age of 14 years
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '56893404': 1
+- id: '501'
+  query: Headaches are not correlated with cognitive impairment.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '17930286': 1
+- id: '502'
+  query: Healthcare delivery efficiency in crowded delivery centers is impaired by
+    improving structural, logistical, and interpersonal elements.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13071728': 1
+- id: '507'
+  query: Helminths interfere with immune system control of macrophages activated by
+    IL-4 favor Mycobacterium tuberculosis replication.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '30774694': 1
+- id: '508'
+  query: Hematopoietic Stem Cell purification reaches purity rate of up to 50%.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13980338': 1
+- id: '513'
+  query: High cardiopulmonary fitness causes increased mortality rate.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13230773': 1
+- id: '514'
+  query: High dietary calcium intakes are unnecessary for prevention of secondary
+    hyperparathyroidism in subjects with 25(OH)D levels above 75 nmol/liter.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '16256507': 1
+- id: '516'
+  query: High levels of CRP reduces the risk of exacerbations in chronic obstructive
+    pulmonary disease (COPD).
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '29564505': 1
+- id: '517'
+  query: High levels of copeptin decrease risk of diabetes.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '15663829': 1
+- id: '521'
+  query: High-sensitivity cardiac troponin T (HSCT-T) dosage may not be diagnostic
+    if the onset of symptoms occurs less than 3 hours before acute myocardial injury
+    (AMI).
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '34873974': 1
+- id: '525'
+  query: Histone demethylase recruitment and a transient decrease in histone methylation
+    is necessary for ligand-dependent induction of transcription by nuclear receptors.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13639330': 1
+- id: '527'
+  query: Homozygous deletion of murine Sbds gene from osterix-expressing mesenchymal
+    stem and progenitor cells (MPCs) prevents oxidative stress.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '3863543': 1
+- id: '528'
+  query: Human T-lymphotropic virus type-I-associated myelopathy / tropical spastic
+    paraparesis (HAM/TSP) patients produce Immunoglobulin G (IgG) antibodies which
+    cross-react with an immunodominant epitope in Tax.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '5476778': 1
+- id: '532'
+  query: Hyperfibrinogenemia decreases rates of femoropopliteal bypass thrombosis.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '12991445': 1
+- id: '533'
+  query: Hyperfibrinogenemia increases rates of femoropopliteal bypass thrombosis.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '12991445': 1
+- id: '535'
+  query: Hypertension is frequently observed in type 1 diabetes patients.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '39368721': 1
+- id: '536'
+  query: Hypocretin neurones induce panicprone state in rats.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '16056514': 1
+- id: '539'
+  query: Hypoglycemia increases the risk of dementia.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13282296': 1
+- id: '540'
+  query: Hypothalamic glutamate neurotransmission is crucial to energy balance.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '11886686': 1
+    '25007443': 1
+- id: '544'
+  query: IFIT1 restricts viral replication by sequestrating mis-capped viral RNAs.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '24221369': 1
+- id: '549'
+  query: IRG1 has antiviral effects against neurotropic viruses.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '9433958': 1
+- id: '551'
+  query: ITAM phosphorylation prevents the transfer of the T cell receptor (TCR) signal
+    from the echo-domain to the cytoplasmic tail of the T cell receptor (TCR).
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '33499189': 1
+- id: '552'
+  query: IgA plasma cells that are specific for transglutaminase 2 accumulate in the
+    duodenal mucosa on commencement of a gluten-free diet.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '1471041': 1
+- id: '554'
+  query: Immune complex triggered cell death leads to extracellular release of neutrophil
+    protein HMGB1.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '1049501': 1
+- id: '560'
+  query: Immune responses result in the development of inflammatory Th17 cells and
+    anti-inflammatory iTregs.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '40096222': 1
+- id: '569'
+  query: In adult tissue, most T cells are memory T cells.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '23460562': 1
+- id: '575'
+  query: In domesticated populations of Saccharomyces cerevisiae, whole chromosome
+    aneuploidy is very uncommon.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '10300888': 1
+- id: '577'
+  query: In mice, P. chabaudi parasites are able to proliferate faster early in infection
+    when inoculated at lower numbers than when inoculated at high numbers.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '5289038': 1
+- id: '578'
+  query: In mouse models, the loss of CSF1R facilitates MOZ-TIF2-induced leuekmogenesis.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '8764879': 1
+- id: '587'
+  query: In transgenic mice harboring green florescent protein under the control of
+    the Sox2 promoter, less than ten percent of the cells with green florescent colocalize
+    with cell proliferation markers.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '16999023': 1
+- id: '589'
+  query: In young and middle-aged adults, current or remote uses of ADHD medications
+    do not increase the risk of serious cardiovascular events.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '10984005': 1
+- id: '593'
+  query: Incidence of heart failure decreased by 10% in women since 1979.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '19675911': 1
+- id: '597'
+  query: Incidence rates of cervical cancer have decreased.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '12779444': 1
+    '36355784': 1
+    '25742130': 1
+- id: '598'
+  query: Incidence rates of cervical cancer have increased due to nationwide screening
+    programs based primarily on cytology to detect uterine cervical cancer.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '25742130': 1
+- id: '613'
+  query: Increased microtubule acetylation repairs LRRK2 Roc-COR domain mutation induced
+    locomotor deficits.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '9638032': 1
+- id: '619'
+  query: Increased vessel density along with a reduction in fibrosis decreases the
+    efficacy of chemotherapy treatments.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '20888849': 1
+    '2565138': 1
+- id: '623'
+  query: Individuals with low serum vitamin D concentrations have increased risk of
+    multiple sclerosis.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '17000834': 1
+- id: '628'
+  query: Infection of human T-cell lymphotropic virus type 1 is most frequent in individuals
+    of African origin.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '24512064': 1
+- id: '636'
+  query: Inositol lipid 3-phosphatase PTEN converts Ptdlns(3,4)P 2 into phosphatidylinositol
+    4-phosphate.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '24294572': 1
+- id: '637'
+  query: Input from  mental and physical health care professionals is effective at
+    decreasing homelessness.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '25649714': 1
+- id: '641'
+  query: Insomnia can be effectively treated with cognitive behavioral therapy.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '5912283': 1
+    '31554917': 1
+- id: '644'
+  query: Insulin increases risk of severe kidney failure.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13619127': 1
+- id: '649'
+  query: Integrating classroom-based collaborative learning with Web-based collaborative
+    learning leads to subpar class performance
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '12789595': 1
+- id: '659'
+  query: Ivermectin is used to treat lymphatic filariasis.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '1215116': 1
+- id: '660'
+  query: Ivermectin is used to treat onchocerciasis.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '1215116': 1
+- id: '674'
+  query: LDL cholesterol has no involvement in the development of cardiovascular disease.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '2095573': 1
+- id: '684'
+  query: Lack of clpC does not affect sporulation efficiency in Bacillus subtilis
+    cells.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4942718': 1
+- id: '690'
+  query: Less than 10% of the gabonese children with Schimmelpenning-Feuerstein-Mims
+    syndrome (SFM) had a plasma lactate of more than 5mmol/L.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '18750453': 1
+- id: '691'
+  query: Leukemia associated Rho guanine nucleotide-exchange factor represses RhoA
+    in response to SRC activation.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '10991183': 1
+- id: '692'
+  query: Leuko-increased blood increases infectious complications in red blood cell
+    transfusion.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '24088502': 1
+- id: '693'
+  query: Leuko-reduced blood reduces infectious complications in red blood cell transfusion.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '24088502': 1
+- id: '700'
+  query: Localization of PIN1 in the Arabidopsis embryo does not require VPS9a
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4350400': 1
+- id: '702'
+  query: Localization of PIN1 in the roots of Arabidopsis does not require VPS9a
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4350400': 1
+- id: '715'
+  query: Low expression of miR7a does represses target genes and exerts a biological
+    function in ovaries.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '18421962': 1
+- id: '716'
+  query: Low expression of miR7a exerts a biological function in testis.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '18421962': 1
+- id: '718'
+  query: Low nucleosome occupancy correlates with low methylation levels across species.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '17587795': 1
+- id: '721'
+  query: Lupus-prone mice infected with curliproducing bacteria have higher autoantibody
+    titers compared to controls.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '1834762': 1
+- id: '723'
+  query: Ly49Q directs the organization of neutrophil migration to inflammation sites
+    by regulating membrane raft functions.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '5531479': 1
+- id: '727'
+  query: Ly6C hi monocytes have a lower inflammatory capacity compared to their Ly6C
+    lo counterparts.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '7521113': 1
+- id: '728'
+  query: Ly6C hi monocytes have a lower inflammatory capacity than Ly6C lo monocytes.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '7521113': 1
+    '36444198': 1
+- id: '729'
+  query: Lymphadenopathy is observed in knockin mouse lacking the SHP-2 MAPK pathway.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '26851674': 1
+- id: '742'
+  query: Macrolides have no protective effect against myocardial infarction.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '32159283': 1
+- id: '743'
+  query: Macrolides protect against myocardial infarction.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '32159283': 1
+- id: '744'
+  query: Macropinocytosis contributes to a cell's supply of amino acids via the intracellular
+    uptake of protein.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '8460275': 1
+- id: '756'
+  query: Many proteins in human cells can be post-translationally modified at lysine
+    residues via acetylation.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '2831620': 1
+- id: '759'
+  query: Mathematical models predict that using Artemisinin-based combination therapy
+    over nongametocytocidal drugs have a dramatic impact in reducing malaria transmission.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '1805641': 1
+- id: '768'
+  query: Mercaptopurine is anabolized into the inactive methylmercaptopurine by thiopurine
+    methyltrasnferase (TPMT).
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '6421792': 1
+- id: '770'
+  query: Metastatic colorectal cancer treated with a single agent fluoropyrimidines
+    resulted in reduced efficacy and lower quality of life when compared with oxaliplatin-based
+    chemotherapy in elderly patients.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '15476777': 1
+- id: '775'
+  query: Mice defective for deoxyribonucleic acid (DNA) polymerase I (polI) reveal
+    increased sensitivity to ionizing radiation (IR).
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '32275758': 1
+- id: '781'
+  query: Mice that lack Interferon-γ or its receptor exhibit high resistance to experimental
+    autoimmune myocarditis.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '24338780': 1
+- id: '783'
+  query: Mice without IFN-γ or its receptor are resistant to EAM induced with α-MyHC/CFA.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '40632104': 1
+- id: '784'
+  query: MicroRNA is involved in the regulation of Neural Stem Cell (NSC) differentiation
+    and proliferation dynamic homeostasis
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '2356950': 1
+- id: '785'
+  query: Microarray results from culture-amplified mixtures of serotypes correlate
+    poorly with microarray results from uncultured mixtures.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '12471115': 1
+- id: '793'
+  query: Mitochondria are uninvolved in apoptosis.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '8551160': 1
+- id: '800'
+  query: Modifying the epigenome in the brain affects the normal human aging process
+    by affecting certain genes related to neurogenesis.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '22543403': 1
+- id: '805'
+  query: Monoclonal antibody targeting of N-cadherin inhibits metastasis.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '22180793': 1
+- id: '808'
+  query: Most termination events in Okazaki fragments are sequence specific.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '36606083': 1
+- id: '811'
+  query: Mutant mice lacking SVCT2 have greatly increased ascorbic acid levels in
+    both brain and adrenals.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '19799455': 1
+- id: '814'
+  query: Mutations in G-Beta protein GNB2 are present in many cancers, resulting in
+    loss of interaction with G-alpha subunits and concomitant activation of AKT pathway.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '33387953': 1
+- id: '820'
+  query: N-terminal cleavage increases success identifying transcription start sites.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '8646760': 1
+- id: '821'
+  query: N-terminal cleavage reduces success identifying transcription start sites.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '8646760': 1
+- id: '823'
+  query: N348I mutations cause resistance to zidovudine (AZT).
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '15319019': 1
+- id: '830'
+  query: NF2 (Merlin) causes phosphorylation and subsequent cytoplasmic sequestration
+    of YAP in Drosophila by activating LATS1/2 kinases.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '1897324': 1
+- id: '831'
+  query: NF2 (Merlin) prevents phosphorylation and subsequent cytoplasmic sequestration
+    of YAP in Drosophila.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '1897324': 1
+- id: '832'
+  query: NFAT4 activation requires IP3R-mediated Ca2+ mobilization.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '30303335': 1
+- id: '834'
+  query: NOX2-independent pathways can generate peroxynitrite by reacting with nitrogen
+    intermediates.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '5483793': 1
+- id: '837'
+  query: NR5A2 is important in development of endometrial tissues.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '15928989': 1
+- id: '839'
+  query: Nanoparticles can be targeted against specific cell types by incorporating
+    aptamers into lipid nanoparticles.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '1469751': 1
+- id: '845'
+  query: Neutrophil extracellular traps (NETs) are released by ANCA-stimulated neutrophils.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '17741440': 1
+- id: '847'
+  query: New drugs for tuberculosis often do not penetrate the necrotic portion of
+    a tuberculosis lesion in high concentrations.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '16787954': 1
+- id: '852'
+  query: Non-invasive ventilation use should be decreased if there is inadequate response
+    to conventional treatment.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13843341': 1
+- id: '859'
+  query: Normal expression of RUNX1 has tumor-promoting effects.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '1982286': 1
+- id: '870'
+  query: Obesity decreases life quality.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '195689316': 1
+- id: '873'
+  query: Obesity is determined solely by environmental factors.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '1180972': 1
+    '19307912': 1
+    '27393799': 1
+    '29025270': 1
+    '3315558': 1
+- id: '879'
+  query: Occupancy of ribosomes by IncRNAs do not make functional peptides.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '8426046': 1
+- id: '880'
+  query: Occupancy of ribosomes by IncRNAs mirror 5 0-UTRs
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '8426046': 1
+- id: '882'
+  query: Omnivores produce less trimethylamine N-oxide from dietary I-carnitine than
+    vegetarians.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '14803797': 1
+- id: '887'
+  query: Only a minority of cells survive development after differentiation into stress-resistant
+    spores.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '18855191': 1
+- id: '903'
+  query: PD-1 triggering on monocytes reduces IL-10 production by monocytes.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '10648422': 1
+- id: '904'
+  query: PDPN promotes efficient motility along stromal surfaces by activating the
+    C-type lectin receptor to rearrange the actin cytoskeleton in dendritic cells.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '7370282': 1
+- id: '907'
+  query: PGE 2 promotes intestinal tumor growth by altering the expression of tumor
+    suppressing and DNA repair genes.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '6923961': 1
+- id: '911'
+  query: PKG-la plays an essential role in expression of pain hypersensitivity in
+    PGK-la knockout mice.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '11254556': 1
+- id: '913'
+  query: PPAR-RXRs are inhibited by PPAR ligands.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '3203590': 1
+- id: '914'
+  query: PPAR-RXRs can be activated by PPAR ligands.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '3203590': 1
+- id: '921'
+  query: Participating in six months of physical activity improves cognitive functioning.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '1642727': 1
+- id: '922'
+  query: Patients in stable partnerships have a faster progression from HIV to AIDS.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '17077004': 1
+- id: '936'
+  query: Peroxynitrite is required for nitration of TCR/CD8.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '5483793': 1
+- id: '956'
+  query: Pleiotropic coupling of GLP-1R to intracellular effectors promotes distinct
+    profiles of cellular signaling.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '12956194': 1
+- id: '957'
+  query: Podocytes are motile and migrate in the presence of injury.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '123859': 1
+- id: '960'
+  query: Polymeal nutrition reduces cardiovascular mortality.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '8780599': 1
+- id: '967'
+  query: Pretreatment with the Arp2/3 inhibitor CK-666 affects lamelliopodia formation.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '2119889': 1
+    '8997410': 1
+- id: '971'
+  query: Primary cervical cancer screening with HPV detection has higher longitudinal
+    sensitivity than conventional cytology to detect cervical intraepithelial neoplasia
+    grade 2.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '46695481': 1
+    '27873158': 1
+    '28617573': 1
+    '9764256': 1
+- id: '975'
+  query: Primary pro-inflammatory cytokines induce secondary pro- and anti-inflammatory
+    mediators.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '5304891': 1
+- id: '982'
+  query: Proteins synthesized at the growth cone are ubiquitinated at a higher rate
+    than proteins from the cell body.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '2988714': 1
+- id: '985'
+  query: Pseudogene PTENP1 regulates the expression of PTEN by functioning as an miRNA
+    decoy.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '6828370': 1
+- id: '993'
+  query: Pyridostatin destabilizes the G - quadruplex in the telomeric region.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '16472469': 1
+- id: '1012'
+  query: Radioiodine treatment of non-toxic multinodular goitre reduces thyroid volume.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '9745001': 1
+- id: '1014'
+  query: Rapamycin decreases the concentration of triacylglycerols in fruit flies.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '6277638': 1
+- id: '1019'
+  query: Rapid phosphotransfer rates govern fidelity in two component systems
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '11603066': 1
+- id: '1020'
+  query: Rapid up-regulation and higher basal expression of interferon-induced genes
+    increase survival of granule cell neurons that are infected by West Nile virus.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '9433958': 1
+- id: '1021'
+  query: Rapid up-regulation and higher basal expression of interferon-induced genes
+    reduce survival of granule cell neurons that are infected by West Nile virus.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '9433958': 1
+- id: '1024'
+  query: Recurrent mutations occur frequently within CTCF anchor sites adjacent to
+    oncogenes.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '5373138': 1
+- id: '1029'
+  query: Reduced responsiveness to interleukin-2 in regulatory T cells is associated
+    with greater resistance to autoimmune diseases such as Type 1 Diabetes.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13923140': 1
+    '13940200': 1
+    '11899391': 1
+- id: '1041'
+  query: Replacement of histone H2A with H2A.Z slows gene activation in yeasts by
+    stabilizing +1 nucleosomes.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '25254425': 1
+    '16626264': 1
+- id: '1049'
+  query: Ribosomopathies have a low degree of cell and tissue specific pathology.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '12486491': 1
+- id: '1062'
+  query: S-nitrosylated GAPDH physiologically transnitrosylates histone deacetylases.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '20381484': 1
+- id: '1086'
+  query: Sildenafil improves erectile function in men who experience sexual dysfunction
+    as a result of the use of SSRI antidepressants.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '39281140': 1
+- id: '1088'
+  query: Silencing of Bcl2 is important for the maintenance and progression of tumors.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '37549932': 1
+- id: '1089'
+  query: Smc5/6 engagment drives the activation of SUMO E3 ligase Mms21 by ATP-dependent
+    remolding.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '17628888': 1
+- id: '1099'
+  query: Statins decrease blood cholesterol.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '7662206': 1
+- id: '1100'
+  query: Statins increase blood cholesterol.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '7662206': 1
+- id: '1104'
+  query: Stroke patients with prior use of direct oral anticoagulants have a lower
+    risk of in-hospital mortality than stroke patients with prior use of warfarin.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '3898784': 1
+- id: '1107'
+  query: Subcutaneous fat depots undergo extensive browning processes after cold exposure.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '20532591': 1
+- id: '1110'
+  query: Suboptimal nutrition is not predictive of chronic disease
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13770184': 1
+- id: '1121'
+  query: Synaptic activity enhances local release of brain derived neurotrophic factor
+    from postsynaptic dendrites.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4456756': 1
+- id: '1130'
+  query: T regulatory cells (tTregs) lacking αvβ8 are more adept at suppressing pathogenic
+    T-cell responses during active inflammation.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '17997584': 1
+- id: '1132'
+  query: TCR/CD3 microdomains are a required to induce the immunologic synapse to
+    activate T cells.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '33499189': 1
+    '9283422': 1
+- id: '1137'
+  query: TNFAIP3 is a tumor suppressor in glioblastoma.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '33370': 1
+- id: '1140'
+  query: Taking 400mg of α-tocopheryl acetate helps to prevent prostate cancer.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '12009265': 1
+- id: '1144'
+  query: Taxation of sugar-sweetened beverages had no effect on the incidence rate
+    of type II diabetes in India.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '10071552': 1
+- id: '1146'
+  query: Teaching hospitals do not provide better care than non-teaching hospitals.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13906581': 1
+- id: '1150'
+  query: Tetraspanin-3 is a causative factor in the development of acute myelogenous
+    leukemia
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '11369420': 1
+- id: '1163'
+  query: The DdrB protein from Deinococcus radiodurans is an alternative SSB.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '15305881': 1
+- id: '1175'
+  query: The PPR MDA5 has two N-terminal CARD domains.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '31272411': 1
+- id: '1179'
+  query: The PRR MDA5 has a central DExD/H RNA helices domain.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '31272411': 1
+- id: '1180'
+  query: The PRR MDA5 is a sensor of RNA virus infection.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '31272411': 1
+- id: '1185'
+  query: The US health care system can save up to $750 million if 7% of patients waiting
+    for kidney transplants participate in the optimized national kidney paired donation
+    program.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '16737210': 1
+- id: '1187'
+  query: The YAP1 and TEAD complex tanslocates into the nucleus where it interacts
+    with transcription factors and DNA-binding proteins that modulate target gene
+    transcription.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '52873726': 1
+- id: '1191'
+  query: The amount of publicly available DNA data doubles every 10 years.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '30655442': 1
+- id: '1194'
+  query: The arm density of TatAd complexes is due to structural rearrangements within
+    Class1 TatAd complexes such as the 'charge zipper mechanism'.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '11419230': 1
+- id: '1196'
+  query: The availability of safe places to study is effective at decreasing homelessness.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '25649714': 1
+- id: '1197'
+  query: The availability of safe places to study is not effective at decreasing homelessness.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '25649714': 1
+- id: '1199'
+  query: The benefits of colchicine were achieved with effective widespread use of
+    secondary prevention strategies such as high-dose statins.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '16760369': 1
+- id: '1200'
+  query: The binding orientation of the ML-SA1 activator at hTRPML2 is different from
+    the binding orientation of the ML-SA1 activator at hTRPML1.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '3441524': 1
+- id: '1202'
+  query: The center of the granuloma in an immune cell induces a pro-inflammatory
+    immune response.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '3475317': 1
+- id: '1204'
+  query: The combination of H3K4me3 and H3K79me2 is found in quiescent hair follicle
+    stem cells.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '31141365': 1
+- id: '1207'
+  query: The composition of myosin-II isoform switches from the polarizable B isoform
+    to the more homogenous A isoform during hematopoietic differentiation.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '18909530': 1
+- id: '1213'
+  query: The deregulated and prolonged activation of monocytes has deleterious effects
+    in inflammatory diseases.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '14407673': 1
+- id: '1216'
+  query: The extracellular domain of TMEM27 is cleaved in human beta cells.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '24142891': 1
+- id: '1221'
+  query: The genomic aberrations found in matasteses are very similar to those found
+    in the primary tumor.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '19736671': 1
+- id: '1225'
+  query: The locus rs647161 is associated with colorectal carcinoma.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '9650982': 1
+- id: '1226'
+  query: The loss of the TET protein functions may have dire biological consequences,
+    such as myeloid cancers.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13777138': 1
+- id: '1232'
+  query: The minor G allele of FOXO3 is related to more severe symptoms of Crohn's
+    Disease.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13905670': 1
+- id: '1241'
+  query: The myocardial lineage develops from cardiac progenitors of mesodermal origin.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4427392': 1
+- id: '1245'
+  query: The one-child policy has been successful in lowering population growth.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '7662395': 1
+- id: '1259'
+  query: The relationship between a breast cancer patient's capacity to metabolize
+    tamoxifen and treatment outcome is dependent on the patient's genetic make-up.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '24341590': 1
+- id: '1262'
+  query: The repair of Cas9-induced double strand breaks in human DNA is error-prone.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '44172171': 1
+- id: '1266'
+  query: The risk of breast cancer among parous women increases with placental weight
+    of pregnancies, and this association is strongest for premenopausal breast cancer.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '37480103': 1
+- id: '1270'
+  query: The risk of male prisoners harming themselves is ten times that of female
+    prisoners.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13900610': 1
+- id: '1271'
+  query: The severity of cardiac involvement in amyloidosis can be described by the
+    degree of transmurality of late gadolinium enhancement in MRI.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13768432': 1
+- id: '1272'
+  query: The single flash-evoked ERG b-wave is generated by activity of ON-bipolar
+    cells.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '17081238': 1
+- id: '1273'
+  query: The sliding activity of kinesin-8 protein Kip3 promotes bipolar spindle assembly.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '11041152': 1
+- id: '1274'
+  query: The tip of the inner tube of the toxic type VI secretion system (T6SS) antibacterial
+    effector in Escherichia coli (E. coli) carries toxic effector proteins.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '12428814': 1
+    '27731651': 1
+    '4406819': 1
+- id: '1278'
+  query: The treatment of cancer patients with co-IR blockade does not cause any adverse
+    autoimmune events.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '11335781': 1
+- id: '1279'
+  query: The treatment of cancer patients with co-IR blockade precipitates adverse
+    autoimmune events.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '11335781': 1
+- id: '1280'
+  query: 'The ureABIEFGH gene cluster encodes urease maturation proteins : UreD/UreH,
+    UreE, UreF, and UreG.'
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4387784': 1
+- id: '1281'
+  query: The ureABIEFGH gene cluster is induced by nickel (II) ion.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4387784': 1
+- id: '1282'
+  query: Therapeutic use of the drug Dapsone to treat pyoderma gangrenous is based
+    on anecdotal evidence.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '23649163': 1
+- id: '1290'
+  query: There is an inverse relationship between hip fractures and statin use.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '4687948': 1
+- id: '1292'
+  query: There is no association between HNF4A mutations and diabetes risks.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '56893404': 1
+- id: '1298'
+  query: Thigh-length graduated compression stockings (GCS) did not reduce deep vein
+    thrombosis in patients admitted to hospital who are immobile because of acute
+    stroke.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '11718220': 1
+- id: '1303'
+  query: Tirasemtiv has no effect on fast-twitch muscle.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '12631697': 1
+- id: '1316'
+  query: Transferred UCB T cells acquire a memory-like phenotype in recipients.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '27910499': 1
+- id: '1319'
+  query: Transplanted human glial cells can differentiate within the host animal.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '16284655': 1
+- id: '1320'
+  query: Transplanted human glial progenitor cells are incapable of forming a neural
+    network with host animals' neurons.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '16284655': 1
+- id: '1332'
+  query: Tumor necrosis factor alpha (TNF-α) and interleukin-1 (IL-1) are pro-inflammatory
+    cytokines that inhibit IL-6 and IL-10.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '5304891': 1
+- id: '1335'
+  query: UCB T cells maintain high TCR diversity after transplantation.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '27910499': 1
+- id: '1336'
+  query: UCB T cells reduce TCR diversity after transplantation.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '27910499': 1
+- id: '1337'
+  query: Ubiquitin ligase UBC13 generates a K63-linked polyubiquitin moiety at PCNA
+    K164.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '20231138': 1
+- id: '1339'
+  query: Ultrasound guidance significantly raises the number of traumatic procedures
+    when attempting needle insertion.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '15482274': 1
+- id: '1344'
+  query: Up-regulation of the p53 pathway and related molecular events casues cancer
+    resistance and results in a significantly shortened lifespan marked by senescent
+    cells and accelerated organismal aging.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '9559146': 1
+- id: '1352'
+  query: Upregulation of mosGCTL-1 is induced upon infection with West Nile virus.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '12885341': 1
+- id: '1359'
+  query: Varenicline monotherapy is more effective after 12 weeks of treatment compared
+    to combination nicotine replacement therapies with varenicline or bupropion.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '11614737': 1
+- id: '1362'
+  query: Venules have a larger lumen diameter than arterioles.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '8290953': 1
+- id: '1363'
+  query: Venules have a thinner or absent smooth layer compared to arterioles.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '8290953': 1
+- id: '1368'
+  query: Vitamin D deficiency effects the term of delivery.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '2425364': 1
+- id: '1370'
+  query: Vitamin D deficiency is unrelated to birth weight.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '2425364': 1
+- id: '1379'
+  query: Women with a higher birth weight are more likely to develop breast cancer
+    later in life.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '16322674': 1
+    '27123743': 1
+    '23557241': 1
+    '17450673': 1
+- id: '1382'
+  query: aPKCz causes tumour enhancement by affecting glutamine metabolism.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '17755060': 1
+- id: '1385'
+  query: cSMAC formation enhances weak ligand signalling.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '306006': 1
+- id: '1389'
+  query: mTORC2 regulates intracellular cysteine levels through xCT inhibition.
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '23895668': 1
+- id: '1395'
+  query: p16INK4A accumulation is  linked to an abnormal wound response caused by
+    the microinvasive step of advanced Oral Potentially Malignant Lesions (OPMLs).
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '17717391': 1
