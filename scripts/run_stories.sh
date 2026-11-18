@@ -6,6 +6,20 @@
 # Usage: scripts/run_stories.sh [story ...]   (default: all four)
 set -u
 cd "$(dirname "$0")/.."
+
+# RAGLOOP_KEEP_AWAKE=1 re-executes this script under macOS caffeinate so
+# system sleep cannot kill an overnight run (a suspend disconnects Qdrant
+# connections and pauses embedding mid-corpus). Strictly opt-in: without
+# the variable, without caffeinate (Linux, containers), or when already
+# wrapped, the script runs exactly as written. Plug the machine in; -s
+# needs AC power to block system sleep.
+if [ "${RAGLOOP_KEEP_AWAKE:-0}" = "1" ] \
+   && command -v caffeinate >/dev/null 2>&1 \
+   && [ -z "${RAGLOOP_AWAKE_CHILD:-}" ]; then
+  export RAGLOOP_AWAKE_CHILD=1
+  exec caffeinate -is "$0" "$@"
+fi
+
 RAGLOOP=.venv/bin/ragloop
 CACHE=.cache/hf
 export RAGLOOP_TORCH_THREADS="${RAGLOOP_TORCH_THREADS:-6}"

@@ -22,3 +22,11 @@ here is standard-benchmark-grade. Reproduce with `scripts/run_stories.sh
 <story>`; Qdrant must be reachable at localhost:6333 and the embed extra
 installed (`uv sync --extra embed`). Model downloads land in the shared HF
 hub cache; dataset downloads go to `.cache/` (never committed).
+
+Interrupted indexes resume: the indexer skips records whose point IDs are
+already stored, so re-running a story continues where it stopped.
+
+On macOS, set `RAGLOOP_KEEP_AWAKE=1` to wrap the run in `caffeinate` so
+system sleep cannot suspend it overnight. Opt-in; the variable is a script
+convenience, not a package dependency, and it does nothing on Linux. Keep
+the machine plugged in (blocking system sleep needs AC power).

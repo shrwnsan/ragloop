@@ -202,7 +202,9 @@ def test_index_corpus_skips_already_indexed_docs():
         def count(self, collection_name, exact=False):
             return type("N", (), {"count": 1})()
 
-        def scroll(self, collection_name, with_payload=False, with_vectors=False, limit=256, offset=None):
+        def scroll(
+            self, collection_name, with_payload=False, with_vectors=False, limit=256, offset=None
+        ):
             assert offset is None
             stored = point_id("acme/ds", "d0"), point_id("acme/ds", "d1")
             return [type("P", (), {"id": pid})() for pid in stored], None
@@ -224,7 +226,9 @@ def test_index_corpus_rebuild_reembeds_everything():
         def count(self, collection_name, exact=False):
             return type("N", (), {"count": 1})()
 
-        def scroll(self, collection_name, with_payload=False, with_vectors=False, limit=256, offset=None):
+        def scroll(
+            self, collection_name, with_payload=False, with_vectors=False, limit=256, offset=None
+        ):
             return [type("P", (), {"id": stored})()], None
 
     embedder = StubEmbedder(batch_size=2)
