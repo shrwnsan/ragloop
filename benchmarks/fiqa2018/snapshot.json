@@ -1,0 +1,1 @@
+{"config": {"top_k": 10}, "experiments": 4, "kept": 1, "kind": "ragloop_baseline_snapshot", "schema_version": 1, "score": 0.4388372905849374, "source": "benchmarks/fiqa2018/ledger.jsonl"}

@@ -101,9 +101,9 @@ The `benchmarks/` directory holds completed runs against public datasets, judged
 | SciFact (BeIR/scifact) | 300 | 0.7135 | 2 |
 | NanoSciFact | 50 | 0.7824 | 3 |
 | NanoFiQA2018 | 50 | 0.6017 | 1 |
-| FiQA-2018 (500-query sample) | 500 | running | - |
+| FiQA-2018 (500-query sample) | 500 | 0.4388 | 1 |
 
-On SciFact the loop moved itself from pure dense search (top_k 5) to hybrid search (dense 0.7) with top_k 10. On the maintainer's private corpus the same hybrid blend did nothing. Same knob, different data, different answer; that is exactly why the loop measures instead of guessing.
+On SciFact the loop moved itself from pure dense search (top_k 5) to hybrid search (dense 0.7) with top_k 10. On FiQA-2018, long the textbook case for keyword-heavy hybrid search, the gate rejected hybrid twice: dense-only scored higher in both isolation passes, and the kept change was simply top_k 10. With BGE-M3, whose sparse component is lexical, adding more keyword weight on top did not reproduce. Same loop, different data, different verdict; the receipts say which, and the ledger shows the rejected branches.
 
 ## Why the isolation gate matters
 

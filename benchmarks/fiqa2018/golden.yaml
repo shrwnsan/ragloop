@@ -1,0 +1,4432 @@
+# Golden set generated from BEIR qrels. Every entry scores from its 'qrels'
+# (recall@k / nDCG@k document judgments); the keyword judge is bypassed, so
+# entries carry no keywords. Generate with:
+#   ragloop beir-golden --repo BeIR/fiqa --split test --sample 500 --seed 0
+- id: '4641'
+  query: Where should I park my rainy-day / emergency fund?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '44594': 1
+    '406219': 1
+    '319954': 1
+    '397358': 1
+    '88327': 1
+- id: '7803'
+  query: Can the Delta be used to calculate the option premium given a certain target?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '565926': 1
+    '157504': 1
+- id: '7017'
+  query: Basic Algorithmic Trading Strategy
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '28271': 1
+- id: '10152'
+  query: What does a high operating margin but a small but positive ROE imply about
+    a company?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '113585': 1
+- id: '3451'
+  query: Should you keep your stocks if you are too late to sell?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '26292': 1
+    '192307': 1
+    '276883': 1
+    '588448': 1
+    '165970': 1
+    '490170': 1
+    '99132': 1
+- id: '7911'
+  query: What is the difference between a 'trader' and a 'stockbroker'?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '57711': 1
+    '131996': 1
+- id: '10809'
+  query: Definitions of leverage and of leverage factor
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '103362': 1
+    '286141': 1
+    '242524': 1
+- id: '2388'
+  query: Do financial advisors get better deals on mortgages?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '104988': 1
+- id: '753'
+  query: Taxes due for hobbyist Group Buy
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '466718': 1
+    '243503': 1
+- id: '4465'
+  query: How to donate to charity that will make a difference?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '376575': 1
+    '344041': 1
+    '299242': 1
+- id: '7326'
+  query: Do brokers execute every trade on the exchange?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '584295': 1
+- id: '5653'
+  query: Steps and timing of the SEIS investment (in the UK)
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '588247': 1
+- id: '9771'
+  query: Is there any emprical research done on 'adding to a loser'
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '263955': 1
+    '28740': 1
+- id: '9332'
+  query: What can I do with a physical stock certificate for a now-mutual company?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '271766': 1
+- id: '3724'
+  query: Should you always max out contributions to your 401k?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '302512': 1
+    '273497': 1
+    '309200': 1
+    '508921': 1
+    '434190': 1
+    '279570': 1
+    '497216': 1
+    '552887': 1
+    '341146': 1
+    '199970': 1
+- id: '5853'
+  query: Paying Off Principal of Home vs. Investing In Mutual Fund
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '284318': 1
+    '476663': 1
+    '160105': 1
+    '495699': 1
+    '439459': 1
+    '473647': 1
+    '431811': 1
+    '424598': 1
+- id: '6832'
+  query: incorrect printed information on check stock
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '377853': 1
+    '573874': 1
+- id: '7279'
+  query: If I invest in securities denominated in a foreign currency, should I hedge
+    my currency risk?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '476834': 1
+    '322456': 1
+    '81483': 1
+    '464502': 1
+- id: '3091'
+  query: Am I considered in debt if I pay a mortgage?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '159936': 1
+    '108302': 1
+    '366448': 1
+    '187739': 1
+    '534099': 1
+    '274870': 1
+    '95778': 1
+- id: '4037'
+  query: How separate individual expenses from family expenses in Gnucash?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '10275': 1
+    '298099': 1
+- id: '8537'
+  query: What is an “Options Account”?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '6574': 1
+- id: '3357'
+  query: Why big clients want the contractor to be incorporated before giving them
+    work
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '209974': 1
+- id: '6004'
+  query: Put-Call parity - what is the difference between the two representations?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '149555': 1
+- id: '2923'
+  query: Should I give to charity by check or credit card?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '82744': 1
+    '161667': 1
+    '46381': 1
+    '390089': 1
+    '264271': 1
+- id: '5271'
+  query: Why are auto leases stubbornly strict about visa status and how to work around
+    that?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '58599': 1
+    '221439': 1
+    '67663': 1
+- id: '2108'
+  query: Can I pay taxes using bill pay from my on-line checking account?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '525200': 1
+    '309171': 1
+    '155389': 1
+- id: '7590'
+  query: Why are US target retirement funds weighted so heavily towards US stocks?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '105165': 1
+    '222505': 1
+- id: '932'
+  query: Is freelance income earned by a U.S. citizen while living abroad subject
+    to state income tax?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '48722': 1
+    '387010': 1
+- id: '5981'
+  query: Is it a good investment for a foreigner to purchase a flat/apartment in China?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '564554': 1
+    '245532': 1
+    '171483': 1
+    '286182': 1
+    '210439': 1
+- id: '1915'
+  query: Should I pay a company who failed to collect VAT from me over 6 months ago?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '318266': 1
+    '433801': 1
+- id: '8378'
+  query: Should I wait a few days to sell ESPP Stock?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '178684': 1
+    '102237': 1
+    '125298': 1
+- id: '2316'
+  query: What exchange rate does El Al use when converting final payment amount to
+    shekels?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '482343': 1
+    '348955': 1
+- id: '8102'
+  query: When do I sell a stock that I hold as a long-term position?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '552707': 1
+    '557877': 1
+    '378173': 1
+    '90294': 1
+- id: '3405'
+  query: Non Resident aliens - Question of standard vs itemized
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '495467': 1
+- id: '7928'
+  query: If I believe a stock is going to fall, what options do I have to invest on
+    this?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '480967': 1
+    '118633': 1
+    '501504': 1
+    '499811': 1
+- id: '603'
+  query: Will one’s education loan application be rejected if one doesn't have a payslip
+    providing collateral?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '456440': 1
+- id: '3837'
+  query: Opening a Roth IRA account, what is the fee structure for Vanguard, Scottrade
+    and TIAA-CREF
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '345533': 1
+- id: '2376'
+  query: Why do gas stations charge different amounts in the same local area?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '64263': 1
+    '549833': 1
+    '91545': 1
+    '324411': 1
+    '114417': 1
+    '407455': 1
+    '402249': 1
+    '244961': 1
+- id: '4777'
+  query: How to finance necessary repairs to our home in order to sell it?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '590710': 1
+- id: '2318'
+  query: F1 student and eBay selling tax
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '428533': 1
+- id: '620'
+  query: Is it wise to have plenty of current accounts in different banks?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '331332': 1
+    '417301': 1
+    '189303': 1
+    '180673': 1
+    '487067': 1
+- id: '8271'
+  query: Income in zero-interest environment
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '415511': 1
+    '376709': 1
+- id: '4865'
+  query: Why are historical prices of stocks different on different websites? Which
+    one should I believe?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '100485': 1
+- id: '864'
+  query: Why use accounting software like Quickbooks instead of Excel spreadsheets?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '472924': 1
+    '30142': 1
+    '211364': 1
+    '24890': 1
+    '566337': 1
+    '152072': 1
+- id: '5888'
+  query: Interest charges on balance transfer when purchases are involved
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '336792': 1
+    '540806': 1
+- id: '2568'
+  query: How to pay with cash when car shopping?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '139047': 1
+    '388798': 1
+    '296769': 1
+    '346042': 1
+    '108739': 1
+    '590082': 1
+    '127353': 1
+- id: '5150'
+  query: What credit card information are offline US merchants allowed to collect
+    for purposes other than the transaction?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '229937': 1
+- id: '7124'
+  query: How come we can find stocks with a Price-to-Book ratio less than 1?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '74615': 1
+    '154725': 1
+    '558617': 1
+    '526110': 1
+- id: '2857'
+  query: I have around 60K $. Thinking about investing in Oil, how to proceed?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '233732': 1
+    '501384': 1
+    '60175': 1
+    '295864': 1
+- id: '1085'
+  query: How do disputed debts work on credit reports?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '467737': 1
+    '393710': 1
+- id: '5422'
+  query: What are some good books for learning stocks, bonds, derivatives e.t.c for
+    beginner with a math background?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '273906': 1
+    '79517': 1
+    '151973': 1
+    '13513': 1
+- id: '8247'
+  query: Tax on Stocks or ETF's
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '42521': 1
+    '475170': 1
+    '321114': 1
+    '465313': 1
+- id: '10482'
+  query: Rollover into bond fund to do dollar cost averaging [duplicate]
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '549072': 1
+- id: '4571'
+  query: 'HSBC Hong Kong''s “Deposit Plus” Product: What is it, and what strategies
+    to employ?'
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '496857': 1
+    '282392': 1
+    '213824': 1
+- id: '8789'
+  query: What does “profits to the shareholders jumped to 15 cents a share” mean?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '87349': 1
+    '70853': 1
+    '41912': 1
+- id: '8034'
+  query: What is the average cost of a portfolio on a trading site?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '597351': 1
+- id: '4600'
+  query: Why government bonds fluctuate so much, even though interest rates don't
+    change that often?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '482415': 1
+- id: '2423'
+  query: At what age should I start or stop saving money?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '81106': 1
+    '396127': 1
+    '553288': 1
+    '551954': 1
+    '529444': 1
+    '305946': 1
+    '538023': 1
+- id: '8475'
+  query: Why I cannot find a “Pure Cash” option in 401k investments?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '494655': 1
+    '240562': 1
+    '293320': 1
+    '104793': 1
+    '437427': 1
+    '444107': 1
+    '481728': 1
+- id: '4523'
+  query: What should I do with my $25k to invest as a 20 years old?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '594257': 1
+    '119165': 1
+    '393009': 1
+    '129255': 1
+    '66626': 1
+- id: '8513'
+  query: Buy on dip when earnings fail?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '270573': 1
+- id: '1198'
+  query: What are the consequences of IRS “reclassification” on both employer and
+    employee?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '56718': 1
+- id: '8532'
+  query: What do these options trading terms mean?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '416307': 1
+    '27401': 1
+    '320101': 1
+- id: '1824'
+  query: Is there a way to open a U.S. bank account for my LLC remotely?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '244808': 1
+- id: '5054'
+  query: How to stress test an investment plan?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '28119': 1
+- id: '1159'
+  query: what is the best way to do a freelancing job over the summer for a student
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '496064': 1
+- id: '4920'
+  query: Does financing a portfolio on margin affect the variance of a portfolio?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '306815': 1
+    '228341': 1
+    '82294': 1
+- id: '68'
+  query: Intentions of Deductible Amount for Small Business
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '19183': 1
+- id: '6199'
+  query: How can all these countries owe so much money?  Why & where did they borrow
+    it from?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '414693': 1
+    '584273': 1
+    '239214': 1
+    '169921': 1
+- id: '34'
+  query: 401k Transfer After Business Closure
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '599545': 1
+- id: '4011'
+  query: How can I deal with a spouse who compulsively spends?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '136367': 1
+    '470': 1
+    '67699': 1
+- id: '4700'
+  query: Better to get loan from finance company or bank considering the drop of credit
+    score?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '345137': 1
+- id: '6395'
+  query: Option settlement for calendar spreads
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '166227': 1
+- id: '852'
+  query: 'Dalbar: How can the average investor lose money?'
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '245702': 1
+    '531288': 1
+    '431735': 1
+- id: '9115'
+  query: Why does the calculation for percentage profit vary based on whether a position
+    is short vs. long?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '158520': 1
+    '207325': 1
+    '422467': 1
+- id: '4767'
+  query: 'New car: buy with cash or 0% financing'
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '280805': 1
+    '568670': 1
+    '224057': 1
+    '22804': 1
+    '125986': 1
+- id: '2593'
+  query: Am I “cheating the system” by opening up a tiny account with a credit union
+    and then immediately applying for a huge loan?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '147343': 1
+    '231614': 1
+    '528132': 1
+- id: '11088'
+  query: Am I required to have a lawyer create / oversee creation of my will?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '437100': 1
+- id: '18'
+  query: 1 EIN doing business under multiple business names
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '88124': 1
+- id: '109'
+  query: How to account for money earned and spent prior to establishing business
+    bank accounts?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '73427': 1
+- id: '6131'
+  query: Is it ever a good idea to close credit cards?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '326094': 1
+    '365263': 1
+    '218088': 1
+    '252534': 1
+    '381720': 1
+    '235452': 1
+    '170204': 1
+    '416679': 1
+    '334111': 1
+    '2460': 1
+    '368806': 1
+    '258465': 1
+- id: '3480'
+  query: Why is OkPay not allowed in the United States?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '53468': 1
+    '418352': 1
+    '221015': 1
+    '75568': 1
+- id: '7992'
+  query: What type of pension should I get?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '559654': 1
+    '264476': 1
+- id: '858'
+  query: Is it bad practice to invest in stocks that fluctuate by single points throughout
+    the day?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '146632': 1
+    '45185': 1
+    '122485': 1
+    '278450': 1
+- id: '2580'
+  query: Stock market vs. baseball card trading analogy
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '344118': 1
+    '503934': 1
+    '11988': 1
+- id: '6959'
+  query: What is the term for the quantity (high price minus low price) for a stock?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '208331': 1
+    '205010': 1
+- id: '5402'
+  query: Is it impossible to get a home loan with a poor credit history after a divorce?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '491350': 1
+    '227485': 1
+- id: '4504'
+  query: what is the best way of investment which gives returns forever?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '2981': 1
+    '566458': 1
+- id: '6562'
+  query: Cheapest way to “wire” money in an Australian bank account to a person in
+    England, while I'm in Laos?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '135675': 1
+    '582414': 1
+    '561344': 1
+    '501157': 1
+- id: '9565'
+  query: What are the tax benefits of dividends vs selling stock
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '292559': 1
+    '478291': 1
+- id: '701'
+  query: What are the ins/outs of writing-off part of one's rent for working at home?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '288537': 1
+    '339488': 1
+    '389446': 1
+- id: '585'
+  query: Following an investment guru a good idea?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '140226': 1
+    '552375': 1
+- id: '56'
+  query: Can a entrepreneur hire a self-employed business owner?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '572690': 1
+- id: '6862'
+  query: 'Canada discount stock brokers: Interactive Brokers vs. Questrade?'
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '386796': 1
+- id: '9598'
+  query: How do index funds actually work?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '379311': 1
+- id: '4265'
+  query: Does it make any sense to directly contribute to reducing the US national
+    debt?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '392163': 1
+    '293111': 1
+    '140947': 1
+    '349710': 1
+    '157553': 1
+    '93881': 1
+- id: '8592'
+  query: Tax implications of exercising ISOs and using proceeds to exercise more ISOs
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '340264': 1
+    '441718': 1
+    '261258': 1
+- id: '10547'
+  query: How much do brokerages pay exchanges per trade?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '571306': 1
+- id: '5231'
+  query: Where to find CSV or JSON data for publicly traded companies listed with
+    their IPO date?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '146188': 1
+- id: '3103'
+  query: AVS Address Verification System of BOTH Credit and Debit Cards - WHERE, HOW?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '176596': 1
+- id: '5940'
+  query: How does investment into a private company work?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '486243': 1
+    '433827': 1
+    '93936': 1
+- id: '6612'
+  query: If I have a lot of debt and the housing market is rising, should I rent and
+    slowly pay off my debt or buy and roll the debt into a mortgage?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '254454': 1
+    '205522': 1
+    '322900': 1
+- id: '945'
+  query: 'Paid by an American company but working from France: where should I pay
+    taxes?'
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '352052': 1
+- id: '4714'
+  query: Personal finance app where I can mark transactions as “reviewed”?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '505057': 1
+    '584450': 1
+    '450819': 1
+    '324833': 1
+- id: '588'
+  query: Is there a reason to buy a 0% yield bond?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '570546': 1
+    '203710': 1
+- id: '4233'
+  query: Are personal finance / money management classes taught in high school, anywhere?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '16270': 1
+    '590836': 1
+    '154886': 1
+    '31377': 1
+    '187129': 1
+- id: '6441'
+  query: Trading with Settled / Unsettled Funds (T+3)
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '254279': 1
+- id: '8456'
+  query: What typically happens to unvested stock during an acquisition?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '257853': 1
+    '510875': 1
+    '486333': 1
+- id: '106'
+  query: What approaches are there for pricing a small business?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '76695': 1
+- id: '4306'
+  query: How do currency markets work? What factors are behind why currencies go up
+    or down?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '450694': 1
+    '221435': 1
+    '233718': 1
+    '61819': 1
+- id: '3006'
+  query: Strategies for putting away money for a child's future (college, etc.)?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '127838': 1
+    '512096': 1
+    '269851': 1
+    '403137': 1
+    '568473': 1
+    '328300': 1
+- id: '3909'
+  query: How to rescue my money from negative interest?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '404352': 1
+    '200690': 1
+    '312248': 1
+    '404356': 1
+    '374400': 1
+    '61586': 1
+    '514003': 1
+    '193459': 1
+    '245616': 1
+    '353028': 1
+- id: '4116'
+  query: Would the effects of an anticipated default by a nation be mostly symbolic?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '234674': 1
+    '109149': 1
+- id: '4942'
+  query: find stock composition of a publicly traded fund
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '357685': 1
+- id: '6907'
+  query: Nominal value of shares
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '251604': 1
+- id: '5464'
+  query: Resources on Buying Rental Properties
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '350399': 1
+    '294549': 1
+    '86691': 1
+- id: '691'
+  query: How to categorize credit card payments?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '395912': 1
+- id: '10034'
+  query: Tax implications of holding EWU (or other such UK ETFs) as a US citizen?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '480749': 1
+    '181942': 1
+- id: '2088'
+  query: How would I go about selling the stock of a privately held company?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '399875': 1
+    '599524': 1
+- id: '9391'
+  query: Should I replace bonds in a passive investment strategy
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '136515': 1
+    '283202': 1
+    '248158': 1
+    '503637': 1
+- id: '529'
+  query: Sole proprietorship or LLC?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '510701': 1
+- id: '2118'
+  query: What happened in Argentina in 2001 bank sector? did the banks closed? all
+    or some?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '411061': 1
+- id: '4955'
+  query: How to calculate the value of a bond that is priced to yield X%
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '581318': 1
+- id: '8275'
+  query: Buy/Selling prices at the stock exchange represent someone Selling/Buying
+    at that price?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '294867': 1
+- id: '2398'
+  query: Frustrated Landlord
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '118730': 1
+    '509391': 1
+    '363810': 1
+    '224654': 1
+    '590489': 1
+- id: '3569'
+  query: Funds in closed bank account have gone to the government
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '450135': 1
+- id: '8072'
+  query: What does it mean “sell on ask” , “sell on bid” in stocks?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '394244': 1
+    '169062': 1
+    '31465': 1
+- id: '8947'
+  query: Can a Roth IRA be used as a savings account?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '455398': 1
+    '461592': 1
+- id: '6746'
+  query: What happens if stock purchased on margin plummets below what I have in the
+    brokerage?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '210887': 1
+    '333674': 1
+- id: '5511'
+  query: Pay off car loan entirely or leave $1 until the end of the loan period?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '169893': 1
+    '107898': 1
+    '529123': 1
+    '560325': 1
+    '478426': 1
+    '383193': 1
+    '114303': 1
+    '278699': 1
+    '12746': 1
+    '51873': 1
+- id: '6009'
+  query: Why can low volume move a stock price drastically?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '228983': 1
+- id: '813'
+  query: Income Tax and Investments
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '106501': 1
+    '436701': 1
+- id: '8834'
+  query: Pros/Cons of Buying Discounted Company Stock
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '133644': 1
+    '521095': 1
+    '12232': 1
+    '197151': 1
+    '203139': 1
+    '569303': 1
+- id: '9296'
+  query: Why would Two ETFs tracking Identical Indexes Produce different Returns?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '435746': 1
+    '206744': 1
+- id: '9643'
+  query: Is there any public data available to determine an ETF's holdings?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '112208': 1
+- id: '9245'
+  query: Stock Options for a company bought out in cash and stock
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '194561': 1
+- id: '3490'
+  query: Tax Witholding for Stock Sale
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '420529': 1
+- id: '5763'
+  query: What is the best way to get a “rough” home appraisal prior to starting the
+    refinance process?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '89964': 1
+    '515361': 1
+    '462019': 1
+- id: '26'
+  query: Applying for and receiving business credit
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '285255': 1
+    '350819': 1
+- id: '4962'
+  query: Net Cash Flows from Selling the Bond and Investing
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '158363': 1
+    '599925': 1
+- id: '9403'
+  query: Abundance of Cash - What should I do?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '6666': 1
+    '328086': 1
+    '345199': 1
+- id: '5646'
+  query: Do I need multiple credit monitoring services?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '200972': 1
+    '426510': 1
+    '516413': 1
+- id: '2676'
+  query: Tax question about selling a car
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '55666': 1
+- id: '5993'
+  query: Why would anyone want to pay off their debts in a way other than “highest
+    interest” first?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '94373': 1
+    '367375': 1
+    '287571': 1
+    '224918': 1
+    '128574': 1
+    '431212': 1
+    '272866': 1
+    '230215': 1
+    '55084': 1
+    '160193': 1
+    '5827': 1
+    '352638': 1
+    '63690': 1
+    '426120': 1
+    '63501': 1
+- id: '10845'
+  query: Rationale behind using 12, 26 and 9 to calculate MACD
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '191588': 1
+- id: '8116'
+  query: 'A-B-C Class Shares: What''s the difference?'
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '236482': 1
+    '433032': 1
+- id: '9633'
+  query: Video recommendation for stock market education
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '534418': 1
+    '585447': 1
+- id: '5710'
+  query: Bucketing investments to track individual growths
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '232311': 1
+- id: '9824'
+  query: Where can end-of-day data be downloaded for corporate bonds?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '574777': 1
+- id: '7529'
+  query: Does the expense ratio of a fund-of-funds include the expense ratios of its
+    holdings?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '66607': 1
+    '293626': 1
+- id: '5021'
+  query: Is there a more flexible stock chart service, e.g. permitting choice of colours
+    when comparing multiple stocks?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '589285': 1
+- id: '2968'
+  query: Should I prioritize retirement savings inside of my HSA?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '242124': 1
+    '388646': 1
+- id: '7758'
+  query: Bid/ask spreads for index funds
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '574327': 1
+- id: '10596'
+  query: Does a market maker sell (buy) at a bid or ask price?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '284235': 1
+    '316838': 1
+    '208070': 1
+    '164008': 1
+    '413041': 1
+- id: '4153'
+  query: How do I invest in emerging markets
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '459596': 1
+- id: '5369'
+  query: 'Paying for things on credit and immediately paying them off: any help for
+    credit rating?'
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '171339': 1
+    '44223': 1
+- id: '2070'
+  query: Advantage of credit union or local community bank over larger nationwide
+    banks such as BOA, Chase, etc.?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '136438': 1
+    '363678': 1
+    '30253': 1
+- id: '5505'
+  query: Can I deduct interest and fees on a loan for qualified medical expenses?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '100387': 1
+- id: '6611'
+  query: How does Vanguard determine the optimal asset allocation for their Target
+    Retirement Funds?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '293679': 1
+    '198764': 1
+- id: '7925'
+  query: Can I sell a stock immediately?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '318185': 1
+    '251100': 1
+    '503912': 1
+    '310636': 1
+    '402482': 1
+    '438974': 1
+- id: '4286'
+  query: Given advice “buy term insurance and invest the rest”, how should one “invest
+    the rest”?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '70460': 1
+    '566069': 1
+- id: '5228'
+  query: How does the bank/IRS know whether a bank transfer over $14k is a gift or
+    loan repayment?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '232451': 1
+- id: '2685'
+  query: What ways are there for us to earn a little extra side money?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '384532': 1
+    '154113': 1
+    '370300': 1
+    '37900': 1
+    '382005': 1
+    '303293': 1
+    '594182': 1
+    '468923': 1
+- id: '8702'
+  query: Why is early exercise generally not recommended for an in-the-money option?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '135363': 1
+    '345410': 1
+    '157759': 1
+- id: '1877'
+  query: As a Sole Proprietor, will “employer” Solo 401k contributions count towards
+    gross income?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '178697': 1
+- id: '10645'
+  query: Explain the details and benefits of rebalancing a retirement portfolio?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '588607': 1
+    '22221': 1
+- id: '1090'
+  query: Need a formula to determine monthly payments received at time t if I'm reinvesting
+    my returns
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '518896': 1
+    '203091': 1
+- id: '7080'
+  query: Wash sale rule with dividend reinvestment
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '517577': 1
+    '596518': 1
+- id: '6122'
+  query: Better to rent condo to daughter or put her on title?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '496166': 1
+    '169824': 1
+    '44344': 1
+- id: '4514'
+  query: What intrinsic, non-monetary value does gold have as a commodity?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '352485': 1
+    '69485': 1
+    '337764': 1
+    '156211': 1
+    '426270': 1
+    '209804': 1
+- id: '8507'
+  query: When to sell a stock?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '509819': 1
+    '370995': 1
+    '351615': 1
+- id: '6221'
+  query: To pay off a student loan, should I save up a lump sum payoff payment or
+    pay extra each month?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '128698': 1
+    '470716': 1
+    '257248': 1
+    '519675': 1
+    '76414': 1
+    '169688': 1
+    '455614': 1
+    '115717': 1
+- id: '1819'
+  query: Found an old un-cashed paycheck. How long is it good for? What to do if it's
+    expired?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '376499': 1
+    '66058': 1
+    '212713': 1
+    '267362': 1
+    '250285': 1
+    '220691': 1
+- id: '3008'
+  query: What are my chances at getting a mortgage with Terrible credit but High income
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '231688': 1
+    '180192': 1
+    '407401': 1
+    '323406': 1
+- id: '4007'
+  query: What is a reasonable salary for the owner and sole member of a small S-Corp?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '556220': 1
+    '388704': 1
+    '521657': 1
+- id: '6644'
+  query: How to know precisely when a SWIFT is issued by a bank?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '175035': 1
+- id: '6713'
+  query: Will my father still be eligible for SNAP if I claim him as my dependent?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '147853': 1
+    '357571': 1
+- id: '4844'
+  query: How to read bond yield quotes? What do the time, coupon, price, yield, and
+    time mean?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '275257': 1
+    '192193': 1
+- id: '7463'
+  query: Pros/cons of borrowing money using a mortgage loan and investing it in a
+    low-fee index fund?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '577951': 1
+    '582005': 1
+    '105634': 1
+    '305287': 1
+    '5152': 1
+- id: '6479'
+  query: Trading on exchanges or via brokerage companies?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '272008': 1
+    '404339': 1
+- id: '10267'
+  query: How should I prepare for the next financial crisis?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '17652': 1
+    '457108': 1
+    '424511': 1
+    '328556': 1
+    '460398': 1
+- id: '10979'
+  query: Closing a futures position
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '148728': 1
+    '164001': 1
+    '362762': 1
+    '121158': 1
+- id: '2498'
+  query: How do I calculate tax liability on the turnover of a small vendor?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '365456': 1
+- id: '2010'
+  query: Paypal website donations without being a charity
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '44256': 1
+    '233877': 1
+    '174034': 1
+- id: '3767'
+  query: What should I be doing to protect myself from identity theft?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '368679': 1
+    '153922': 1
+    '392060': 1
+    '520395': 1
+    '320246': 1
+- id: '7145'
+  query: Are there “buy and hold” passively managed funds?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '81458': 1
+    '17923': 1
+    '116865': 1
+- id: '9556'
+  query: How does pre-market trading work?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '37040': 1
+- id: '2445'
+  query: How do I notify the IRS of a new member to an LLC?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '431685': 1
+- id: '6410'
+  query: Will an ETF immediately reflect a reconstitution of underlying index
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '471723': 1
+- id: '5155'
+  query: For insurance, why should you refuse $4,000/year for only 10 years and prefer
+    $500/year indefinitely?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '462892': 1
+- id: '5030'
+  query: Why pay for end-of-day historical prices?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '215540': 1
+- id: '6252'
+  query: Is this mortgage advice good, or is it hooey?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '394551': 1
+    '160932': 1
+    '293624': 1
+    '233294': 1
+    '243268': 1
+    '379487': 1
+    '62868': 1
+- id: '885'
+  query: How long do credit cards keep working after you disappear?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '337165': 1
+    '409184': 1
+- id: '7377'
+  query: What type of returns Vanguard is quoting?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '579557': 1
+- id: '766'
+  query: Will the ex-homeowner still owe money after a foreclosure?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '2996': 1
+    '387218': 1
+    '550172': 1
+- id: '6219'
+  query: Are there Investable Real Estate Indices which track Geographical Locations?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '48946': 1
+    '146924': 1
+- id: '6849'
+  query: What do the points in a stock market index epresent?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '44601': 1
+- id: '8079'
+  query: Growth rate plus dividend yieid total?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '108040': 1
+    '57138': 1
+    '95278': 1
+- id: '5086'
+  query: Mortgage loan implications when tearing down existing house and building
+    new one?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '96606': 1
+- id: '8202'
+  query: What accounted for DXJR's huge drop in stock price?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '513258': 1
+    '93971': 1
+- id: '7345'
+  query: What do these numbers mean? (futures)
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '508821': 1
+    '237645': 1
+    '527080': 1
+- id: '7441'
+  query: Since many brokers disallow investors from shorting sub-$5 stocks, why don't
+    all companies split their stock until it is sub-$5
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '537418': 1
+    '514500': 1
+    '117576': 1
+- id: '776'
+  query: Can saving/investing 15% of your income starting age 25, likely make you
+    a millionaire?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '467044': 1
+    '583640': 1
+    '597247': 1
+    '124027': 1
+    '592680': 1
+    '10440': 1
+    '127263': 1
+    '332373': 1
+    '220127': 1
+    '597880': 1
+    '496899': 1
+    '591516': 1
+- id: '5125'
+  query: Regarding Australian CBS takeover of TEN
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '318728': 1
+- id: '89'
+  query: How can I deposit a check made out to my business into my personal account?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '413229': 1
+    '590102': 1
+    '268026': 1
+    '248624': 1
+    '508754': 1
+    '64556': 1
+- id: '9329'
+  query: 'Interactive Brokers: IOPTS and list of structured products'
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '523913': 1
+    '326991': 1
+- id: '6629'
+  query: Tax treatment of a boxed trade?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '444405': 1
+- id: '8970'
+  query: What's the difference, if any, between stock appreciation and compound interest?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '187583': 1
+    '96121': 1
+- id: '4484'
+  query: Has the likelihood of getting a lower interest rate by calling & asking been
+    reduced by recent credit card regulations?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '33990': 1
+- id: '1451'
+  query: How do you find an ethical, honest independent insurance broker in Canada?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '538005': 1
+- id: '1889'
+  query: Reporting financial gains from my online store
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '388713': 1
+- id: '8013'
+  query: Frequency of investments to maximise returns (and minimise fees)
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '496159': 1
+    '224231': 1
+- id: '3759'
+  query: Simplifying money management
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '527966': 1
+    '67167': 1
+    '522358': 1
+- id: '7295'
+  query: Selling non-dividend for dividend stocks
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '244749': 1
+- id: '7448'
+  query: If an index goes up because an underlying company issues more shares, what
+    happens to the ETF
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '418150': 1
+- id: '7329'
+  query: Does Implied Volatilty factor in all known future events?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '118520': 1
+    '325330': 1
+- id: '10639'
+  query: Short term parking of a large inheritance?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '431799': 1
+    '495774': 1
+    '278453': 1
+    '163353': 1
+    '187039': 1
+- id: '6635'
+  query: Why don't share prices of a company rise every other Friday when the company
+    buys shares for its own employees?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '102449': 1
+    '587137': 1
+    '3656': 1
+    '156358': 1
+- id: '4312'
+  query: Is it true that 90% of investors lose their money?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '116647': 1
+    '222639': 1
+    '135845': 1
+    '167950': 1
+    '282435': 1
+    '399149': 1
+    '507284': 1
+- id: '1230'
+  query: How does Walmart account their expired food
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '191649': 1
+- id: '2486'
+  query: Is working on a W2 basis, with benefits paid to me, a good idea?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '487791': 1
+- id: '859'
+  query: Any reason to keep around my account with my old, 'big' bank?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '449630': 1
+    '18749': 1
+- id: '3781'
+  query: What is the rough estimate of salary value for a taxpayer to pay AMT?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '131959': 1
+    '413328': 1
+- id: '5374'
+  query: What were the main causes of the spike and drop of DRYS's stock price?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '152688': 1
+- id: '8005'
+  query: Difference between Vanguard sp500 UCITS and Vanguard sp500
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '48800': 1
+- id: '2994'
+  query: Work on the side for my wife's company
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '419319': 1
+    '318491': 1
+    '569145': 1
+- id: '6142'
+  query: How does stabilization work during an IPO?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '155461': 1
+    '209863': 1
+- id: '3125'
+  query: Claiming mileage allowances, what are the rules/guidelines?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '89008': 1
+- id: '8832'
+  query: Is it possible to buy commodity ETFs (e.g. silver) through Questrade?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '94689': 1
+- id: '3683'
+  query: Can I trust the Motley Fool?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '276975': 1
+    '185909': 1
+    '454501': 1
+    '565016': 1
+    '522713': 1
+    '105973': 1
+- id: '939'
+  query: How to correct a tax return filed electronically and already approved?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '392434': 1
+- id: '10246'
+  query: Understanding the T + 3 settlement days rule
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '512984': 1
+    '77573': 1
+- id: '5241'
+  query: Mortgage vs. Cash for U.S. home buy now
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '376123': 1
+    '234286': 1
+    '322157': 1
+    '344740': 1
+    '27489': 1
+- id: '8121'
+  query: Can I calculate stock value with Williams%R if I know the last set?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '432424': 1
+- id: '98'
+  query: How can I make $250,000.00 from trading/investing/business within 5 years?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '575929': 1
+    '527522': 1
+- id: '5064'
+  query: How much should a graduate student attempt to save?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '2003': 1
+    '192811': 1
+- id: '4615'
+  query: Are solar cell panels and wind mills worth the money?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '496427': 1
+    '261900': 1
+    '262934': 1
+    '69523': 1
+    '421365': 1
+    '596196': 1
+- id: '7467'
+  query: Stocks are traded on secondary markets?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '193312': 1
+- id: '1676'
+  query: W2 vs 1099 Employee status
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '77245': 1
+    '394871': 1
+    '58937': 1
+    '234436': 1
+- id: '503'
+  query: Privacy preferences on creditworthiness data
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '367641': 1
+- id: '3264'
+  query: Pros and Cons of Interest Only Loans
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '598807': 1
+    '134764': 1
+    '486525': 1
+    '260383': 1
+- id: '4394'
+  query: Transfer $50k to another person's account (in California, USA)
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '336045': 1
+    '441582': 1
+- id: '4047'
+  query: Does doing your “research”/“homework” on stocks make any sense?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '417840': 1
+    '452175': 1
+    '77652': 1
+    '324779': 1
+- id: '1815'
+  query: Rules for SEP contributions in an LLC?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '446928': 1
+- id: '7218'
+  query: What margin is required to initiate and maintain a short sale
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '32290': 1
+- id: '8982'
+  query: Are Exchange-Traded Funds (ETFs) less safe than regular mutual funds?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '454610': 1
+    '200360': 1
+- id: '549'
+  query: Where to request ACH Direct DEBIT of funds from MY OWN personal bank account?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '214024': 1
+- id: '2407'
+  query: How long to wait after getting a mortgage to increase my credit limit?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '294327': 1
+    '2064': 1
+    '319734': 1
+    '173929': 1
+- id: '7344'
+  query: How is the Dow divisor calculated?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '14368': 1
+    '108403': 1
+- id: '2856'
+  query: How can I cash out a check internationally?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '231727': 1
+    '213331': 1
+    '110848': 1
+    '342212': 1
+- id: '7801'
+  query: What are some well known or well regarded arguments against investing?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '252574': 1
+    '427592': 1
+- id: '2395'
+  query: Freelance site with lowest commission fees?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '179066': 1
+- id: '6875'
+  query: Where to find free Thailand stock recommendations and research?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '224392': 1
+- id: '6891'
+  query: What is the theory behind Rick Van Ness's risk calculation in the video about
+    diversification?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '277217': 1
+    '463837': 1
+    '474351': 1
+- id: '7702'
+  query: Bond ETFs vs actual bonds
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '387277': 1
+    '558924': 1
+- id: '2695'
+  query: Buy a parking spot and rent it out, or invest savings in an interest-bearing
+    account?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '305904': 1
+- id: '5616'
+  query: How and where do companies publish financial reports?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '391291': 1
+- id: '928'
+  query: How can I determine if a FHA loan refinance offer is from a reputable lender
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '349866': 1
+    '11572': 1
+- id: '5427'
+  query: How do auto-loan payments factor into taxes for cars that are solely used
+    by dependent(s)?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '200603': 1
+    '323284': 1
+- id: '5782'
+  query: Pay off credit cards in one lump sum, or spread over a few months?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '172084': 1
+    '379891': 1
+    '319773': 1
+    '448614': 1
+    '595455': 1
+- id: '9871'
+  query: What should I do with the 50k I have sitting in a European bank?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '448890': 1
+    '76562': 1
+    '40051': 1
+    '170594': 1
+- id: '6668'
+  query: Approximate IT company valuation (to proximate stock options value)
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '275902': 1
+    '457294': 1
+- id: '1284'
+  query: Tax consequences when foreign currency changes in value
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '342411': 1
+- id: '3179'
+  query: Calculation, timing, and taxes related to profit distribution of an S-corp?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '150219': 1
+    '385073': 1
+- id: '3404'
+  query: In US, is it a good idea to hire a tax consultant for doing taxes?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '442110': 1
+    '556976': 1
+    '160301': 1
+    '488574': 1
+    '498834': 1
+    '395483': 1
+    '277583': 1
+- id: '3453'
+  query: How does spot-futures arbitrage work in the gold market?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '418626': 1
+    '233635': 1
+- id: '5045'
+  query: Why are we taxed on revenue and companies on profit?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '264554': 1
+- id: '5808'
+  query: How do you calculate return on investment for a share of stock?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '251824': 1
+- id: '3625'
+  query: What should I do with my paper financial documents?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '500751': 1
+    '384469': 1
+    '414295': 1
+- id: '6679'
+  query: Specifically when do options expire?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '242298': 1
+    '581672': 1
+    '358492': 1
+- id: '6005'
+  query: Why might it be advisable to keep student debt vs. paying it off quickly?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '135415': 1
+    '478457': 1
+    '345895': 1
+    '73310': 1
+    '384626': 1
+    '176498': 1
+    '149500': 1
+    '572272': 1
+    '414288': 1
+    '507544': 1
+    '390689': 1
+    '414534': 1
+    '270856': 1
+- id: '8544'
+  query: Strategies to recover from a bad short-term call options purchase where the
+    underlying dropped instead?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '214003': 1
+    '267113': 1
+- id: '4464'
+  query: Are Australian mutual fund fees large compared to US?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '102904': 1
+- id: '3822'
+  query: How to change a large quantity of U.S. dollars into Euros?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '305907': 1
+    '385090': 1
+    '418900': 1
+    '308837': 1
+- id: '3115'
+  query: How can I live outside of the rat race of American life with 300k?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '129364': 1
+    '183869': 1
+    '234950': 1
+    '389028': 1
+    '233562': 1
+    '316794': 1
+- id: '8512'
+  query: Is it possible to transfer stock I already own into my Roth IRA without having
+    to sell the stock?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '32811': 1
+- id: '3995'
+  query: I have more than $250,000 in a US Bank account… mistake?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '427032': 1
+    '278734': 1
+    '297900': 1
+    '506909': 1
+    '230208': 1
+- id: '559'
+  query: Challenged an apparently bogus credit card charge, what happens now?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '246459': 1
+- id: '3791'
+  query: '"When people say ''Interest rates are at all time low!"" … Which interest
+    rate are they actually referring to?"'
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '327432': 1
+    '577201': 1
+    '212222': 1
+- id: '8002'
+  query: What is the tax treatment of scrip dividends in the UK?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '118786': 1
+    '265159': 1
+    '34767': 1
+- id: '4179'
+  query: Why could the serious financial woes of some EU member states lead to the
+    end of the Euro?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '278196': 1
+- id: '2891'
+  query: May I claim money earned but not received in 2012
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '31117': 1
+- id: '853'
+  query: What will my taxes be as self employed?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '260795': 1
+    '147080': 1
+- id: '10136'
+  query: How to minimise the risk of a reduction in purchase power in case of Brexit
+    for money held in a bank account?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '526115': 1
+    '152316': 1
+    '290930': 1
+- id: '8635'
+  query: Is there any flaw in this investment scheme?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '67107': 1
+    '240215': 1
+- id: '2513'
+  query: How does revenue shared with someone else go into my tax return in Canada?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '82344': 1
+- id: '4433'
+  query: When should you use an actively managed mutual fund in a 401k?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '146181': 1
+    '301580': 1
+- id: '4188'
+  query: Why is the stock market rising after Trump's attack on the TPP?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '468108': 1
+- id: '2713'
+  query: Physical Checks - Mailing
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '29372': 1
+    '388147': 1
+- id: '9060'
+  query: Buying puts without owning underlying
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '511093': 1
+    '40447': 1
+- id: '7098'
+  query: Can another tax loss be used to offset capital gains taxes? How does it work?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '34139': 1
+    '266898': 1
+- id: '10628'
+  query: What happens with the “long” buyer of a stock when somebody else's short
+    fails (that is, unlimited loss bankrupts short seller)
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '588116': 1
+- id: '10183'
+  query: How are various types of income taxed differently in the USA?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '66858': 1
+    '314342': 1
+- id: '3829'
+  query: Are all VISA cards connected with bank accounts?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '523850': 1
+    '291438': 1
+- id: '5585'
+  query: Is there any site you can find out about the 'bonus features' of credit cards?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '300117': 1
+- id: '4105'
+  query: As an investor what are side effects of Quantitative Easing in US and in
+    EU?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '166412': 1
+    '25096': 1
+- id: '1074'
+  query: How common is “pass-through” health insurance?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '443960': 1
+- id: '2465'
+  query: Can capital expenses for volunteer purposes be deducted from income?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '570680': 1
+    '81046': 1
+    '546509': 1
+- id: '4640'
+  query: What can my relatives do to minimize their out of pocket expenses on their
+    fathers estate
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '322314': 1
+    '101369': 1
+    '540539': 1
+- id: '9275'
+  query: Do I have to pay a capital gains tax if I rebuy the same stock within 30
+    days?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '338754': 1
+    '14364': 1
+- id: '10497'
+  query: Why would you elect to apply a refund to next year's tax bill?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '304284': 1
+    '147765': 1
+    '34913': 1
+    '398622': 1
+    '575729': 1
+    '31483': 1
+    '159880': 1
+    '71898': 1
+    '196423': 1
+    '445230': 1
+- id: '9481'
+  query: What are reasonable administrative fees for an IRA?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '30417': 1
+    '402240': 1
+- id: '3500'
+  query: Why invest in becoming a landlord?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '273187': 1
+    '141935': 1
+    '557478': 1
+    '174019': 1
+    '71424': 1
+    '565409': 1
+- id: '4205'
+  query: How and why does the exchange rate of a currency change almost everyday?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '79777': 1
+    '134239': 1
+    '540451': 1
+- id: '1306'
+  query: I made an investment with a company that contacted me, was it safe?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '594206': 1
+    '484437': 1
+    '204075': 1
+    '167684': 1
+- id: '1826'
+  query: Is the contribution towards Employment Insurance (EI) wasted if I never get
+    fired, or are my premiums refunded?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '401731': 1
+    '8057': 1
+    '181787': 1
+    '583788': 1
+- id: '6262'
+  query: Help required on estimating SSA benefit amounts
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '34538': 1
+    '26799': 1
+    '390877': 1
+- id: '5347'
+  query: car loan life insurance
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '352930': 1
+- id: '4500'
+  query: What to ask Warren Buffet at the Berkshire Hathaway shareholder meeting?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '163048': 1
+    '533623': 1
+- id: '3615'
+  query: My previous and current employers both use Fidelity for 401(k). Does it make
+    sense to rollover?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '518379': 1
+    '335991': 1
+- id: '9979'
+  query: What is the best way to invest in gold as a hedge against inflation without
+    having to hold physical gold?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '538237': 1
+    '35633': 1
+    '337243': 1
+    '35369': 1
+- id: '9617'
+  query: What differentiates index funds and ETFs?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '408524': 1
+    '364735': 1
+    '314008': 1
+- id: '1948'
+  query: Which colors can one use to fill out a check in the US?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '467509': 1
+- id: '6133'
+  query: What happens to all of the options when they expire?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '7733': 1
+    '415705': 1
+- id: '9737'
+  query: Long(100%)-Short(-100%) investment explanation
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '245082': 1
+    '419897': 1
+    '99131': 1
+- id: '3771'
+  query: Best way to buy Japanese yen for travel?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '521712': 1
+    '128471': 1
+    '488948': 1
+    '198349': 1
+    '217683': 1
+    '49601': 1
+- id: '5380'
+  query: Can somebody explain “leveraged debt investment positions” and “exposures”
+    in this context for me, please?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '549254': 1
+- id: '6814'
+  query: Selling Stock - All or Nothing?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '340214': 1
+    '223206': 1
+- id: '6146'
+  query: Lost credit card replaced with new card and new numbers. Credit score affected?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '7403': 1
+    '160125': 1
+- id: '4756'
+  query: What is the formula for the Tesla Finance calculation?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '340254': 1
+- id: '7754'
+  query: Inverse Relationship between Volatility and Beta
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '197527': 1
+- id: '2076'
+  query: Can vet / veterinary bills be considered deductions (tax-deductible) for
+    Income Tax purposes [Canada]?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '184646': 1
+    '278824': 1
+- id: '1322'
+  query: Is this follow-up after a car crash a potential scam?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '399418': 1
+    '114231': 1
+    '115552': 1
+    '64138': 1
+- id: '2880'
+  query: Can I transfer my investment property into a SMSF?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '533791': 1
+- id: '5172'
+  query: does interest payment on loan stay the same if I pay early
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '529418': 1
+    '539165': 1
+- id: '9644'
+  query: If early exercise is a bad idea, why American option is more expensive than
+    European [duplicate]
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '194605': 1
+- id: '6909'
+  query: Why do stocks priced above $2.00 on the ASX sometimes move in $0.005 increments?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '127012': 1
+- id: '5906'
+  query: 0% APR first 12 months on new credit card. Can I exceed that 30% rule of
+    thumb and not hurt my credit score?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '409907': 1
+    '15172': 1
+- id: '2348'
+  query: Why can't you just have someone invest for you and split the profits (and
+    losses) with him?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '211867': 1
+    '247486': 1
+    '381757': 1
+    '447619': 1
+    '566573': 1
+    '410166': 1
+    '211622': 1
+    '474234': 1
+    '306430': 1
+    '268261': 1
+    '352271': 1
+    '543714': 1
+    '146441': 1
+    '265874': 1
+    '134864': 1
+- id: '687'
+  query: Online tool to connect to my bank account and tell me what I spend in different
+    categories?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '146021': 1
+    '268992': 1
+- id: '8017'
+  query: Purchasing ETFs when (pretty much) everything else is maxed out
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '97836': 1
+- id: '4499'
+  query: Is investing exlusively in a small-cap index fund a wise investment?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '323363': 1
+    '513818': 1
+    '76996': 1
+- id: '9929'
+  query: Investing in commodities, pros and cons?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '266323': 1
+    '568006': 1
+- id: '42'
+  query: What are the ins/outs of writing equipment purchases off as business expenses
+    in a home based business?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '272709': 1
+    '327263': 1
+    '331981': 1
+- id: '3530'
+  query: How to exclude stock from mutual fund
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '189190': 1
+    '184299': 1
+    '239998': 1
+- id: '5592'
+  query: Are “hard money loans” meant only for real estate?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '355241': 1
+- id: '8296'
+  query: Can the beta of a stock be used as a lagging indicator for the stock w.r.t
+    the market
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '78675': 1
+    '79998': 1
+- id: '9108'
+  query: Starting an investment portfolio with Rs 5,000/-
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '272021': 1
+    '472585': 1
+- id: '6835'
+  query: Are bond ETF capital gains taxed similar to stock or stock funds if held
+    for more than 1 year?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '149305': 1
+    '102243': 1
+- id: '9381'
+  query: Trade? Buy and hold? Or both?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '408123': 1
+    '384983': 1
+- id: '4414'
+  query: Do high interest rates lead to higher bond yields or lower?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '235522': 1
+    '367137': 1
+- id: '3067'
+  query: Should I make extra payments to my under water mortgage or increase my savings?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '406156': 1
+    '517299': 1
+- id: '4125'
+  query: Alternative means of salary for my employees
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '344648': 1
+    '72046': 1
+- id: '1150'
+  query: How are the best way to make and save money at 22 years old
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '531698': 1
+    '43603': 1
+    '353369': 1
+    '19936': 1
+- id: '7431'
+  query: Pay off mortgage or invest in high value saving account
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '372921': 1
+- id: '2384'
+  query: 'Tax: 1099 paper form'
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '435835': 1
+- id: '895'
+  query: California tells me I didn't file documents for an LLC that isn't mine. What
+    do I do?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '416268': 1
+- id: '7747'
+  query: What happens to bonds values when interest rates rise? [duplicate]
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '97729': 1
+    '296420': 1
+- id: '879'
+  query: Capital improvement and depreciation in restaurant LLC
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '366830': 1
+- id: '8040'
+  query: Best way to make most of savings with ISA and Offset mortgage
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '523058': 1
+- id: '7705'
+  query: Why would I pick a specific ETF over an equivalent Mutual Fund?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '539263': 1
+    '195191': 1
+    '377429': 1
+- id: '10039'
+  query: Do individual investors use Google to obtain stock quotes?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '67785': 1
+- id: '9808'
+  query: Selling To Close
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '40702': 1
+    '557582': 1
+    '431946': 1
+- id: '4813'
+  query: 'Dealer Financing Fell Through on vehicle purchase: Scam?'
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '98356': 1
+- id: '3888'
+  query: Why I can't view my debit card pre-authorized amounts?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '307083': 1
+    '319213': 1
+    '239632': 1
+- id: '10109'
+  query: Why does Charles Schwab have a Mandatory Settlement Period after selling
+    stocks?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '28314': 1
+    '506374': 1
+    '93231': 1
+    '156029': 1
+    '406974': 1
+    '499849': 1
+    '566591': 1
+- id: '957'
+  query: How can I withdraw money from my LLC?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '446870': 1
+    '321500': 1
+    '540334': 1
+- id: '10601'
+  query: Bitcoin Cost Basis Purchases
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '568064': 1
+- id: '1871'
+  query: Is there any US bank that does not charge for incoming wire transfers?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '175524': 1
+    '364112': 1
+    '244185': 1
+    '444162': 1
+- id: '5331'
+  query: Exercises of employee share options
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '200784': 1
+- id: '2790'
+  query: Should I pay more than 20% down on a home?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '423403': 1
+    '279329': 1
+    '27268': 1
+    '472484': 1
+    '100483': 1
+    '469125': 1
+    '4612': 1
+- id: '9882'
+  query: Money-market or cash-type ETFs for foreigners with U.S brokerage account
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '65702': 1
+- id: '4142'
+  query: Relation between inflation rates and interest rates
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '586930': 1
+    '544020': 1
+    '203926': 1
+    '61346': 1
+- id: '5134'
+  query: Why does Yahoo Finance's data for a Vanguard fund's dividend per share not
+    match the info from Vanguard?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '158523': 1
+    '206727': 1
+- id: '1321'
+  query: Are social media accounts (e.g. YouTube, Twitter, Instagram, etc.) considered
+    assets?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '216456': 1
+    '292065': 1
+- id: '10710'
+  query: Probablity of touching In the money vs expiring in the money for an american
+    option
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '6771': 1
+- id: '6890'
+  query: Where does the money go when I buy stocks?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '558703': 1
+    '240196': 1
+- id: '3049'
+  query: How to calculate my estimated taxes. 1099 MISC + Self Employment
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '127974': 1
+    '88477': 1
+    '582864': 1
+    '450808': 1
+- id: '849'
+  query: Accounting for reimbursements that exceed actual expenses
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '557186': 1
+- id: '715'
+  query: what would you do with $100K saving?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '579763': 1
+    '546538': 1
+    '187404': 1
+- id: '2416'
+  query: Why should a company go public?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '162612': 1
+    '48569': 1
+    '105129': 1
+    '471247': 1
+- id: '7509'
+  query: Investment Portfolio Setup for beginner
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '178303': 1
+- id: '2204'
+  query: What's an economic explanation for why greeting cards are so expensive?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '280056': 1
+    '4066': 1
+    '174363': 1
+    '424523': 1
+    '271514': 1
+    '50809': 1
+    '374030': 1
+    '83922': 1
+- id: '9646'
+  query: Do common stocks and preferred stocks have any differences in terms of percentage
+    of the company per unit they represent?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '556191': 1
+    '272784': 1
+- id: '2903'
+  query: How should I file my taxes as a contractor?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '527776': 1
+- id: '4827'
+  query: Are all financial advisors compensated in the same way?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '495791': 1
+- id: '5534'
+  query: How does “taking over payments” work?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '423272': 1
+    '421136': 1
+- id: '9668'
+  query: Do stock option prices predicate the underlying stock's movement?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13260': 1
+    '42438': 1
+    '111768': 1
+- id: '1530'
+  query: What is the proper way to report additional income for taxes (specifically,
+    Android development)?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '28764': 1
+    '313361': 1
+    '219425': 1
+- id: '504'
+  query: Have plenty of cash flow but bad credit
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '500755': 1
+    '344203': 1
+    '498751': 1
+- id: '721'
+  query: What are “upstream investments” and “downstream investments” in this context?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '496225': 1
+- id: '2296'
+  query: How does a bank make money on an interest free secured loan?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '396853': 1
+    '106424': 1
+    '400009': 1
+    '119298': 1
+    '83330': 1
+    '366594': 1
+    '279897': 1
+    '253563': 1
+    '130850': 1
+- id: '3186'
+  query: United States Treasury Not Endorsing Checks
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '555486': 1
+    '545421': 1
+- id: '10975'
+  query: How to contribute to Roth IRA when income is at the maximum limit & you have
+    employer-sponsored 401k plans?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '61022': 1
+- id: '3859'
+  query: Buying an investment property in Australia - what are the advantages and
+    disadvantages of building a house vs buying an existing one?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '230261': 1
+- id: '6647'
+  query: What is meant by “priced in”?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '69790': 1
+    '428017': 1
+    '462265': 1
+- id: '9164'
+  query: 'Bonds vs equities: crash theory'
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '305274': 1
+    '365298': 1
+    '263390': 1
+- id: '1812'
+  query: splitting a joint mortgage - one owner in home
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '530570': 1
+    '219274': 1
+- id: '10462'
+  query: Is it okay to be married, 30 years old and have no retirement?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '8266': 1
+    '11378': 1
+    '35680': 1
+    '437879': 1
+    '204035': 1
+    '581204': 1
+- id: '8855'
+  query: How do i get into investing stocks [duplicate]
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '208165': 1
+    '474296': 1
+    '312821': 1
+- id: '7594'
+  query: Converting annual interbank rates into monthly rates
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '573899': 1
+- id: '4968'
+  query: Reasons behind a large price movement of a penny stock without any recent
+    news releases?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '387022': 1
+- id: '7876'
+  query: Why do stocks split?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '533779': 1
+- id: '3534'
+  query: Why do dishonour fees exist?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '340329': 1
+- id: '8974'
+  query: As a 22-year-old, how risky should I be with my 401(k) investments?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '140738': 1
+    '216365': 1
+    '523331': 1
+    '134931': 1
+    '356595': 1
+    '170625': 1
+    '10476': 1
+    '478242': 1
+- id: '10912'
+  query: Forex independent investments
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '518721': 1
+- id: '2737'
+  query: What to do with an old building to get money
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '426678': 1
+- id: '2964'
+  query: Unmarried Couple Splitting up with Joint Ownership of Home
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '302409': 1
+    '95116': 1
+- id: '5178'
+  query: Formula that predicts whether one is better off investing or paying down
+    debt
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '240261': 1
+    '561056': 1
+    '111815': 1
+    '393833': 1
+    '39819': 1
+- id: '5061'
+  query: What fiscal scrutiny can be expected from IRS in early retirement?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '23747': 1
+- id: '7880'
+  query: Are there index tracking funds that avoid the “buy high - sell low” problem?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '272790': 1
+    '85319': 1
+- id: '9385'
+  query: Meaning of reinvestment
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '403755': 1
+- id: '515'
+  query: financial institution wants share member break down for single member LLC
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '372909': 1
+- id: '2075'
+  query: Are stories of turning a few thousands into millions by trading stocks real?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '170042': 1
+    '44417': 1
+    '260983': 1
+    '359580': 1
+    '60459': 1
+    '523393': 1
+    '519619': 1
+    '301866': 1
+    '14967': 1
+- id: '8230'
+  query: Why would this kind of penny stock increase so much in value?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '319599': 1
+    '363204': 1
+- id: '7533'
+  query: Investing tax (savings)
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '162668': 1
+    '93853': 1
+- id: '5683'
+  query: What is the PEG ratio? How is the PEG ratio calculated? How is the PEG ratio
+    useful for stock investing?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '173026': 1
+    '448690': 1
+- id: '4785'
+  query: What is the difference between a structured collar and a normal collar in
+    finance?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '37517': 1
+- id: '7456'
+  query: What is market order's relation to bid ask spread?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '65120': 1
+- id: '3528'
+  query: In the US, does getting a loan with a cosigner, help your credit rating?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '345697': 1
+- id: '9487'
+  query: Is a public company allowed to issue new shares below market price without
+    consulting shareholders?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '165544': 1
+- id: '10792'
+  query: How can I calculate a “running” return using XIRR in a spreadsheet?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '195044': 1
+    '374956': 1
+- id: '5264'
+  query: Does a company's stock price give any indication to or affect their revenue?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '371720': 1
+    '52579': 1
+    '505694': 1
+    '431814': 1
+    '576564': 1
+- id: '9733'
+  query: Due Diligence - Dilution?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '526073': 1
+    '110163': 1
+    '38655': 1
+- id: '4339'
+  query: What could happen to Detroit Municipal bonds because of Detroit's filing
+    for bankruptcy?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '386531': 1
+    '488615': 1
+- id: '7311'
+  query: Finance, Social Capital IPOA.U
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '323768': 1
+- id: '4103'
+  query: What causes US Treasury I bond fixed interest to increase?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '440270': 1
+- id: '1441'
+  query: What's the difference between Market Cap and NAV?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '178': 1
+    '414940': 1
+    '416727': 1
+    '471123': 1
+- id: '3254'
+  query: Why do people buy US dollars on the black market?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '484891': 1
+    '443511': 1
+    '475756': 1
+- id: '7512'
+  query: understanding the process/payment of short sale dividends
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '191060': 1
+- id: '2598'
+  query: Is it possible for US retail forex traders to trade exotic currencies?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '376126': 1
+    '593029': 1
+- id: '1391'
+  query: How is taxation for youtube/twitch etc monetization handled in the UK?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '266229': 1
+    '562176': 1
+    '440745': 1
+- id: '6278'
+  query: What is the best way to help my dad consolidate his credit card debt at a
+    lower rate?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '138511': 1
+    '63698': 1
+- id: '7534'
+  query: Can you explain why it's better to invest now rather than waiting for the
+    market to dip?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '175821': 1
+    '89714': 1
+    '358125': 1
+- id: '5356'
+  query: 'Historical stock prices: Where to find free / low cost data for offline
+    analysis?'
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '279785': 1
+    '71553': 1
+    '381362': 1
+    '312405': 1
+    '562259': 1
+- id: '2579'
+  query: What to do when a job offer is made but with a salary less than what was
+    asked for?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '197052': 1
+    '524471': 1
+    '432808': 1
+    '191977': 1
+    '280838': 1
+    '432020': 1
+- id: '9961'
+  query: Employer rollover from 403b to 401k?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '21311': 1
+- id: '7484'
+  query: Why sometimes payable date is BEFORE the ex-dividend date?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '444562': 1
+- id: '689'
+  query: Receive credit card payment sending my customer details to a credit card
+    processing company?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '411044': 1
+- id: '604'
+  query: Is there a dollar amount that, when adding Massachusetts Sales Tax, precisely
+    equals $200?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '451443': 1
+    '231947': 1
+    '261622': 1
+- id: '9174'
+  query: Which U.S. online discount broker is the best value for money?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '431652': 1
+    '535317': 1
+    '160218': 1
+    '544576': 1
+    '405217': 1
+- id: '4681'
+  query: How to fix Finance::Quote to pull quotes in GnuCash
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '181909': 1
+    '587959': 1
+- id: '1670'
+  query: Investing in hemp producers in advance of possible legalization in Canada?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '290887': 1
+    '393898': 1
+    '493792': 1
+- id: '6901'
+  query: Rules for Broker Behavior with Covered Calls
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '388571': 1
+    '254474': 1
+- id: '10808'
+  query: What are a few sites that make it easy to invest in high interest rate mutual
+    funds?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '28291': 1
+    '487052': 1
+    '484599': 1
+- id: '2383'
+  query: Should I Purchase Health Insurance Through My S-Corp
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '17215': 1
+    '232199': 1
+- id: '3085'
+  query: How long can I convert 401(k) to Roth 401(k)?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '248619': 1
+    '527010': 1
+- id: '104'
+  query: 'Investing/business with other people''s money: How does it work?'
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '575869': 1
+    '523158': 1
+- id: '5083'
+  query: Co-signer deceased
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '305509': 1
+    '138845': 1
+- id: '684'
+  query: Beyond RRSP deductions, how does a high income earner save on taxes?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '441120': 1
+- id: '10674'
+  query: How to sell a stock in a crashing market?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '99857': 1
+    '257241': 1
+    '543589': 1
+    '3095': 1
+- id: '3594'
+  query: If I were to get into a life situation where I would not be able to make
+    regular payments, do lenders typically provide options other than default?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '246882': 1
+    '554171': 1
+    '525247': 1
+    '490294': 1
+- id: '2181'
+  query: What are the risks & rewards of being a self-employed independent contractor
+    / consultant vs. being a permanent employee?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '376631': 1
+    '397329': 1
+- id: '5903'
+  query: Fees aside, what factors could account for performance differences between
+    U.S. large-cap index ETFs?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '231863': 1
+- id: '5620'
+  query: What's the fuss about identity theft?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '448784': 1
+    '171510': 1
+    '329552': 1
+    '548740': 1
+- id: '7221'
+  query: How Technical Analysts react to non-market hours effects
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '186578': 1
+- id: '3446'
+  query: What's the difference between Term and Whole Life insurance?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '366685': 1
+    '211839': 1
+    '511386': 1
+    '236899': 1
+    '323498': 1
+- id: '2472'
+  query: How do I deal with a mistaken attempt to collect a debt from me that is owed
+    by someone else?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '401125': 1
+    '370334': 1
+    '307315': 1
+- id: '2306'
+  query: To whom should I report fraud on both of my credit cards?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '581889': 1
+    '315875': 1
+- id: '2400'
+  query: Will I be paid dividends if I own shares?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '456470': 1
+    '1198': 1
+    '564271': 1
+- id: '5549'
+  query: Pros / cons of being more involved with IRA investments [duplicate]
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '286227': 1
+    '309361': 1
+- id: '1832'
+  query: Warren Buffett and Charles Munger advice for small investors?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '590276': 1
+- id: '2749'
+  query: Is it possible to create a self-managed superannuation fund to act as a mortage
+    offset? (Australia)
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '587192': 1
+    '207285': 1
+- id: '3801'
+  query: Can a bunch of wealthy people force Facebook to go public?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '390529': 1
+    '307776': 1
+- id: '9088'
+  query: Brokerage account for charity
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '569461': 1
+    '561377': 1
+- id: '4605'
+  query: If the U.S. defaults on its debt, what will happen to my bank money?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '41312': 1
+    '313306': 1
+    '453941': 1
+    '504661': 1
+    '229310': 1
+    '210759': 1
+    '400826': 1
+- id: '2330'
+  query: How can I determine if a debt consolidation offer is real or a scam?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '478514': 1
+    '104221': 1
+- id: '6792'
+  query: Where to find the full book of outstanding bids/asks for a stock?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '485973': 1
+- id: '6625'
+  query: What does a high theta mean for an option position?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '88892': 1
+- id: '15'
+  query: Can I send a money order from USPS as a business?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '325273': 1
+- id: '6110'
+  query: Why does short selling require borrowing?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '118039': 1
+    '331850': 1
+    '188531': 1
+    '233379': 1
+    '94117': 1
+    '259706': 1
+    '320450': 1
+    '226496': 1
+- id: '4823'
+  query: Close to retirement & we may move within 7 years. Should we re-finance our
+    mortgage, or not?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '104726': 1
+    '362919': 1
+    '561929': 1
+- id: '3694'
+  query: Has anyone created a documentary about folks who fail to save enough for
+    retirement?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '282442': 1
+    '204747': 1
+- id: '8'
+  query: How to deposit a cheque issued to an associate in my business into my business
+    account?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '566392': 1
+    '65404': 1
+- id: '1309'
+  query: Why does FlagStar Bank harass you about payments within grace period?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '471630': 1
+    '156162': 1
+    '489401': 1
+    '438869': 1
+- id: '699'
+  query: Prepaid Rent (Accrual Based Accounting)
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '107092': 1
+- id: '7109'
+  query: How do I analyse moving averages?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '257185': 1
+    '565501': 1
+    '447781': 1
+- id: '4981'
+  query: Where can I find open source portfolio management software?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '45218': 1
+    '247894': 1
+    '102684': 1
+- id: '3875'
+  query: Does freedom to provide services allow me contracting in Germany without
+    paying taxes there (but in my home EU country)?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '136315': 1
+    '249859': 1
+- id: '3932'
+  query: How do historically low interest rates affect real estate prices?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '107697': 1
+    '527443': 1
+- id: '3934'
+  query: Should market based health insurance premiums be factored into 6 months emergency
+    fund savings?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '457034': 1
+    '122952': 1
+    '209604': 1
+    '201769': 1
+- id: '7445'
+  query: IS it the wrong time to get into the equity market immediately after large
+    gains?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '153178': 1
+    '104343': 1
+    '296231': 1
+- id: '2264'
+  query: Personal Tax Return software for Linux?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '534454': 1
+    '412819': 1
+- id: '2895'
+  query: Where should a young student put their money?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '521996': 1
+    '328691': 1
+- id: '6787'
+  query: Would it make sense to sell a stock, then repurchase it for tax purposes?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '587120': 1
+- id: '7096'
+  query: What's the formula for profits and losses when I delta hedge?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '482238': 1
+- id: '2747'
+  query: What evidence do I need to declare tutoring income on my income tax?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '540571': 1
+- id: '1933'
+  query: UK sole trader who often buys products/services on behalf of clients – do
+    I deduct from declared income or claim as allowable expenses?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '183612': 1
+- id: '9735'
+  query: What are “equity assets”?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '392317': 1
+- id: '5862'
+  query: Can I get a discount on merchandise by paying with cash instead of credit?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '130209': 1
+    '269898': 1
+    '170141': 1
+    '562511': 1
+- id: '10932'
+  query: Transferring money from 403B to 401K?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '104134': 1
+- id: '6041'
+  query: Most effective Fundamental Analysis indicators for market entry
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '111091': 1
+    '425020': 1
+    '241308': 1
+    '81655': 1
+- id: '7178'
+  query: Should an ADR that is being delisted be sold off?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '401329': 1
+- id: '7068'
+  query: Making money through CFD
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '61864': 1
+    '10797': 1
+- id: '10558'
+  query: Investment strategy for 401k when rolling over soon
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '222485': 1
+    '483268': 1
+- id: '4863'
+  query: How to calculate new price for bond if yield increases
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '87398': 1
+    '198465': 1
+    '290562': 1
+- id: '3149'
+  query: Tips for insurance coverage for one-man-teams
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '490223': 1
+    '98112': 1
+- id: '1416'
+  query: US resident with Canadian income via T4A-NR
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '326717': 1
+- id: '5343'
+  query: “International credit report” for French nationals?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '2860': 1
+- id: '2154'
+  query: What tax software automatically determines the best filing status, etc?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '476632': 1
+- id: '3394'
+  query: What is the easiest way to back-test index funds and ETFs?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '445971': 1
+    '342258': 1
+    '129319': 1
+    '570664': 1
+- id: '5410'
+  query: Dealership made me the secondary owner to my own car
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '13975': 1
+    '507813': 1
+    '368802': 1
+- id: '3033'
+  query: Tax consequences of changing state residency?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '571430': 1
+    '265866': 1
+- id: '8332'
+  query: Why do put option prices go higher when the underlying stock tanks (drops)?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '328794': 1
+    '232261': 1
+    '445526': 1
+- id: '1469'
+  query: Why do some companies report how well their EBITDA performed even if their
+    overall net profit did equally well?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '444589': 1
+- id: '10812'
+  query: Is is possible to dispute IRS underpayment penalties?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '451935': 1
+    '46737': 1
+    '314455': 1
+    '342756': 1
+- id: '4102'
+  query: How can I determine if my rate of return is “good” for the market I am in?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '554734': 1
+    '241101': 1
+    '39115': 1
+    '448699': 1
+- id: '3566'
+  query: Where can I buy stocks if I only want to invest a little bit at a time, and
+    not really be involved in trading?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '152286': 1
+    '99943': 1
+    '307424': 1
+- id: '94'
+  query: Using credit card points to pay for tax deductible business expenses
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '245447': 1
+- id: '2551'
+  query: How to find cheaper alternatives to a traditional home telephone line?
+  expected:
+    category: beir
+    difficulty: medium
+  qrels:
+    '413832': 1
+    '450742': 1
+    '143100': 1
