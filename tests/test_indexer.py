@@ -192,3 +192,42 @@ def test_count_points_uses_the_exact_count():
     client = FakeClient()
     client.counts["demo"] = 5183
     assert count_points(client, "demo") == 5183
+
+
+def test_index_corpus_skips_already_indexed_docs():
+    """Resume: docs whose point ID is already stored are not re-embedded."""
+    docs = [BeirDoc(id=f"d{i}", title=f"t{i}", text=f"text {i}") for i in range(4)]
+
+    class ScrollClient(FakeClient):
+        def count(self, collection_name, exact=False):
+            return type("N", (), {"count": 1})()
+
+        def scroll(self, collection_name, with_payload=False, with_vectors=False, limit=256, offset=None):
+            assert offset is None
+            stored = point_id("acme/ds", "d0"), point_id("acme/ds", "d1")
+            return [type("P", (), {"id": pid})() for pid in stored], None
+
+    embedder = StubEmbedder(batch_size=2)
+    client = ScrollClient(existing=["demo"])
+    indexed = index_corpus(docs, embedder, client, "demo", dataset="acme/ds")
+    assert indexed == 2
+    # Only the two new docs were embedded and upserted.
+    assert [len(call) for call in embedder.calls] == [2]
+    assert [p.payload["id"] for p in client.upserts[0][1]] == ["d2", "d3"]
+
+
+def test_index_corpus_rebuild_reembeds_everything():
+    docs = [BeirDoc(id="d0", title="", text="x")]
+    stored = point_id("acme/ds", "d0")
+
+    class ScrollClient(FakeClient):
+        def count(self, collection_name, exact=False):
+            return type("N", (), {"count": 1})()
+
+        def scroll(self, collection_name, with_payload=False, with_vectors=False, limit=256, offset=None):
+            return [type("P", (), {"id": stored})()], None
+
+    embedder = StubEmbedder(batch_size=2)
+    client = ScrollClient(existing=["demo"])
+    indexed = index_corpus(docs, embedder, client, "demo", dataset="acme/ds", rebuild=True)
+    assert indexed == 1

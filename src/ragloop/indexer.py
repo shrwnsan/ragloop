@@ -96,6 +96,7 @@ def index_corpus(
     batch_size: int = 16,
     on_batch: Callable[[int, int], None] | None = None,
     upsert_client_factory: Callable[[], object] | None = None,
+    rebuild: bool = False,
 ) -> int:
     """Embed and upsert a corpus in batches; returns the number of points.
 
@@ -105,8 +106,17 @@ def index_corpus(
     connections: the pooled socket then times out on every reuse while the
     server never sees the request. A fresh connection per attempt sidesteps
     the stale-socket class entirely; upserts stay idempotent either way.
+
+    When the collection already holds points, previously indexed records are
+    skipped: their content-derived point IDs are fetched up front and any doc
+    that maps to one is not re-embedded. A run interrupted by sleep, a
+    network stall, or a crash resumes where it stopped instead of paying the
+    full embedding cost again. Pass ``rebuild=True`` to re-embed anyway.
     """
     ensure_collection(client, collection, embedder.DENSE_DIM)
+    done: set[str] = set()
+    if not rebuild and count_points(client, collection):
+        done = existing_point_ids(client, collection)
     indexed = 0
     batch: list[BeirDoc] = []
 
@@ -146,6 +156,8 @@ def index_corpus(
                 time.sleep((5, 15, 30)[attempt])
 
     for doc in docs:
+        if point_id(dataset, doc.id) in done:
+            continue
         batch.append(doc)
         if len(batch) >= batch_size:
             flush(batch)
@@ -163,6 +175,23 @@ def index_corpus(
 def count_points(client, collection: str) -> int:
     """Point count via the Qdrant count API (seed verification)."""
     return int(client.count(collection_name=collection, exact=True).count)
+
+
+def existing_point_ids(client, collection: str) -> set[str]:
+    """Every point ID already in the collection (scroll, IDs only)."""
+    ids: set[str] = set()
+    offset = None
+    while True:
+        points, offset = client.scroll(
+            collection_name=collection,
+            with_payload=False,
+            with_vectors=False,
+            limit=4096,
+            offset=offset,
+        )
+        ids.update(str(p.id) for p in points)
+        if offset is None:
+            return ids
 
 
 def make_embedder(model: str, device: str, batch_size: int) -> M3Embedder:

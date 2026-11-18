@@ -129,6 +129,11 @@ def build_parser() -> argparse.ArgumentParser:
     index.add_argument("--device", default="auto", help="cpu, mps, cuda, or auto (default)")
     index.add_argument("--batch-size", type=int, default=16, help="embed batch size (default: 16)")
     index.add_argument("--cache-dir", default=str(DEFAULT_CACHE_DIR), help="dataset download cache")
+    index.add_argument(
+        "--rebuild",
+        action="store_true",
+        help="re-embed everything even if the collection already holds points",
+    )
 
     golden = subparsers.add_parser(
         "beir-golden", help="convert BEIR queries + qrels into a golden_set.yaml"
@@ -338,6 +343,7 @@ def cmd_index(args: argparse.Namespace) -> int:
             batch_size=args.batch_size,
             on_batch=on_batch,
             upsert_client_factory=fresh_upsert_client,
+            rebuild=args.rebuild,
         )
         final = count_points(client, args.collection)
     except (IndexerError, ModelBackendError) as exc:
