@@ -157,6 +157,18 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+GOLDEN_EXAMPLE = '''\
+- id: q-001
+  query: "how do I set retention targets?"
+  expected:
+    keywords: ["retention", "cohort"]
+- id: q-002
+  query: "what makes onboarding stick?"
+  expected:
+    keywords: ["onboarding", "activation"]
+'''
+
+
 def cmd_init(args: argparse.Namespace) -> int:
     path = Path(args.path)
     if path.exists() and not args.force:
@@ -166,6 +178,12 @@ def cmd_init(args: argparse.Namespace) -> int:
     console.print(
         f"Wrote {path}. Set 'collection' to your Qdrant collection, then edit the search space."
     )
+    golden = path.parent / "golden_set.yaml"
+    if golden.exists():
+        console.print(f"[yellow]{golden} already exists; left unchanged[/yellow]")
+    else:
+        golden.write_text(GOLDEN_EXAMPLE, encoding="utf-8")
+        console.print(f"Wrote {golden} with two starter questions. Replace them with your own.")
     return 0
 
 

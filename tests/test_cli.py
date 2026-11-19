@@ -34,6 +34,24 @@ def test_init_writes_template(tmp_path, capsys):
     assert config_path.read_text(encoding="utf-8") == config_template()
 
 
+def test_init_seeds_a_starter_golden_set(tmp_path):
+    config_path = tmp_path / "ragloop.yaml"
+    assert main(["init", "--path", str(config_path)]) == 0
+    golden = tmp_path / "golden_set.yaml"
+    assert golden.exists()
+    questions = load_golden_set(golden)
+    assert len(questions) == 2
+    assert all(q.keywords for q in questions)
+
+
+def test_init_never_overwrites_an_existing_golden_set(tmp_path):
+    config_path = tmp_path / "ragloop.yaml"
+    golden = tmp_path / "golden_set.yaml"
+    golden.write_text("- id: keep-me\n", encoding="utf-8")
+    assert main(["init", "--path", str(config_path), "--force"]) == 0
+    assert "keep-me" in golden.read_text(encoding="utf-8")
+
+
 def test_init_refuses_overwrite_without_force(tmp_path):
     config_path = tmp_path / "ragloop.yaml"
     config_path.write_text("collection: keep-me\n", encoding="utf-8")

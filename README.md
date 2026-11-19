@@ -23,20 +23,7 @@ uv sync
 uv run ragloop init
 ```
 
-`init` writes `ragloop.yaml`. Give it two questions to tune against:
-
-```bash
-cat > golden_set.yaml <<'EOF'
-- id: q-001
-  query: "how do I set retention targets?"
-  expected:
-    keywords: ["retention", "cohort"]
-- id: q-002
-  query: "what makes onboarding stick?"
-  expected:
-    keywords: ["onboarding", "activation"]
-EOF
-```
+`init` writes `ragloop.yaml` plus a two-question `golden_set.yaml` starter. Replace the starter questions with your own (format below), or keep them to see the mechanics:
 
 ```bash
 uv run ragloop run --config ragloop.yaml --dry-run
@@ -224,6 +211,8 @@ Rejected records are first-class. The history shows what the gate caught, not on
 When the eval runs through the golden-set evaluator (dry-run mode, or a live adapter), each record also carries an `eval_summary` with the candidate evaluation's per-question metrics, retrieval latency (mean, median, p95), and per-category and per-difficulty breakdowns, so records stay diagnostic without re-running the eval.
 
 ## Development
+
+Agent sessions: read AGENTS.md first. It covers the environment (uv, offline tests), the content gates (a private deny-list; no owner usernames or absolute paths in committed files), and the style rules this repo enforces on prose.
 
 Run tests with `uv run pytest`.
 
