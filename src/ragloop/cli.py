@@ -157,7 +157,7 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-GOLDEN_EXAMPLE = '''\
+GOLDEN_EXAMPLE = """\
 - id: q-001
   query: "how do I set retention targets?"
   expected:
@@ -166,7 +166,7 @@ GOLDEN_EXAMPLE = '''\
   query: "what makes onboarding stick?"
   expected:
     keywords: ["onboarding", "activation"]
-'''
+"""
 
 
 def cmd_init(args: argparse.Namespace) -> int:
