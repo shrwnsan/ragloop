@@ -6,7 +6,7 @@ the end.
 
 ## Context
 
-A private, pre-ragloop reference implementation already proves the method end to end. It is a single-file tuning loop plus an eval script that sweeps retrieval parameters against a Qdrant index and a golden question set. Its gate is greedy: score the candidate once against a stored baseline, keep every change that beats it by more than one percent. That gate is exactly what ragloop replaces, so the port inverts the trust model: nothing is kept without an isolated second pass.
+A private, pre-ragloop reference implementation already proves the method end to end. It is a single-file tuning loop plus an eval script that sweeps retrieval parameters against a Qdrant index and a golden question set. Its gate is greedy. It scores the candidate once against a stored baseline and keeps every change that beats it by more than one percent. That gate is exactly what ragloop replaces, so the port inverts the trust model; nothing is kept without an isolated second pass.
 
 The reference stays private. Nothing is copied verbatim, and no corpus paths or branding carry over. ragloop is corpus-agnostic; it works against any Qdrant collection and any question set a user points it at. This task lists the pieces to port, in order, with where each lands in this repo.
 

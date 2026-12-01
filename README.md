@@ -1,18 +1,14 @@
 # ragloop
 
-Point ragloop at your search index and your question set; wake up to a better configuration, with every claimed improvement proven in an isolated test.
-
-ragloop tunes RAG and search retrieval configurations on its own. It changes one retrieval parameter at a time (top_k, rerank on or off, the rerank candidate pool, hybrid weights, the reranker model), re-scores your golden question set after each change, and keeps the change only if it survives an isolated A/B re-test. Every decision, kept or rejected, lands in a results ledger you can audit.
-
-You bring a Qdrant collection and a set of questions with expected answers. No ML background is required; the knobs are retrieval settings you already recognize, and the scores come from judges you can read and swap.
+Point ragloop at your search index and your question set. It changes one retrieval parameter at a time (top_k, rerank on or off, the rerank candidate pool, hybrid weights, the reranker model), re-scores your golden question set after each change, and keeps the change only if it wins an isolated A/B re-test. Every decision, kept or rejected, lands in a results ledger you can audit.
 
 ## Who this is for
 
-Anyone running search or RAG over their own documents, in Qdrant, who wants quality numbers instead of vibes: internal knowledge bases, support assistants, research tools. You do not need an ML background. The knobs read like plain questions ("return 10 results instead of 5?"), the scoring reads like plain questions ("does this passage answer what a human would expect?"), and the loop does the experiment discipline for you.
+Anyone running search or RAG over their own documents in Qdrant who wants quality numbers instead of vibes: internal knowledge bases, support assistants, research tools. You do not need an ML background. The tunables are retrieval settings ("return 10 results instead of 5?"), and the scoring asks whether a retrieved passage answers the question the way a human would expect.
 
 ## See it work in two minutes
 
-No index needed. The dry-run drives the whole loop on deterministic canned results, so you can watch it tune, gate, and ledger before you wire anything up.
+No index needed. The dry run drives the whole loop on deterministic canned results.
 
 Requires Python 3.11 or newer and uv.
 
@@ -23,14 +19,14 @@ uv sync
 uv run ragloop init
 ```
 
-`init` writes `ragloop.yaml` plus a two-question `golden_set.yaml` starter. Replace the starter questions with your own (format below), or keep them to see the mechanics:
+`init` writes `ragloop.yaml` plus a two-question `golden_set.yaml` starter. Replace the starter questions with your own (format below), or keep them for the dry run:
 
 ```bash
 uv run ragloop run --config ragloop.yaml --dry-run
 uv run ragloop report --ledger ledger.jsonl
 ```
 
-You will see the loop test each knob, accept or reject it against the double-run gate, and write an append-only ledger of both verdicts.
+The loop tests each parameter, accepts or rejects it against the double-run gate, and records both verdicts in the append-only ledger.
 
 ## Point it at your own index
 
@@ -44,7 +40,7 @@ uv run ragloop index --repo BeIR/scifact --collection scifact --device cpu
 uv run ragloop beir-golden --repo BeIR/scifact --split test --output golden.yaml
 ```
 
-Interrupted indexes resume: the indexer skips records whose point IDs are already stored, so re-running continues where it stopped.
+Interrupted index runs resume because the indexer skips records whose point IDs are already stored.
 
 Then configure and run the live loop:
 
@@ -90,15 +86,15 @@ The `benchmarks/` directory holds completed runs against public datasets, judged
 | NanoFiQA2018 | 50 | 0.6017 | 1 |
 | FiQA-2018 (500-query sample) | 500 | 0.4388 | 1 |
 
-On SciFact the loop moved itself from pure dense search (top_k 5) to hybrid search (dense 0.7) with top_k 10. On FiQA-2018, long the textbook case for keyword-heavy hybrid search, the gate rejected hybrid twice: dense-only scored higher in both isolation passes, and the kept change was simply top_k 10. With BGE-M3, whose sparse component is lexical, adding more keyword weight on top did not reproduce. Same loop, different data, different verdict; the receipts say which, and the ledger shows the rejected branches.
+On SciFact the loop moved from pure dense search (top_k 5) to hybrid search (dense 0.7) with top_k 10. On FiQA-2018, a textbook case for keyword-heavy hybrid search, the gate rejected hybrid twice: dense-only scored higher in both isolation passes, and the kept change was top_k 10. With BGE-M3, whose sparse component is lexical, adding more keyword weight did not reproduce. The same loop produced different verdicts on different corpora, and the ledger records both.
 
 ## Why the isolation gate matters
 
-Most tuning loops score a candidate against the baseline once and keep it when the number goes up. That overstates gains. Run-to-run variance, cache warming, and experiment order all move the score. Chain a few wins like that and the final configuration often fails to reproduce the improvement when you re-measure it honestly.
+Most tuning loops score a candidate against the baseline once and keep it when the number goes up. That overstates gains. Run-to-run variance, cache warming, and experiment order all move the score. Chain a few wins like that and the final configuration often fails to reproduce the improvement on re-measurement.
 
 ragloop demands a second, independent measurement before it keeps anything. Baseline and candidate run again with the evaluation order flipped, or on a second seeded split of the question set. The change is kept only when the candidate wins both passes by at least the configured margin.
 
-A concrete failure this catches: the candidate scores 0.65 against a 0.60 baseline in the first pass, then 0.58 against the same 0.60 in the second. A single-pass gate keeps it. ragloop rejects it and writes both score pairs to the ledger.
+For example, a candidate scores 0.65 against a 0.60 baseline in the first pass, then 0.58 against the same baseline in the second. A single-pass gate keeps it. ragloop rejects it and writes both score pairs to the ledger.
 
 ## Status
 
@@ -113,7 +109,7 @@ Working today:
 - a judge interface with a working keyword judge plus HTTP decision-model and LLM-fallback backends
 - a search adapter that maps a config mapping to a Qdrant query with RRF fusion and optional client-side rerank
 - corpus indexing from BEIR repositories (JSONL and parquet layouts) with idempotent, resume-safe upserts
-- the full tuning loop, live against Qdrant (three public receipts in benchmarks/) and end to end on canned results with `--dry-run`
+- the full tuning loop, live against Qdrant (four public receipts in benchmarks/) and end to end on canned results with `--dry-run`
 - an append-only JSONL results ledger with baseline snapshots and compare mode in `ragloop report`
 
 Still open: the judge benchmark on a public golden set that gates any non-keyword backend from becoming the default. docs/adr/0001-apache-2-license.md records why this repo is Apache-2.0.
@@ -189,8 +185,6 @@ A judge scores one retrieved result set against one golden question and returns 
 Each backend returns a confidence with its score. A backend-reported confidence is clamped to [0, 1]; when a backend does not report one, the distance to the 0.5 decision boundary (`max(value, 1 - value)`) calibrates it, with the raw response kept in the score details. No model-backed judge is a default: benchmark each against the keyword judge on a public golden set before adopting it.
 
 ## The isolation gate
-
-The gate is the core trust feature. Greedy chained experiments overstate gains because each accepted change becomes the new baseline without re-checking earlier ones. ragloop never accepts a change on a single measurement.
 
 `alternating_orders` (default): pass 1 evaluates baseline then candidate; pass 2 evaluates candidate then baseline. A change whose first-pass win came from run order or a warm cache loses the second pass.
 

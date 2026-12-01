@@ -10,7 +10,7 @@ on first use.
 
 Device handling follows the reference deployment pattern: ``auto`` picks MPS
 on Apple silicon (embedding runs there), and reranking defaults to CPU
-because sustained cross-encoder inference on MPS wedges the process.
+because sustained cross-encoder inference on MPS hangs the process.
 
 Query embeddings are cached by text: the isolation gate re-evaluates the
 same golden questions on every pass, so each distinct query is embedded once
@@ -198,8 +198,8 @@ class CrossEncoderReranker:
     candidate pool, return the pool reordered best-first with scores replaced
     by the cross-encoder's logit squashed through a sigmoid to [0, 1].
 
-    Defaults to CPU on purpose: sustained cross-encoder inference on MPS
-    wedges the process, while CPU stays stable (deployment finding).
+    Defaults to CPU because sustained cross-encoder inference on MPS hangs
+    the process while CPU stays stable (observed in deployment).
     """
 
     def __init__(

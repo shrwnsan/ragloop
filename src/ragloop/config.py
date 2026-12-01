@@ -49,8 +49,8 @@ class RerankerConfig:
 
     ``models`` lists reranker checkpoints; each is registered under its
     model name so a config whose ``reranker_model`` matches uses it.
-    Rerankers default to CPU: sustained cross-encoder inference on MPS
-    wedges the process.
+    Rerankers default to CPU because sustained cross-encoder inference on
+    MPS hangs the process.
     """
 
     models: tuple[str, ...]
@@ -365,8 +365,8 @@ max_experiments: 20
 #   model: BAAI/bge-m3
 #   device: auto
 
-# Register cross-encoder rerankers for live runs (rerankers run on CPU:
-# sustained MPS rerank wedges the process).
+# Register cross-encoder rerankers for live runs (rerankers run on CPU
+# because sustained MPS rerank hangs the process).
 # reranker:
 #   models: [BAAI/bge-reranker-v2-m3]
 #   device: cpu

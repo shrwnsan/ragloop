@@ -1,8 +1,6 @@
 # Benchmarks
 
-Launch-evidence receipts for the P0.5 BEIR case-study stories
-(Lenny-private reference: `docs/plans/tasks-004-ragloop-revival-roadmap.md`
-in the owner's private repo; this directory is the public outcome).
+Committed receipts for the BEIR case-study stories in the table below.
 
 Each story directory holds the committed receipts: `config.yaml` (the exact
 loop configuration), `golden.yaml` (the qrels golden set), `ledger.jsonl`
@@ -17,8 +15,8 @@ git under `../logs/`.
 | `nanobeir-nanofiqa2018/` | zeta-alpha-ai/NanoFiQA2018 | laptop-scale demo |
 | `fiqa2018/` | BeIR/fiqa, 500-query sample | dense-vs-hybrid on a known-hard finance corpus |
 
-Scoring is `mode: qrels` with recall@k and nDCG@k weights, so every number
-here is standard-benchmark-grade. Reproduce with `scripts/run_stories.sh
+Scoring is `mode: qrels` with recall@k and nDCG@k weights, the standard
+benchmark metrics. Reproduce with `scripts/run_stories.sh
 <story>`; Qdrant must be reachable at localhost:6333 and the embed extra
 installed (`uv sync --extra embed`). Model downloads land in the shared HF
 hub cache; dataset downloads go to `.cache/` (never committed).

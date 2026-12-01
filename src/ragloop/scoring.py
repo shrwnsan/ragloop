@@ -14,7 +14,7 @@ exactly like the reference three-metric composite).
 Scoring modes (:class:`ScoringWeights` ``mode``, config ``scoring.mode``):
 
 - ``auto`` (default): a question carrying ``qrels`` is scored entirely from
-  its judgments — per-document relevance is the grade lookup (the grade
+  its judgments. Per-document relevance is the grade lookup (the grade
   divided by the question's maximum grade), coverage reports precision@k
   (fraction of retrieved documents judged relevant), and the judge is
   bypassed. A question without ``qrels`` scores keyword-based, as below.

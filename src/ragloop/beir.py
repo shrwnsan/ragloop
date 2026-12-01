@@ -2,8 +2,8 @@
 
 BEIR (Benchmarking IR) publishes retrieval benchmarks as corpus/query/qrels
 triples. Corpora arrive as JSONL or parquet records ``{_id, title, text}``
-that are already passage-sized, so indexing is a near-passthrough: no
-markdown parsing, no chunking. Qrels are document-id relevance judgments
+that are already passage-sized, so indexing is a near-passthrough,
+with no markdown parsing and no chunking. Qrels are document-id relevance judgments
 (TSV ``query-id corpus-id score``, or parquet with the same columns and an
 optional score column), which feed ragloop's qrels scoring mode.
 

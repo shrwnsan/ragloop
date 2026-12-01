@@ -237,9 +237,8 @@ class Runner:
     def run(self) -> dict[str, Any]:
         """Run the loop until proposals or max_experiments run out.
 
-        Kept changes chain into the current config, which is what the
-        isolation gate exists to police: each keep is verified against the
-        chained baseline before it sticks.
+        Kept changes chain into the current config, so each keep is verified
+        against the chained baseline before it is applied.
 
         TODO(port): add early rejection on a clearly losing first pass, budget
         controls, and a richer summary once eval execution is real.

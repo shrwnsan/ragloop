@@ -1,4 +1,4 @@
-"""Tests for the isolation gate: the core trust feature of ragloop.
+"""Tests for the isolation gate.
 
 The key scenario: a fake experiment history where a greedy single-pass gate
 would wrongly keep a change, while the isolation gate correctly rejects it.

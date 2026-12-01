@@ -4,7 +4,7 @@ Guidance for coding agents working in this repository.
 
 ## What this repo is
 
-ragloop tunes RAG retrieval configurations automatically: it sweeps retrieval parameters against a golden question set, and keeps a change only when the improvement reproduces in an isolated second pass (the isolation gate). Private until the maintainer flips it public. Start at README.md; benchmark receipts live under `benchmarks/`.
+ragloop tunes RAG retrieval configurations automatically. It sweeps retrieval parameters against a golden question set and keeps a change only when the improvement reproduces in an isolated second pass (the isolation gate). Start at README.md; benchmark receipts live under `benchmarks/`.
 
 ## Environment
 
@@ -32,5 +32,5 @@ If a commit fails a gate, fix the content. Do not weaken a gate to land a change
 
 ## Stop and ask
 
-- Do not flip repository visibility, publish, or add install instructions that point at external services. That decision belongs to the maintainer.
+- Do not change repository visibility or publication settings without the maintainer. Do not add install instructions that point at external services.
 - Do not make ragloop corpus-specific: no names, paths, or branding from any private corpus.

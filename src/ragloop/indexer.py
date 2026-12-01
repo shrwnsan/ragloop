@@ -1,7 +1,7 @@
 """Index a BEIR corpus into a Qdrant collection for ragloop runs.
 
-The corpus is near-passthrough: BEIR records are already passage-sized, so
-indexing embeds each record and upserts it — no markdown parsing, no
+The corpus is near-passthrough. BEIR records are already passage-sized, so
+indexing embeds each record and upserts it, with no markdown parsing and no
 chunking. The collection is created with the named vectors
 :class:`ragloop.qdrant_adapter.QdrantSearchAdapter` searches: a dense
 ``dense`` vector (BGE-M3, 1024 dims, cosine) and a sparse ``sparse`` vector
