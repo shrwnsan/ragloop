@@ -48,6 +48,25 @@ Canned results score identically whatever the parameter, so the dry run shows th
 
 The change scored lower on its first pass and the refusal reproduced on the second, so the loop wrote both measurements to the ledger and moved on.
 
+The whole loop, in one picture:
+
+```mermaid
+flowchart LR
+    subgraph inputs ["Inputs"]
+        Q[("Qdrant collection")]
+        G["Golden question set"]
+    end
+    Q --> S["Retrieve and score, one change at a time"]
+    G --> S
+    S --> P["Isolation gate: rerun baseline and candidate in both orders"]
+    P -->|"wins both passes"| K["Keep"]
+    P -->|"loses either pass"| R["Reject"]
+    K --> LED[("Ledger")]
+    R --> LED
+    LED -->|"more changes to try"| S
+    LED --> N["Final config and snapshot"]
+```
+
 ## What you end up with
 
 - A tuned configuration whose every accepted change won two independent passes
