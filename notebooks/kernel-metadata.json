@@ -1,0 +1,14 @@
+{
+  "id": "shrwnsan/ragloop-nfcorpus-receipt",
+  "title": "ragloop nfcorpus receipt",
+  "code_file": "kaggle-nfcorpus-receipt.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "enable_internet": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
