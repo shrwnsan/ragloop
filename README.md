@@ -77,6 +77,8 @@ flowchart LR
 
 Anyone running search or RAG over their own documents in Qdrant who wants quality numbers instead of vibes: internal knowledge bases, support assistants, research tools. You do not need an ML background. The tunables are retrieval settings ("return 10 results instead of 5?"), and the scoring asks whether a retrieved passage answers the question the way a human would expect.
 
+More questions are answered in docs/faq.md: why the gate exists, running on free notebook platforms, portability, and current limits.
+
 ## Point it at your own index
 
 Three inputs: a Qdrant collection, a golden question set, and (optionally) a BEIR public dataset to start from a known benchmark instead of your own corpus.
