@@ -136,10 +136,13 @@ The `benchmarks/` directory holds completed runs against public datasets, judged
 | NanoSciFact | 50 | 0.6915 | 0.7824 | +13.2% | 3 |
 | NanoFiQA2018 | 50 | 0.5434 | 0.6017 | +10.7% | 1 |
 | FiQA-2018 (500-query sample) | 500 | 0.3895 | 0.4388 | +12.7% | 1 |
+| NFCorpus (BeIR/nfcorpus, Kaggle CPU) | 323 | 0.2288 | 0.2327 | +1.7% | 2 |
 
 Gain is the relative lift of the final configuration over the one the run started from, on the same questions and the same relevance labels. Recall@k asks how much of the labeled-good material shows up in the retrieved results; nDCG@k asks whether the best material sits at the top of the list. A +13.2% gain on NanoSciFact means the end configuration's combined recall and ranking score came out 13.2 percent higher than the baseline's, with nothing else changed between the two measurements.
 
-On SciFact the loop moved from pure dense search (top_k 5) to hybrid search (dense 0.7) with top_k 10. On FiQA-2018, a textbook case for keyword-heavy hybrid search, the gate rejected hybrid twice: dense-only scored higher in both isolation passes, and the kept change was top_k 10. With BGE-M3, whose sparse component is lexical, adding more keyword weight did not reproduce. The same loop produced different verdicts on different corpora, and the ledger records both.
+On SciFact the loop moved from pure dense search (top_k 5) to hybrid search (dense 0.7) with top_k 10. On FiQA-2018, a textbook case for keyword-heavy hybrid search, the gate rejected hybrid twice: dense-only scored higher in both isolation passes, and the kept change was top_k 10. With BGE-M3, whose sparse component is lexical, adding more keyword weight did not reproduce. On NFCorpus, a corpus where zero-shot dense retrieval scores low, the kept changes were top_k 3 and dense 0.7 for a +1.7% gain, and the gate rejected dense_weight 0.5 after it won the first isolation pass and lost the order flip. The same loop produced different verdicts on different corpora, and the ledger records all of it.
+
+The NFCorpus row is also the platform receipt: that run went end to end on a free Kaggle CPU notebook session, docker-free, with the Qdrant binary started inside the session. The notebook lives in `notebooks/`, and the published kernel is [ragloop nfcorpus receipt](https://www.kaggle.com/code/shrwnsan/ragloop-nfcorpus-receipt); `docs/faq.md` covers what changes on free notebook platforms.
 
 ## Why the isolation gate matters
 

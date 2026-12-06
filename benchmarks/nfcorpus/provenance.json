@@ -1,0 +1,9 @@
+{
+  "platform": "kaggle-notebook-cpu",
+  "device": "cpu",
+  "python": "3.13.18",
+  "ragloop_commit": "d1e83a8",
+  "qdrant_version": "v1.14.1",
+  "corpus": "BeIR/nfcorpus",
+  "run_date": "2026-12-06T03:12:19+00:00"
+}
