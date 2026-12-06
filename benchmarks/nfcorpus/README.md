@@ -37,4 +37,7 @@ Artifacts: `config.yaml` (the exact loop configuration), `golden.yaml`,
 git per the `ledger.jsonl` ignore rule; the Kaggle notebook exports it
 after every run, and the numbers above were verified against it. Reproduce
 locally with `scripts/run_stories.sh nfcorpus`, or re-run the published
-notebook on Kaggle.
+notebook on Kaggle. The notebook clones ragloop from main at run time, so
+unpinned re-runs track whatever lands on main; the receipt's exact code is
+the commit recorded in `provenance.json` (d1e83a8), and pinning the clone
+to it reproduces this receipt.
