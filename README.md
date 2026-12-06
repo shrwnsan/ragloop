@@ -1,6 +1,6 @@
 # ragloop
 
-Point ragloop at your search index and your golden question set. It tests one retrieval parameter at a time (top_k, rerank on or off, the rerank candidate pool, hybrid weights, the reranker model), and keeps a change only when it wins an isolated A/B re-test. On public BEIR benchmarks the loop lifted composite scores 10 to 13 percent over their starting configurations, and it refused changes that looked good after a single measurement. Every decision, kept or rejected, lands in an append-only ledger you can audit.
+Point ragloop at your search index and your golden question set. It tests one retrieval parameter at a time (top_k, rerank on or off, the rerank candidate pool, hybrid weights, the reranker model), and keeps a change only when it wins an isolated A/B re-test. On public BEIR benchmarks the loop lifted composite scores 10%-13% over their starting configurations, and it refused changes that looked good after a single measurement. Every decision, kept or rejected, lands in an append-only ledger you can audit.
 
 ## See it work in two minutes
 
@@ -71,7 +71,7 @@ flowchart LR
 
 - A tuned configuration whose every accepted change won two independent passes
 - An append-only JSONL ledger of all experiments, kept and rejected, with both isolation passes recorded
-- A score snapshot you can hold future runs against; `compare` fails when relevance regresses past your threshold (default 2 percent)
+- A score snapshot you can hold future runs against; `compare` fails when relevance regresses past your threshold (default 2%)
 
 ## Who this is for
 
@@ -124,7 +124,7 @@ uv run ragloop run --config ragloop.yaml --ledger ledger.jsonl
 uv run ragloop report --ledger ledger.jsonl --snapshot snapshot.json
 ```
 
-Save a snapshot after a good run and compare later ledgers against it; `compare` fails when relevance regresses by more than the threshold (default 2 percent).
+Save a snapshot after a good run and compare later ledgers against it; `compare` fails when relevance regresses by more than the threshold (default 2%).
 
 ## Receipts
 
@@ -138,7 +138,7 @@ The `benchmarks/` directory holds completed runs against public datasets, judged
 | FiQA-2018 (500-query sample) | 500 | 0.3895 | 0.4388 | +12.7% | 1 |
 | NFCorpus (BeIR/nfcorpus, Kaggle CPU) | 323 | 0.2288 | 0.2327 | +1.7% | 2 |
 
-Gain is the relative lift of the final configuration over the one the run started from, on the same questions and the same relevance labels. Recall@k asks how much of the labeled-good material shows up in the retrieved results; nDCG@k asks whether the best material sits at the top of the list. A +13.2% gain on NanoSciFact means the end configuration's combined recall and ranking score came out 13.2 percent higher than the baseline's, with nothing else changed between the two measurements.
+Gain is the relative lift of the final configuration over the one the run started from, on the same questions and the same relevance labels. Recall@k asks how much of the labeled-good material shows up in the retrieved results; nDCG@k asks whether the best material sits at the top of the list. A +13.2% gain on NanoSciFact means the end configuration's combined recall and ranking score came out 13.2% higher than the baseline's, with nothing else changed between the two measurements.
 
 On SciFact the loop moved from pure dense search (top_k 5) to hybrid search (dense 0.7) with top_k 10. On FiQA-2018, a textbook case for keyword-heavy hybrid search, the gate rejected hybrid twice: dense-only scored higher in both isolation passes, and the kept change was top_k 10. With BGE-M3, whose sparse component is lexical, adding more keyword weight did not reproduce. On NFCorpus, a corpus where zero-shot dense retrieval scores low, the kept changes were top_k 3 and dense 0.7 for a +1.7% gain, and the gate rejected dense_weight 0.5 after it won the first isolation pass and lost the order flip. The same loop produced different verdicts on different corpora, and the ledger records all of it.
 
