@@ -69,6 +69,7 @@ for s in $stories; do
     nanobeir-nanoscifact)   story nanobeir-nanoscifact zeta-alpha-ai/NanoSciFact nanoscifact "--split train" ;;
     nanobeir-nanofiqa2018)  story nanobeir-nanofiqa2018 zeta-alpha-ai/NanoFiQA2018 nanofiqa2018 "--split train" ;;
     fiqa2018)               story fiqa2018 BeIR/fiqa fiqa2018 "--split test --sample 500 --seed 0" ;;
+    nfcorpus)               story nfcorpus BeIR/nfcorpus nfcorpus "--split test" ;;
     *) echo "unknown story: $s"; exit 2 ;;
   esac
 done

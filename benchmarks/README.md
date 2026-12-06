@@ -3,10 +3,11 @@
 Committed receipts for the BEIR case-study stories in the table below.
 
 Each story directory holds the committed receipts: `config.yaml` (the exact
-loop configuration), `golden.yaml` (the qrels golden set), `ledger.jsonl`
-(the append-only experiment record, two isolation passes per experiment),
-and `snapshot.json` (the end-of-run baseline snapshot). Run logs stay out of
-git under `../logs/`.
+loop configuration), `golden.yaml` (the qrels golden set), and
+`snapshot.json` (the end-of-run baseline snapshot). Run logs and run
+ledgers stay out of git (`../logs/` and the `ledger.jsonl` ignore rule);
+newer stories carry `provenance.json` and a per-story `README.md` recording
+where the run happened and what the gate kept or rejected.
 
 | Story | Corpus | What it shows |
 |---|---|---|
@@ -14,6 +15,7 @@ git under `../logs/`.
 | `nanobeir-nanoscifact/` | zeta-alpha-ai/NanoSciFact | laptop-scale demo, vendor-comparable suite |
 | `nanobeir-nanofiqa2018/` | zeta-alpha-ai/NanoFiQA2018 | laptop-scale demo |
 | `fiqa2018/` | BeIR/fiqa, 500-query sample | dense-vs-hybrid on a known-hard finance corpus |
+| `nfcorpus/` | BeIR/nfcorpus (3.6K docs, 323 judged queries) | platform proof: the full loop on a free Kaggle CPU notebook |
 
 Scoring is `mode: qrels` with recall@k and nDCG@k weights, the standard
 benchmark metrics. Reproduce with `scripts/run_stories.sh

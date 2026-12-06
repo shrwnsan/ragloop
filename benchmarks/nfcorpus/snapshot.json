@@ -1,0 +1,1 @@
+{"config": {"dense_weight": 0.7, "top_k": 3}, "experiments": 4, "kept": 2, "kind": "ragloop_baseline_snapshot", "schema_version": 1, "score": 0.23274689826660075, "source": "ledger.jsonl"}

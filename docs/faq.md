@@ -37,7 +37,9 @@ Docker is unavailable on both platforms, so run Qdrant one of two ways: download
 
 Sessions are ephemeral, so models re-download each time (about 4.6 GB for the BGE-M3 embedder and reranker) unless you persist them to Kaggle's 20 GB working directory. The indexer is resume-safe: it skips point IDs already stored, so an interrupted session loses nothing already indexed. Ledgers and snapshots are small JSONL and JSON files; download them after each run.
 
-Budget: a receipt-scale run (index a corpus, four experiments) costs CPU minutes up to roughly one GPU hour. Kaggle publishes about 30 GPU hours per week (two T4s, 12-hour sessions, 30 GB RAM). Colab free gives dynamic quotas, sessions up to 12 hours, and about 12.7 GB RAM. CUDA changes speed, not scores; the committed receipts ran CPU-pinned, so a reproduced run should state which device it used.
+Budget: model download and CPU embedding dominate the wall time. The NFCorpus receipt in `benchmarks/nfcorpus/` is the worked proof: Qdrant binary in-session, 3,633 passages indexed, full four-experiment loop, about 7.8 hours on the free CPU tier. SciFact-scale corpora run shorter. Kaggle's published quota is about 30 GPU hours per week (two T4s, 12-hour sessions, 30 GB RAM); that quota counts GPU sessions, and CPU-only notebooks do not draw it down. Colab free gives dynamic quotas, sessions up to 12 hours, and about 12.7 GB RAM. CUDA changes speed, not scores; the committed receipts ran CPU-pinned, so a reproduced run should state which device it used.
+
+The committed notebook, `notebooks/kaggle-nfcorpus-receipt.ipynb`, targets Kaggle: the receipt ran there, and its paths assume `/kaggle`. No Colab variant exists yet; porting it means replacing those paths with Colab equivalents and re-running the receipt.
 
 ## Is it portable?
 
@@ -50,4 +52,4 @@ The one real seam is the vector store. The qdrant-client imports sit in four mod
 - Version 0.1. The structure, gate, ledger, and live path work; the judge benchmark on a public golden set is still open.
 - Receipts are public BEIR corpora (50 to 500 judged questions), not private corpora, and gains are relative composite scores, not business metrics.
 - The search adapter speaks Qdrant: corpus-agnostic, not yet store-agnostic.
-- No Windows or ARM64 run receipt exists yet. Portability is by construction (universal wheels, hermetic offline tests), not yet by a second-platform receipt.
+- The NFCorpus receipt is a Linux x86_64 run (free Kaggle CPU notebook, `benchmarks/nfcorpus/provenance.json`). Windows and ARM64 run receipts don't exist yet; beyond Linux and macOS, portability is by construction (universal wheels, hermetic offline tests), not yet by receipt.
