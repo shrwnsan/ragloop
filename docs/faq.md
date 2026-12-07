@@ -39,7 +39,7 @@ Sessions are ephemeral, so models re-download each time (about 4.6 GB for the BG
 
 Budget: model download and CPU embedding dominate the wall time. The NFCorpus receipt in `benchmarks/nfcorpus/` is the worked proof: Qdrant binary in-session, 3,633 passages indexed, full four-experiment loop, about 7.8 hours on the free CPU tier. SciFact-scale corpora run shorter. Kaggle's published quota is about 30 GPU hours per week (two T4s, 12-hour sessions, 30 GB RAM); that quota counts GPU sessions, and CPU-only notebooks do not draw it down. Colab free gives dynamic quotas, sessions up to 12 hours, and about 12.7 GB RAM. CUDA changes speed, not scores; the committed receipts ran CPU-pinned, so a reproduced run should state which device it used.
 
-The committed notebook, `notebooks/kaggle-nfcorpus-receipt.ipynb`, targets Kaggle: the receipt ran there, and its paths assume `/kaggle`. No Colab variant exists yet; porting it means replacing those paths with Colab equivalents and re-running the receipt.
+The committed notebook, `notebooks/kaggle-nfcorpus-receipt.ipynb`, targets Kaggle: the receipt ran there, and its paths assume `/kaggle`. No Colab variant exists yet; porting it means replacing those paths with Colab equivalents and re-running the receipt. A Colab receipt stays low priority by design: Colab is also Linux x86_64, so it proves the same platform axis as the Kaggle receipt, while its ~12.7 GB of RAM, idle disconnects, and Drive-mounted artifacts make the same run slower and more fragile. A Colab notebook makes sense later as an onboarding artifact if users ask for one.
 
 ## Is it portable?
 
