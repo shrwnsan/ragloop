@@ -18,9 +18,28 @@ pinning note.
 
 1. Kaggle datasets for the heavy assets. Attach the BGE-M3 embedder,
    the reranker, and the NFCorpus corpus as Kaggle datasets and point
-   the notebook at them. The 2.3 GB model download dominates the
-   receipt's wall time; datasets turn future runs into minutes of setup
-   and avoid anonymous Hugging Face rate limits.
+   `notebooks/kaggle-nfcorpus-receipt.ipynb` at them. The original log
+   (`logs/kaggle-nfcorpus-receipt.log`) shows the receipt's 7.8 hours
+   were about 99% CPU embedding of 3,633 passages; the 2.3 GB model
+   download took about 2 minutes. So datasets do not shorten a run
+   materially; what they buy is reproducibility (the corpus travels
+   with the receipt), no anonymous Hugging Face rate limits, and
+   setup that does not depend on an external download. The change also
+   touches `benchmarks/nfcorpus/provenance.json`, whose table should
+   gain a row describing the dataset-attached assets.
+
+   Status (2026-12-07): the three datasets exist and are public
+   (`shrwnsan/bge-m3`, `shrwnsan/bge-reranker-v2-m3`,
+   `shrwnsan/beir-nfcorpus`), built by `scripts/kaggle_datasets.sh`
+   (downloads cached in a staging dir, `--dir-mode` skip means the
+   corpus layout is encoded in flat file names with `__` as the path
+   separator). The notebook detects them under `/kaggle/input` and
+   falls back to the Hugging Face downloads when absent; kernel
+   metadata declares the three sources, all three are attached to the
+   published notebook (via the web editor, quick save, no run), and the
+   notebook is now public under Apache-2.0 matching the repo. Remaining:
+   the next receipt re-run proves the wiring end to end and carries the
+   new provenance row.
 2. A Windows or ARM64 run receipt. The FAQ honest-limits section notes
    portability is by construction outside Linux and macOS; this is the
    axis a new receipt actually closes.
