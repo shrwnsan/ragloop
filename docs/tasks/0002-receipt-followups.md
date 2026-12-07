@@ -37,9 +37,17 @@ pinning note.
    falls back to the Hugging Face downloads when absent; kernel
    metadata declares the three sources, all three are attached to the
    published notebook (via the web editor, quick save, no run), and the
-   notebook is now public under Apache-2.0 matching the repo. Remaining:
-   the next receipt re-run proves the wiring end to end and carries the
-   new provenance row.
+   notebook is now public under Apache-2.0 matching the repo.
+
+   Two wiring-proof runs on 2026-12-07 both reproduced the receipt
+   (same 4 experiments, same 2 keeps, 6.9 and 7.8 hours) but fell back
+   to Hugging Face: Kaggle mounts CLI-attached datasets at
+   `/kaggle/input/datasets/<owner>/<dataset-slug>`, three levels below
+   where the first two detection cells looked. A probe kernel
+   (`shrwnsan/ragloop-mount-probe`) photographed the layout; the
+   detection cell now walks to that depth and matches by name, and
+   prints its input listing every run. Remaining: one more receipt
+   re-run to see provenance record `kaggle-dataset` end to end.
 2. A Windows or ARM64 run receipt. The FAQ honest-limits section notes
    portability is by construction outside Linux and macOS; this is the
    axis a new receipt actually closes.
