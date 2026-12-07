@@ -7,7 +7,11 @@
   "enable_internet": true,
   "enable_gpu": false,
   "enable_tpu": false,
-  "dataset_sources": [],
+  "dataset_sources": [
+    "shrwnsan/bge-m3",
+    "shrwnsan/bge-reranker-v2-m3",
+    "shrwnsan/beir-nfcorpus"
+  ],
   "competition_sources": [],
   "kernel_sources": [],
   "model_sources": []
