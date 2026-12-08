@@ -46,8 +46,17 @@ pinning note.
    where the first two detection cells looked. A probe kernel
    (`shrwnsan/ragloop-mount-probe`) photographed the layout; the
    detection cell now walks to that depth and matches by name, and
-   prints its input listing every run. Remaining: one more receipt
-   re-run to see provenance record `kaggle-dataset` end to end.
+   prints its input listing every run.
+
+   Proof landed 2026-12-08 (kernel version 5, 7.76 hours): provenance
+   records `kaggle-dataset` for all three assets and the run loaded the
+   embedder from the mount. The ledger kept 3 of 4 experiments this
+   time: `dense_weight` 0.7 to 0.5 flipped to kept (0.2346 to 0.2359)
+   where every earlier run rejected it as a borderline isolation
+   verdict, and the baseline itself moved 0.2288 to 0.2290 across runs
+   with byte-identical assets and config. Small CPU-eval noise exists
+   run to run and borderline gate verdicts can flip with it; treat
+   single-run receipts as point estimates, not exact reproductions.
 2. A Windows or ARM64 run receipt. The FAQ honest-limits section notes
    portability is by construction outside Linux and macOS; this is the
    axis a new receipt actually closes.
